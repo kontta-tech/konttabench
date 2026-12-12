@@ -12,12 +12,20 @@
   "bugs": {
     "url": "https://github.com/kontta-tech/konttabench/issues"
   },
-  "keywords": ["benchmark", "evaluation", "ai", "llm", "accounting", "tax", "spain"],
+  "keywords": [
+    "benchmark",
+    "evaluation",
+    "ai",
+    "llm",
+    "accounting",
+    "tax",
+    "spain"
+  ],
   "engines": {
     "node": ">=22.18"
   },
   "bin": {
-    "konttabench": "./bin/konttabench.mjs"
+    "konttabench": "bin/konttabench.mjs"
   },
   "exports": {
     ".": {
