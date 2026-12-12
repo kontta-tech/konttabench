@@ -30,3 +30,6 @@ python/.venv/
 
 # Website build output
 site/public/
+
+# Hugging Face export (uploaded, not versioned here)
+konttabench-hf/
