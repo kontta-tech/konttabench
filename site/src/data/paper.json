@@ -6,10 +6,65 @@
   "year": "2027",
   "bibkey": "konttabench2027",
   "links": [
-    { "id": "arxiv", "label": { "en": "arXiv preprint", "es": "Preprint en arXiv" }, "url": null, "where": { "en": "Posted on arXiv on release day.", "es": "Se publica en arXiv el día del lanzamiento." } },
-    { "id": "pdf", "label": { "en": "PDF", "es": "PDF" }, "url": null, "where": { "en": "Served from this site alongside the arXiv version.", "es": "Se sirve desde esta web junto a la versión de arXiv." } },
-    { "id": "code", "label": { "en": "Code (Apache-2.0)", "es": "Código (Apache-2.0)" }, "url": null, "where": { "en": "Public repository under the konttabench organization.", "es": "Repositorio público en la organización konttabench." } },
-    { "id": "data", "label": { "en": "Public tasks (CC BY 4.0)", "es": "Tareas públicas (CC BY 4.0)" }, "url": null, "where": { "en": "Dataset card and files under the konttabench organization.", "es": "Ficha del dataset y ficheros en la organización konttabench." } },
-    { "id": "neurips", "label": { "en": "NeurIPS 2027 Datasets & Benchmarks", "es": "NeurIPS 2027 Datasets & Benchmarks" }, "url": null, "where": { "en": "Submitted to the track; the reviewed version is linked here.", "es": "Enviado a la sección; la versión revisada se enlaza aquí." } }
+    {
+      "id": "arxiv",
+      "label": {
+        "en": "arXiv preprint",
+        "es": "Preprint en arXiv"
+      },
+      "url": null,
+      "where": {
+        "en": "To be posted on arXiv; linked here once it is.",
+        "es": "Se publicará en arXiv; se enlaza aquí cuando esté."
+      }
+    },
+    {
+      "id": "pdf",
+      "label": {
+        "en": "PDF",
+        "es": "PDF"
+      },
+      "url": null,
+      "where": {
+        "en": "Served from this site alongside the arXiv version.",
+        "es": "Se sirve desde esta web junto a la versión de arXiv."
+      }
+    },
+    {
+      "id": "code",
+      "label": {
+        "en": "Code (Apache-2.0)",
+        "es": "Código (Apache-2.0)"
+      },
+      "url": "https://github.com/kontta-tech/konttabench",
+      "where": {
+        "en": "Public repository on GitHub.",
+        "es": "Repositorio público en GitHub."
+      }
+    },
+    {
+      "id": "data",
+      "label": {
+        "en": "Public tasks (CC BY 4.0)",
+        "es": "Tareas públicas (CC BY 4.0)"
+      },
+      "url": "https://huggingface.co/datasets/konttabench/konttabench",
+      "where": {
+        "en": "Dataset card and files on Hugging Face.",
+        "es": "Ficha del dataset y ficheros en Hugging Face."
+      }
+    },
+    {
+      "id": "neurips",
+      "label": {
+        "en": "NeurIPS 2027 Datasets & Benchmarks",
+        "es": "NeurIPS 2027 Datasets & Benchmarks"
+      },
+      "url": null,
+      "where": {
+        "en": "Planned submission to the track; the reviewed version will be linked here.",
+        "es": "Previsto enviarlo a esa sección; la versión revisada se enlazará aquí."
+      }
+    }
   ]
 }
