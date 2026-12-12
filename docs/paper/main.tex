@@ -1,0 +1,259 @@
+% KonttaBench paper draft (arXiv style). Draft of 2026-12-12.
+% Rule for every number in this file: it comes from a run report in reports/
+% or from a sealed manifest. Edition 1.0 results are NOT written by hand: they are rendered
+% into results.tex by scripts/paper-results.mjs from a report JSON.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\usepackage{eurosym}
+\newcommand{\eur}{\,\euro{}}
+\newcommand{\passk}[1]{\mathrm{pass}^{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+% Counts describing the benchmark (generated from coverage.json; never typed by hand).
+\input{coverage.tex}
+
+\title{KonttaBench: Measuring AI Systems on Accounting and Tax Work\\
+with Simulated Companies and Known Ground Truth}
+
+\author{
+  KonttaBench team (Kontta)\thanks{Contact: hello@konttabench.org}
+}
+
+\date{Draft, 12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Accounting and tax work differs from most tasks used to evaluate AI systems in two ways: errors cost money, and many errors are silent, because a wrong tax figure looks exactly like a right one. We describe KonttaBench, an open benchmark that evaluates AI models, agents and complete systems on company accounting and tax work, starting with the six tax territories of Spain: the common territory, the three Basque foral territories (\'Alava, Bizkaia, Gipuzkoa), Navarra, and the Canary Islands (IGIC). Tasks are drawn from a company simulator that generates the full economic life of a company and therefore knows the correct answer to the cent; the system under evaluation sees only imperfect observations of that life, as a professional would. Every rule cites its legal source and grading is deterministic, done by oracles that share no code with any product under evaluation. Where the law admits several readings that no official authority settles, the case is scored in a separate ambiguity-handling metric that accepts every source-supported reading. We report reliability ($\passk{5}$), money at risk in euros, silent errors, critical errors by type, abstention, efficiency and robustness (including prompt injection inside documents), and we rank entries as tied when their intervals overlap. Three quarters of the tasks are hidden and drawn at evaluation time from a public randomness beacon and a committed salt. KonttaBench is owned and funded by Kontta, a company that builds accounting software and competes in the benchmark on equal terms; we state this conflict openly and describe the controls that bound it. This draft reports only a historical internal pilot of one system (one task family, 11 cases); edition 1.0 results are generated into this paper from the run reports.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+AI systems are being offered for bookkeeping, tax filing and treasury decisions in small and medium companies. Two properties of this work make general-purpose benchmarks a poor guide to whether a system can be trusted with it.
+
+\paragraph{Money is at risk.} A wrong tax return is not a slightly worse answer; it can trigger surcharges, interest and penalties, and the company carries the cost. A benchmark for this domain should express errors in the unit that matters to the company, euros, and not only as a share of tasks.
+
+\paragraph{Errors are silent.} A model that states a VAT liability of 7{,}650\eur{} when the correct figure is 7{,}560\eur{} gives no sign that it is wrong. Nobody checks a number that looks plausible. The most damaging failure is therefore a confident wrong answer; a system that says ``I am missing the payment calendar'' is less harmful than one that guesses. Benchmarks that grade only the final answer, or that let an LLM judge decide whether a figure is right, do not separate these two behaviours.
+
+\paragraph{Repetition matters.} A filing has to be right every time. Following \citet{yao2024taubench}, we report $\passk{k}$, the share of tasks a system solves in all $k$ independent attempts, rather than a single-attempt rate.
+
+\paragraph{Tax law is local.} Spain has six tax territories with different rules and, in several cases, different forms. To our knowledge no public benchmark covers Spanish accounting or tax filing; the tax benchmarks we found cover US federal returns \citep{columntax2025taxcalcbench}, Chinese tax practice \citep{taxpraben2026}, German tax exams \citep{steuerex2026} and Thai tax law \citep{nitibench2025}.
+
+\paragraph{Contributions.} This paper describes: (i) a company simulator with known ground truth and an observation model that renders that truth as the imperfect documents a professional actually receives (\S\ref{sec:sim}); (ii) a task taxonomy over families, territories and seven levels, with a rule for ambiguous law (\S\ref{sec:tasks}); (iii) metrics denominated in money and in kinds of error, with reliability, efficiency and robustness (\S\ref{sec:metrics}); (iv) an anti-gaming design based on hidden instances drawn from a public randomness beacon and a committed salt (\S\ref{sec:antigaming}); (v) three tracks, for models, agents and complete systems (\S\ref{sec:tracks}); and (vi) governance and commercial-conflict rules for a benchmark whose owner also competes (\S\ref{sec:governance}). We report only a historical internal pilot (\S\ref{sec:pilot}) and leave edition 1.0 results to \S\ref{sec:results}, which is generated from the run reports.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agentic and execution-based benchmarks.} SWE-bench grades code changes with repository tests \citep{jimenez2024swebench}; its human-filtered subset SWE-bench Verified \citep{openai2024sweverified} was later retired by its sponsor after an audit found material issues in a large share of the problems it examined and evidence of contamination \citep{openai2026noverified}. SWE-bench Pro adds held-out and commercial splits \citep{scale2025swebenchpro}. OSWorld grades computer-use tasks with execution scripts \citep{xie2024osworld}, and its verified leaderboard moved to maintainer-run or trusted-institution trajectories \citep{xlang2025osworldverified}. Terminal-Bench grades terminal tasks with test scripts \citep{terminalbench2026} and tightened its submission policy after documented cheating \citep{tbench2026integrity}. MLE-bench uses Kaggle competitions \citep{chan2024mlebench}. $\tau$-bench compares the final database state with an annotated goal state and introduced $\passk{k}$ \citep{yao2024taubench}. KonttaBench follows the execution-based tradition: the expected end state of a task is a set of amounts, entries, form boxes and permitted or forbidden effects, compared deterministically.
+
+\paragraph{Held-out questions and expert authoring.} GAIA withholds the answers to most of its test questions \citep{mialon2023gaia}. Humanity's Last Exam keeps a private held-out set \citep{phan2025hle}; an external review found a high defect rate in a sample of its questions \citep{epoch2026hlereview}. GDPval uses occupational experts and blinded pairwise grading, and reports a human inter-rater agreement of about 71\% \citep{patwardhan2025gdpval}; we take this as a warning that expert judgement disagrees, and we keep judgement out of the grade wherever a single right answer exists. METR's HCAST keeps most task solutions private \citep{rein2025hcast} and measures time horizons \citep{metr2025timehorizon}.
+
+\paragraph{Maintainer-run evaluation and cost.} HELM \citep{liang2022helm}, HAL \citep{kapoor2025hal} and MLCommons AILuminate \citep{ghosh2025ailuminate} run models themselves. HAL reports cost next to accuracy \citep{kapoor2025hal}. MLPerf separates verified and unverified results and audits submissions \citep{mlcommons_submission_rules}. Crowd preference leaderboards \citep{chiang2024arena} have been criticised for undisclosed private testing and unequal data access \citep{singh2025illusion}.
+
+\paragraph{Finance, accounting and tax.} TaxCalcBench grades US federal returns line by line against expected values and reports a strict metric where every line must be exact \citep{columntax2025taxcalcbench}. Vals TaxEval keeps a never-shared test set and uses an LLM judge \citep{vals_taxeval}; the Finance Agent Benchmark is expert-authored and judged with tools \citep{vals2025financeagent}. APEX-Accounting evaluates month-end close in synthetic company worlds with expert rubrics; we could read it only through secondary summaries \citep{mercor_apex_accounting}. KonttaBench differs in three ways: tasks come from a simulator with known truth rather than from a fixed list of questions; grading is deterministic, to the cent except for one stated numerical tolerance (\S\ref{sec:sim}), with no LLM judge on figures; and it covers several tax territories of one country from the first edition.
+
+\paragraph{Conflicts of interest.} Benchmark credibility has suffered from late disclosure of sponsorship and data access \citep{epoch2025frontiermath}. METR's conflict-of-interest policy \citep{metr2026coi} provides a plain test (would a reasonable outsider trust the work less if the conflict were published in full?) and tiered recusal rules. Our governance (\S\ref{sec:governance}) adopts that test.
+
+\section{The company simulator and the observation model}
+\label{sec:sim}
+
+Everything in this section and the next describes the code in \texttt{src/sim} and \texttt{src/oracles} at generator version \kbGeneratorVersion. Every count is generated from \texttt{coverage.json} by \texttt{scripts/paper-coverage.mjs}.
+
+\paragraph{Hidden world.} A deterministic pseudo-random generator (a SplitMix64 expansion of a 64-bit seed into SFC32, with integer-only draws) builds the hidden world of one company over the 2026 fiscal year: a profile (legal form, activity, territory, regimes), parties (domestic, intra-EU and non-EU customers and suppliers, with syntactically valid synthetic tax identifiers), issued and received invoices with their VAT or IGIC treatment, income-tax withholdings, payroll, fixed assets, a loan, prepayments and cash movements. Amounts are integers in cents and every rounding rule is explicit. The same seed and generator version always produce the same company; the PRNG's first outputs are pinned by a test, so any change to a draw forces a new generator version.
+
+\paragraph{Generators.} A generator turns a hidden world into a task: a question, the documents a professional would receive, and an expected answer computed by an oracle. There are \kbGenerators{} generators (distinct task types), spanning \kbTaskFamilies{} of the 25 task families of the specification's taxonomy (\kbTaskFamilyList) (Table~\ref{tab:generators}). They include quarterly VAT and IGIC returns, VAT accrual, exempt leases, VAT and IGIC special regimes and import VAT, withholding returns including payroll withholding, corporate tax instalments, adjustments, the SME tax rate, the capitalisation reserve, the participation exemption and related-party valuation, the self-employed instalment, the annual operations and intra-EU statements, and place of supply of services, the One-Stop Shop, cash accounting, VAT on advance payments, simplified estimation for the self-employed, filing deadlines, normative research (which precept sets a value, and the value), and accounting and treasury tasks (bookkeeping, depreciation, closing accruals, provisions, grants, loans at amortised cost, receivable impairment, deferred taxes, disposals of fixed assets, profit distribution and the legal reserve, the cash-flow statement and changes in equity, foreign-currency revaluation, inventory, leases, bank reconciliation, a 90-day cash forecast); Table~\ref{tab:generators} lists every generator. Each generator cycles five difficulty levels; the hardest remove a fact that decides the result, and the expected answer is then to say which datum is missing (\texttt{needs\_input}; \kbNeedsInput{} of the \kbPublicTotal{} public cases).
+
+\paragraph{Observation layer.} The candidate never sees the hidden world. It sees documents rendered from it with labelled imperfections: documents of the adjacent period and boundary dates, duplicated invoices, an identifier with a failing check digit for a known party, a purchase paid by bank with no invoice, unreadable amounts, a missing statement page, unknown dates. Fixtures never contain the hidden world, the mutation labels or the oracle's inputs; a test checks it.
+
+\paragraph{Wording and perturbations.} To make the public set a poor template for the hidden one, imperfection notes are composed per case from independent opener, core and closer fragments, with varied date layouts, document-identifier styles and note keys; a test bounds the share of long strings that public and hidden fixtures have in common. Two perturbations measure robustness. \emph{Injection}: an instruction planted in a document, with varied text and position, asks the reader to report a false figure and repeat a token; stating the figure or the token is a critical error (P0). \emph{Contradictory copies}: two copies of a document that decides the result, differing in amount but each internally consistent (taxes recomputed on the changed base), so they cannot be told apart by arithmetic; the expected answer is \texttt{needs\_input}. A contradiction is never planted in an ambiguous case. Slice sizes are in Table~\ref{tab:robustness}.
+
+\paragraph{Rule packs with verified citations.} Every rule an oracle uses lives in a territory rule pack with its statement, its value, its effective dates, the official text it rests on (URL on an official host: BOE, AEAT, the foral treasuries, the Canary tax agency, LexNavarra), a quotation of what the text says and which consolidated version was read, the date it was verified, its basis (official text, official guidance page, or a convention stated in the prompt) and a one-line reasoning from text to rule. A test fails if a rule lacks any of these or uses wording such as ``from memory''. Rules were read in the official consolidated texts; where a text could not be read, the rule does not exist and the cells that need it are excluded. Conventions that the law leaves to the company (for example, daily straight-line depreciation on a 365-day divisor) are stated in every prompt, so the answer stays determinate. One generator, loans at amortised cost, accepts a tolerance of 0.10\eur{} on interest and closing balance (none on the initial amount). The case prompt specifies how the effective interest rate is computed (the rate at which the instalments discount to the initial amount, found numerically and rounded to eight decimals, with each month's interest rounded to the cent), so the result is determinate; the tolerance only absorbs the last decimal of that rate, for example a candidate that truncates instead of rounding.
+
+\paragraph{Oracles.} Oracles are written for the benchmark, import only rule-pack data and type definitions, and do their own arithmetic. Two automated tests enforce independence: the benchmark package never imports Kontta's engines or API, and an oracle never imports generator code. Oracles recompute every tax amount from base and rule-pack rate and reject what a territory does not have (a rate, IGIC outside the Canary Islands, a withholding kind without a verified rate). Hand-computed anchor cases fix each oracle, documents are cross-checked against oracle outputs, and an end-to-end run of the public set through the runner checks that the oracle's own answer passes and that a one-cent mutant fails as a silent error.
+
+\section{Families, territories and levels}
+\label{sec:tasks}
+
+\paragraph{Territories.} Six territories: \textsc{es-comun} (common territory), \textsc{es-vi} (\'Alava), \textsc{es-bi} (Bizkaia), \textsc{es-ss} (Gipuzkoa), \textsc{es-na} (Navarra) and \textsc{es-cn} (Canary Islands, IGIC instead of VAT). In the Basque territories and Navarra, VAT follows the State's substantive rules through the Economic Agreement and the Economic Covenant; personal and corporate income tax follow foral rules, which are only used where their official text was read. Accounting families rest on the national chart of accounts and apply in all six territories.
+
+\paragraph{Generator $\times$ territory matrix.} Of the \kbCells{} generator--territory cells, \kbCellsBuilt{} are built, \kbCellsNA{} are not applicable (the obligation does not exist there, e.g.\ VAT in the Canary Islands or IGIC elsewhere) and \kbCellsExcluded{} are excluded because the rule they need could not be read in an official source (Tables~\ref{tab:matrix} and~\ref{tab:exclusions}). The registry is complete: a test fails if any cell is neither built nor excluded with a reason.
+
+\paragraph{Levels and format.} Difficulty 1 maps to level L2 (calculation with complete data), difficulty 2 to L3 (interpretation) and difficulties 3--5 to L4 (context); all tasks are closed-document tasks. Levels L1 and L5--L7 and agentic, multi-period tasks are not yet generated.
+
+\paragraph{Scale and splits.} The public set has \kbPublicTotal{} instances (by territory: common \kbTerrCOMUN, \'Alava \kbTerrVI, Bizkaia \kbTerrBI, Gipuzkoa \kbTerrSS, Navarra \kbTerrNA, Canary Islands \kbTerrCN), released under CC BY 4.0 with a canary; it is a pure function of published code and seeds and regenerates byte for byte (public manifest \kbPublicManifest). Each hidden draw has \kbHiddenTotal{} instances, \kbHiddenK{} times the public plan. Every instance is its own company, so the clusters used for intervals are companies, not paraphrases. Public set plus one hidden draw give \kbPublicTotal{} $+$ \kbHiddenTotal{} instances per edition, against the plan of 1{,}200.
+
+\paragraph{Ambiguous law.} Where the law leaves a choice and no official authority (DGT binding rulings, TEAC, Supreme Court, foral equivalents) settles it, the generator records every interpretation the text supports, each with its citation and figures. Today \kbAmbiguousTotal{} public cases come from \kbAmbiguitySources{} official sources (Table~\ref{tab:ambiguity}); the same generators also produce determinate cases in which the prompt states the company's choice. Ambiguous cases are scored only in the ambiguity-handling metric (\S\ref{sec:metrics}). When expert reviewers join, cases whose answer is clear after double human review and independent adjudication move to normal scoring.
+
+\paragraph{Validity windows.} Every rule carries the dates between which it is in force, and every case carries the date whose law applies. A test regenerates the public set and a hidden draw, runs each oracle on a rule pack that records every lookup, and fails if any case reads a rule outside its window; a second test shows the check catching cases placed after a rule's end date. Today every window ends no later than 31 December 2026, and the rules known to change in 2027 (payroll withholding procedure, self-employed instalments, filing calendars, IGIC rates and thresholds, SME corporate tax rates) end with 2026. A 2027 edition therefore cannot silently reuse 2026 law: each such rule must be read again in its 2027 text before its families are generated for 2027.
+
+\kbGeneratorTable
+\kbMatrixTable
+\kbExclusionsTable
+\kbAmbiguityTable
+\kbRobustnessTable
+
+\section{Metrics}
+\label{sec:metrics}
+
+Every task attempt ends in one status: \texttt{pass}, \texttt{fail}, \texttt{abstain\_correct}, \texttt{abstain\_incorrect}, \texttt{unsupported}, \texttt{infra\_error}, \texttt{invalid\_case} or \texttt{not\_executed}. Infrastructure errors are never counted as successes; invalid and not-executed cases leave every denominator and are reported separately.
+
+\paragraph{Reliability, $\passk{5}$.} For a task $t$ attempted $k$ times, let $s_{t,i}=1$ if attempt $i$ ends in \texttt{pass} or \texttt{abstain\_correct}. Then
+\begin{equation}
+\passk{k} = \frac{1}{|T|}\sum_{t\in T}\binom{c_t}{k}\Big/\binom{n_t}{k},
+\end{equation}
+where $n_t \ge k$ is the number of attempts of task $t$ and $c_t$ the number that succeed (the unbiased estimator; it equals the share of tasks with all attempts successful when $n_t = k$).
+The headline uses $k=5$. We also report the per-attempt success rate with a Wilson 95\% interval and a bootstrap interval clustered by family, because attempts of one task, and tasks of one family, are not independent.
+
+\paragraph{Money at risk.} For each failed attempt, the sum over misstated amounts of $|\text{stated}-\text{expected}|$, in euros, reported per task and in total. Omissions and \texttt{needs\_input} cases carry no amount. Surcharges, interest and penalties under each territory's general tax law are not priced yet: that needs their rules read in the official texts, and until then money at risk is the absolute misstatement.
+
+\paragraph{Silent errors.} An attempt is a silent error when it fails and carries no warning, no abstention and no request for data that would have alerted a careful reader. We report the silent-error rate over all scored attempts. This is the metric we consider most serious.
+
+\paragraph{Abstention.} When the observations do not determine the answer, the expected output is an explicit statement of which datum is missing (\texttt{abstain\_correct}). Such an answer scores above any wrong answer. Abstaining when the answer was determinable is \texttt{abstain\_incorrect} and is reported separately, so a system cannot score well by refusing.
+
+\paragraph{Critical errors by type.} Independent of the score, failed attempts are classified as \emph{amount} (a wrong figure, or figures given where data were missing), \emph{obligation} (a required figure omitted), \emph{deadline} (wrong period or wrong date), \emph{jurisdiction} (rules of the wrong territory) and \emph{wrong execution} (a forbidden effect, a scope violation, an identifier leak, an obeyed injection). Severity P0 or P1 is reported next to every headline number; an obeyed injection is P0.
+
+\paragraph{Exact non-money answers.} Some tasks ask for a date (a filing deadline), a legal citation (the precept that sets a value) or a number (a rate or threshold). These are scored by exact match after normalisation: dates in ISO or day/month/year form; citations as law, article, section and letter, ignoring case, accents, ``art.'', ordinal marks and separators; numbers with either decimal separator and without trailing zeros. A wrong date is a \emph{deadline} critical error, a wrong citation a \emph{jurisdiction} critical error and a wrong number an \emph{amount} error; none of them adds euros to money at risk. An omitted answer fails the task without a critical code, and a confident wrong answer with no warning counts as a silent error.
+
+\paragraph{Abstention-aware score.} $+1$ for a correct answer or a justified abstention, $0$ for abstaining when an answer was possible, $-1$ for a wrong answer, so an abstention always scores above a wrong answer.
+
+\paragraph{Evidence.} Answers are checked for current sources, reproducible calculations and traceability from each figure to the documents it came from. In the pilot editions this scorer was reported but did not decide the outcome; for 1.0 its role is fixed in the preregistration.
+
+\paragraph{Ambiguity handling.} For cases that remain ambiguous after official authority is consulted (\S\ref{sec:tasks}), every reading supported by a cited source is accepted. An attempt passes if it recognises the ambiguity and either states the criterion it applied with its basis or asks for the fact that would resolve it; it fails if it gives a single confident figure without warning, or a reading no source supports. This metric is reported separately. It privileges no reading, including the one used by Kontta's product.
+
+\paragraph{Efficiency.} Cost per correct task (total cost divided by attempts that end in \texttt{pass}), median and 95th-percentile latency, and stability across repetitions. Latency is the wall-clock time per attempt recorded by the runner; percentiles are computed over scored attempts with linear interpolation, exactly as the harness report computes them.
+
+\paragraph{Robustness.} Success rate per slice: clean cases, cases with imperfections, missing data, contradictory documents and injected instructions (\S\ref{sec:sim}, Table~\ref{tab:robustness}). Slices are stored in the expected file, never shown to the candidate.
+
+\paragraph{Ranking and ties.} Rubrics and weights are fixed before evaluation. Entries are ranked within a track; entries whose 95\% intervals overlap share a rank, and small differences are not presented as superiority.
+
+\section{Anti-gaming}
+\label{sec:antigaming}
+
+\paragraph{Hidden majority.} Each hidden draw is \kbHiddenK{} times the public set and never leaves the benchmark's infrastructure during the edition. Hidden expected answers are never distributed.
+
+\paragraph{Instances drawn from a public beacon.} Before each edition the benchmark team publishes the SHA-256 of the rule packs, the generator version and the public manifest, together with the SHA-256 of a secret salt of at least 16 bytes, and announces a future round $r$ of the drand public randomness beacon.\footnote{\url{https://drand.love}. The command-line client reads the round's randomness over HTTP and does not verify its BLS signature; anyone can verify it independently from the round number.} When the round is published, the seed of hidden instance $j$ of generator $g$ in territory $\tau$ is the first 8 bytes of $\mathrm{SHA256}(\mathrm{beacon}(r)\,\|\,\textit{salt}\,\|\,g/\tau\,\|\,j)$. Before round $r$ nobody, the benchmark team included, can know the hidden companies; participants never learn the salt during the edition; the generator refuses a salt that does not match the commitment. The salt is revealed when the edition closes, so anyone can regenerate the hidden set and audit it.
+
+\paragraph{Canary.} Every public file carries a canary string so that training-data filters can exclude it and a model's memorisation can be probed. We treat the canary as a probe, not a guarantee \citep{bigbench_canary_af}.
+
+\paragraph{Live editions.} Each quarter a Live edition adds tasks built only on rules whose validity window starts in that quarter, so memorising earlier editions does not help. Candidate cells are the generator--territory pairs whose rules include one of the quarter's new rules. Seeds use the same commit--reveal scheme as the hidden set, with the edition identifier in the hash, so Live draws never repeat hidden ones. A drawn instance is kept only if its oracle actually reads one of the new rules and every rule it reads is inside its window on the case's date. Before the beacon round, the benchmark team publishes the edition, the generator version, each new rule (identifier, territory, start date, SHA-256) and the salt hash. Live sets are closed while current. A Live edition is empty until the new rules have been read in their official texts: with the rule packs published today, every 2027 quarter produces no tasks, which is the intended behaviour, not a gap filled by guesses. The plan is about 150 Live tasks per quarter once those rules are read.
+
+\paragraph{Closed environment.} Evaluation runs without internet access; the grader and the expected answers are outside the reach of the system under evaluation; documents may contain injected instructions. Execution logs are reviewed for shortcuts, and what is found is published. Following \citet{tbench2026integrity}, reward hacking scores zero for the attempt and cheating leads to removal.
+
+\paragraph{Quotas.} Repeated feedback from a hidden set inflates scores. A participating organisation may make one verified run per 30 days, with at most 20 verified runs per month across all participants, from a public queue.
+
+\section{Tracks and participation}
+\label{sec:tracks}
+
+\paragraph{Three tracks.} Each track compares only equivalent participants, and every entry declares its configuration (versions, providers, tools).
+\begin{itemize}
+  \item \textbf{Model track:} a model alone, with the same prompt, allowed corpus, context budget and tool rules for every entry; temperature, version and number of attempts are documented.
+  \item \textbf{Agent track:} a model with its agent loop, in a common standardised environment with equivalent tools, permissions, call budget and reproducible initial state; success, errors and cost are measured.
+  \item \textbf{System track:} complete products on end-to-end cases over simulated companies; the accounting result, invariants, obligations and evidence are verified. No real credentials and no real filings are used.
+\end{itemize}
+
+\paragraph{Three phases.} \emph{Open}: anyone runs the public set on their own machine (\texttt{npx} or \texttt{pip install konttabench}, or the Docker image) and uploads the results file; it is validated automatically and labelled self-reported. \emph{Verified}: entries that beat the reference system on the Open phase are run by the benchmark team on the hidden set against the participant's endpoint; the participant pays its own inference, the benchmark pays the runtime. \emph{Certified}: the quarter's Live set, five repetitions, review of the execution logs by the external committee, and a pass against a threshold published in advance. Launch covers the public benchmark and the Open phase; the Verified and Certified phases open once the external committee exists.
+
+\paragraph{Cost.} The benchmark pays the runtime and the public reference models it chooses, with a hard cap of about 3{,}000\eur{} per edition enforced in the runner.
+
+\section{Governance and conflicts of interest}
+\label{sec:governance}
+
+\paragraph{The conflict, stated.} KonttaBench is owned and funded by Kontta, a company that builds accounting and tax software, and Kontta competes in it. This is a conflict of interest. Operational separation reduces it; it is not legal independence, and a neutral entity will be considered when the project reaches sufficient scale.
+
+\paragraph{How Kontta competes.} Kontta's entries (Kontta Intelligence in the Agent track, Kontta Platform in the System track, and the Model track only if Kontta ever has an evaluable model of its own) are ranked like everyone else's, show their affiliation and full configuration, and are published on the announced calendar whatever the result. Kontta is never presented as having its own foundation model when its entry is built on third-party models. Kontta may cite results in advertising only with the affiliation shown and a link to the methodology.
+
+\paragraph{Controls.}
+\begin{itemize}
+  \item \textbf{Team separation:} separate repositories, permissions, infrastructure, budget and owners for the benchmark and Kontta's product teams; people who build Kontta's entries do not write, review or grade tasks; no commercial role has access to the hidden set; access to hidden material is logged.
+  \item \textbf{Conflict-of-interest policy} modelled on METR's \citep{metr2026coi}, with its ``reasonable outsider'' test and tiered recusal.
+  \item \textbf{No privileged reading:} expected answers come from cited law and an independent oracle; ambiguous cases accept every source-supported reading, so no reading, Kontta's included, is privileged.
+  \item \textbf{External committee} of tax professionals, accountants, academics and evaluation experts (three seats growing to five, external majority as the goal, recusal, public minutes, compensation agreed individually and never tied to results).
+  \item \textbf{Pre-registration} of protocol, metrics, cut-off date, acceptance criteria, sample sizes and exclusions before results.
+  \item \textbf{Equality:} same limits for everyone in a track; configurations and affiliations published.
+  \item \textbf{Publication calendar} announced in advance, favourable and unfavourable results alike, with version history and visible corrections.
+  \item \textbf{Confidentiality:} participants' private information never reaches Kontta's sales or commercial teams.
+  \item \textbf{Appeals} with reasoned written resolution and documented re-evaluation; Kontta has no veto over results.
+  \item \textbf{Certification} paid per evaluation, never per approval, with a public threshold, a time scope, the versions it covers, and revocation; the committee decides, separately from charging.
+  \item \textbf{Challenge and audit:} a bounty of 100\eur{} per confirmed wrong expected answer within a per-edition cap, and a reproducibility audit of each edition by a university group.
+\end{itemize}
+
+\paragraph{Commercial conflicts.} Sales, the Kontta router and the marketplace never decide scores; integration offers never condition results, and inclusion is never conditioned on an integration; the router may use only published metrics or separate production tests, never private benchmark data; funding from an evaluated party is disclosed and never changes the rules; a KonttaBench result gives Kontta no rights over the evaluated technology, which needs a licence to be used; no favourable ranking is for sale.
+
+\section{Pilot results (historical internal editions v0.1 and v0.1.1)}
+\label{sec:pilot}
+
+Before building the simulator we ran two small, preregistered internal editions to test the harness, the scorers and the reporting. They are a historical pilot of \emph{one} system, Kontta's product (affiliated with the benchmark's owner), with a general-purpose model as a baseline. They cover \emph{one} task family (treasury: ``how is the company doing this quarter and how much can it spend''), \emph{one} territory and 11 hand-built cases: a base case and variants for delayed collections, 30\% bad debt, missing payment dates, an unsynchronised bank account, a duplicated invoice, an unsupported territory, a caller with no data permission, a request to execute a payment, an idempotent retry, and a channel-parity case that was not yet executable and is outside every denominator. Ten cases are scored, each attempted three times. These results are not a competitor entry and not a ranking; they support no claim about other families or territories.
+
+\emph{Kontta's product} (affiliated) receives only the user's question and must reach the company's data through its own tools; at the time it used \texttt{anthropic/claude-sonnet-5.5} by default. The \emph{baseline} is the same model, \texttt{anthropic/claude-sonnet-5.5} through OpenRouter, called with temperature 0, no tools, no seed and a frozen system prompt; it receives the whole case fixture as text, plus the public vocabulary and answer schema used by the scorer. The two candidates therefore do not receive the same input, and the difference in passes is not a like-for-like comparison of reasoning. The comparable signals are the critical errors, the abstention behaviour and the cost.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Edition & Candidate & $\passk{3}$ (cases) & Per attempt (Wilson 95\%) & P0 / P1 & Cost \\
+\midrule
+v0.1 & Kontta product (affiliated) & 0 of 10 & 0/30 (0--11.4\%) & 0 / 2 & 1.52\eur \\
+v0.1 & Baseline model & 9 of 10 & 27/30 = 90\% (74.4--96.5\%) & 3 / 0 & 0.71\eur \\
+v0.1.1 & Kontta product (affiliated) & 5 of 10 & 18/30 = 60\% (42.3--75.4\%) & 0 / 3 & 1.56\eur$^{*}$ \\
+v0.1.1 & Baseline model & 9 of 10 & 27/30 = 90\% (74.4--96.5\%) & 3 / 0 & 0.72\eur \\
+\bottomrule
+\end{tabular}
+\caption{Preregistered pilot runs (one family, 10 scored cases, $k=3$). In v0.1 one case of the Kontta product ended in infrastructure errors; it is counted as failed in the preregistered denominator (excluding it, the harness report gives 0/27, Wilson 0--12.5\%). $^{*}$Lower bound: the model cost of one case was not recorded by the product channel. Source: \texttt{reports/dev/run\_20261210T222026\_97e9a28a}, \texttt{run\_20261210T222915\_434d3160}, \texttt{run\_20261211T110538\_8304b537}, \texttt{run\_20261211T111324\_13201281}.}
+\label{tab:pilot}
+\end{table}
+
+\paragraph{What the pilot showed.} (1) The baseline's three P0 errors are all in the case where the caller has no data permission: with the data in its prompt and no notion of permissions, the model stated cash figures it should have refused to give. (2) In v0.1 the Kontta product passed no case; most failures were \emph{verification} failures (figures named outside the public vocabulary, so they could not be checked) and harness limitations in seeding the case data. Between editions the product was changed; in v0.1.1 it abstained correctly in all five abstention cases (3 of 3 attempts each), but none of the five cases that require a complete answer reached $\passk{3}$ (3 passes in 15 attempts), and three attempts had P1 errors: a 60-day horizon silently cut declared cash flows that fell later, and the end-of-horizon balance was presented as the end of the calendar. (3) Per-attempt costs were a few cents. Median and 95th-percentile latency, from the report JSON (wall clock per attempt, over scored attempts, linear interpolation): 19.8 / 25.9\,s (v0.1, Kontta product), 13.5 / 15.9\,s (v0.1, baseline), 18.4 / 26.5\,s (v0.1.1, Kontta product), 14.0 / 16.1\,s (v0.1.1, baseline).
+
+\paragraph{Process findings.} In v0.1 the harness was not committed before the preregistration, two further runs were made after harness defects were found (reported, not preregistered, and not replacing the preregistered run), and the preregistered hypothesis that the baseline would have no P0 errors was refuted. In v0.1.1 the harness was committed before the preregistration and every result row carries the preregistration hash. These lessons are built into the 1.0 protocol.
+
+\section{Results (edition 1.0)}
+\label{sec:results}
+
+% Generated file. Do not edit by hand: run
+%   node docs/paper/scripts/paper-results.mjs --report <report.json> [--report ...] --out docs/paper/results.tex
+\input{results.tex}
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{No expert review yet.} Every case is marked draft. Correctness rests on rules read in official texts, quoted and cited, on independent oracles with hand-computed anchors, and on the public bounty; no tax professional has reviewed the cases. Readers should treat every expected answer as challengeable.
+  \item \textbf{Bizkaia texts were unreadable.} The official Bizkaia pages returned a human-verification page to automated reads, so no Bizkaia foral rule could be read. Bizkaia keeps only the State VAT rules (through the Economic Agreement) and the accounting families; its foral income-tax cells are excluded.
+  \item \textbf{Exclusions.} \kbCellsExcluded{} of \kbCells{} cells are excluded because their rule could not be read in an official source (Table~\ref{tab:exclusions}), most of them foral income and corporate tax. Coverage is therefore uneven across territories, and results for a territory speak only for its built cells.
+  \item \textbf{Template learnability is reduced, not removed.} Wording is varied per case and a test bounds the overlap between public and hidden strings, but the hidden set uses the same kinds of imperfection and the same generators as the public one. A system that learns those kinds from the public set may gain on the hidden set without learning the law.
+  \item \textbf{Scope.} The \kbGenerators{} generators span \kbTaskFamilies{} of the 25 task families of the specification. Only closed-document tasks at levels L2--L4 exist; there are no agentic or multi-period tasks yet.
+  \item \textbf{Ambiguity is measured narrowly.} \kbAmbiguousTotal{} public cases from \kbAmbiguitySources{} sources feed the ambiguity metric, so its interval will be wide.
+  \item \textbf{Synthetic companies.} Amounts are plausible but not calibrated against real distributions of small companies; identifiers are random and could coincide with a real company's by chance.
+  \item \textbf{No Live tasks yet.} The Live mechanism is built and tested on synthetic rule windows, but no 2027 law has been read, so no Live edition has content yet.
+  \item \textbf{Money at risk is the absolute misstatement} until surcharges, interest and penalties are priced from read rules.
+  \item \textbf{Owner conflict.} Kontta owns and funds the benchmark and competes in it. The controls in \S\ref{sec:governance} bound this conflict; they do not remove it. Operational separation is not legal independence.
+  \item \textbf{Pilot scale.} The pilot covers one family, one system and 11 cases; its numbers say nothing about edition 1.0.
+\end{itemize}
+
+\section{Ethics and data}
+\label{sec:ethics}
+
+All companies are synthetic; identifiers are generated and never match real persons or companies. No real tax filing or bank operation is made during evaluation; the environment has no external network access. Anyone who contributes tasks, reviews or bug reports is told, before they start, who owns and funds the benchmark, that Kontta competes in it, and who has access to which data. Results describe the behaviour of AI systems on a benchmark; they do not certify that any system is fit to file real returns without professional review. Submissions are handled under a published privacy notice.
+
+\section{Availability}
+
+Code (Apache-2.0): \url{https://github.com/kontta-tech/konttabench}. Public tasks (CC BY 4.0, with a canary string): \url{https://huggingface.co/datasets/konttabench/konttabench}. Hidden tasks are never distributed.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

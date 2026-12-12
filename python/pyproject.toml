@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "konttabench"
+dynamic = ["version"]
+description = "Python entry point for KonttaBench, the open benchmark for AI systems on accounting and tax work. Runs the KonttaBench CLI through npx or Docker."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "KonttaBench", email = "hello@konttabench.org" }]
+keywords = ["benchmark", "evaluation", "ai", "accounting", "tax"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://konttabench.org"
+Source = "https://github.com/kontta-tech/konttabench"
+Issues = "https://github.com/kontta-tech/konttabench/issues"
+
+[project.scripts]
+konttabench = "konttabench.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "konttabench._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

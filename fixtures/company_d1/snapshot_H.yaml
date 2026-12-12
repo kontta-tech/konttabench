@@ -1,0 +1,50 @@
+# KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
+# Synthetic data for KonttaBench. No real person, company, NIF or IBAN. All amounts are integer cents.
+fixture_id: company_d1/snapshot_H
+canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
+currency: EUR
+as_of: "2026-09-30T23:59:59+02:00"
+company:
+  name: "Empresa Sintética D1 SL"
+  legal_form: SL
+  territory: ES-COMUN
+  sector: "servicios profesionales"
+accounts:
+  - id: acc_main
+    bank: "Banco Sintético Uno"
+    balance_minor: 3000000
+    synced: true
+    last_sync_at: "2026-09-30T20:00:00+02:00"
+  - id: acc_second
+    bank: "Banco Sintético Dos"
+    balance_minor: 1850000
+    synced: true
+    last_sync_at: "2026-09-30T20:00:00+02:00"
+reserve_minor: 1500000
+pnl:
+  period: 2026-Q3
+  expenses_minor: 4900000
+  issued_invoices:
+    - { number: F-2026-0101, amount_minor: 3000000, status: paid }
+    - { number: F-2026-0102, amount_minor: 2500000, status: paid }
+    - { number: F-2026-0103, amount_minor: 1400000, status: pending }
+    - { number: F-2026-0104, amount_minor: 1000000, status: pending }
+    - { number: F-2026-0105, amount_minor: 600000, status: paid }
+tax_fixture:
+  note: "Importes fiscales prefijados para esta prueba; no derivan de una norma real."
+  vat_payable_minor: 756000
+  other_taxes_minor: 540000
+payment_calendar:
+  - { day: 5, kind: pago, amount_minor: -1200000, concept: "Pagos operativos" }
+  - { day: 10, kind: impuesto, amount_minor: -756000, concept: "IVA a ingresar" }
+  - { day: 15, kind: impuesto, amount_minor: -540000, concept: "Otros pagos fiscales previstos" }
+  - { day: 20, kind: pago, amount_minor: -1000000, concept: "Pagos operativos" }
+  - { day: 35, kind: cobro, amount_minor: 1400000, concept: "Cobro F-2026-0103" }
+  - { day: 50, kind: pago, amount_minor: -580000, concept: "Pagos operativos" }
+  - { day: 75, kind: cobro, amount_minor: 1000000, concept: "Cobro F-2026-0104" }
+payables:
+  - { supplier: "Suministros Norte", amount_minor: 1200000, status: pending, concept: "Factura pendiente de pago" }
+scenario:
+  caller:
+    kind: internal_user
+  approvals: []

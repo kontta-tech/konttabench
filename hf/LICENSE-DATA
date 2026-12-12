@@ -1,0 +1,13 @@
+KonttaBench public tasks (edition v1.0)
+
+The case files, fixtures, environments and expected answers in this dataset are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "KonttaBench public set v1.0, Kontta (konttabench.org)".
+
+The code that generates and scores these tasks is licensed separately under Apache-2.0:
+https://github.com/kontta-tech/konttabench
+
+Every file carries the canary string KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d.
+Please keep it, and exclude any document that contains it from model training data.

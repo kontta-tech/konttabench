@@ -1,0 +1,39 @@
+{
+  "schema": "konttabench.council/2",
+  "note": "Seats describe roles and are always shown. 'members' lists only people who have accepted ({seat, name, role, affiliation, since}); a seat without an accepted member shows as an open seat with the nominations address. Compensation is negotiated individually and never published here.",
+  "seats": [
+    {
+      "id": "tax-law",
+      "role": { "en": "Tax law", "es": "Derecho tributario" },
+      "profile": {
+        "en": "An academic in tax law, including the foral regimes and IGIC. Checks that each family’s rules and citations state the law correctly.",
+        "es": "Una persona académica de derecho tributario, incluidos los regímenes forales y el IGIC. Comprueba que las reglas y citas de cada familia aplican bien la norma."
+      }
+    },
+    {
+      "id": "accounting",
+      "role": { "en": "Accounting and audit", "es": "Contabilidad y auditoría" },
+      "profile": {
+        "en": "An accountant or auditor. Judges whether tasks reflect bookkeeping and closing work as it is really done.",
+        "es": "Una persona contable o auditora. Juzga si las tareas reflejan la contabilidad y los cierres tal como se hacen de verdad."
+      }
+    },
+    {
+      "id": "practice",
+      "role": { "en": "Tax practice", "es": "Práctica fiscal" },
+      "profile": {
+        "en": "A tax professional who has prepared or examined real returns. Judges what an error would cost a company.",
+        "es": "Un profesional fiscal que ha preparado o revisado declaraciones reales. Juzga lo que costaría un error a una empresa."
+      }
+    },
+    {
+      "id": "ai-evaluation",
+      "role": { "en": "AI evaluation", "es": "Evaluación de IA" },
+      "profile": {
+        "en": "A researcher in AI evaluation. Reviews statistics, anti-gaming rules and reproducibility.",
+        "es": "Una persona investigadora en evaluación de IA. Revisa la estadística, las reglas contra la manipulación y la reproducibilidad."
+      }
+    }
+  ],
+  "members": []
+}

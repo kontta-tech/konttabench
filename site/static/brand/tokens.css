@@ -1,0 +1,85 @@
+/*
+ * KonttaBench brand: the ONE place the sub-brand lives on the site (Kontta Intelligence, web v0).
+ * Source of truth: docs/intelligence/brand/konttabench/ (direction A, «casillas abiertas»; tokens.css and README.md there).
+ * This file is the light theme of those tokens (the KonttaBench pages are one ink slab, no OS dark switch) plus the four
+ * accent tokens the page master reads. Green is reserved for «Verificado» (--kb-verified), never decoration.
+ *
+ * Files in this folder, copied from the brand folder:
+ *   tokens.css                    this file
+ *   logo-horizontal-oscuro.svg    header logo on the ink ground (24 px minimum height)
+ *   lockup-by-kontta-oscuro.svg   «KonttaBench by Kontta» lockup (32 px minimum height), home hero
+ *   logo-horizontal.svg           the same on a light ground
+ *   favicon.svg, favicon-32.png, icon-180.png   tab icon and touch icon (build.mjs picks them up when they exist)
+ *   og.png                        1200 x 630 social card (no figures), used by every KonttaBench route
+ */
+:root {
+  --kb-font-display: "STIX Two Text", Georgia, serif;
+  --kb-font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --kb-font-data: "Spline Sans Mono", ui-monospace, monospace;
+  --kb-radius-badge: 3px;
+  --kb-radius-control: 6px;
+  --kb-radius-card: 12px;
+  color-scheme: light;
+  --kb-bg: #FAF8F4;
+  --kb-bg: oklch(98.0% 0.006 84.6);
+  --kb-surface: #FCFBF8;
+  --kb-surface: oklch(98.8% 0.004 91.5);
+  --kb-sunken: #F2EFE8;
+  --kb-sunken: oklch(95.3% 0.010 87.5);
+  --kb-text: #211F1B;
+  --kb-text: oklch(24.0% 0.008 84.6);
+  --kb-text-secondary: #57534B;
+  --kb-text-secondary: oklch(44.4% 0.014 84.6);
+  --kb-text-muted: #6E685E;
+  --kb-text-muted: oklch(52.0% 0.017 80.7);
+  --kb-rule: #E7E2D7;
+  --kb-rule: oklch(91.4% 0.016 86.4);
+  --kb-border-control: #8A8478;
+  --kb-border-control: oklch(61.5% 0.019 84.6);
+  --kb-mark: #211F1B;
+  --kb-mark: oklch(24.0% 0.008 84.6);
+  --kb-dot: #7AB89A;
+  --kb-dot: oklch(73.2% 0.078 162.7);
+  --kb-verified: #0E5F42;
+  --kb-verified: oklch(43.2% 0.088 162.9);
+  --kb-verified-bg: #E3EEE7;
+  --kb-verified-bg: oklch(93.9% 0.015 158.2);
+  --kb-self-declared: #57534B;
+  --kb-self-declared: oklch(44.4% 0.014 84.6);
+  --kb-focus: #2C4A8A;
+  --kb-focus: oklch(42.1% 0.112 263.4);
+  /* data-viz categórica: identidad de sistema o track, nunca posición */
+  --kb-viz-1: #005A9C;
+  --kb-viz-1: oklch(46.0% 0.129 249.7);
+  --kb-viz-2: #D55E00;
+  --kb-viz-2: oklch(62.1% 0.171 47.5);
+  --kb-viz-3: #CC79A7;
+  --kb-viz-3: oklch(67.9% 0.118 346.3);
+  --kb-viz-4: #56B4E9;
+  --kb-viz-4: oklch(73.5% 0.117 236.2);
+  --kb-viz-5: #E69F00;
+  --kb-viz-5: oklch(75.3% 0.158 76.8);
+  --kb-viz-6: #211F1B;
+  --kb-viz-6: oklch(24.0% 0.008 84.6);
+  --kb-viz-interval: #57534B;
+  --kb-seq-100: #edf5fb;
+  --kb-seq-100: oklch(96.6% 0.012 239.9);
+  --kb-seq-200: #c4d7e8;
+  --kb-seq-200: oklch(87.0% 0.031 245.2);
+  --kb-seq-300: #9db9d5;
+  --kb-seq-300: oklch(77.4% 0.051 248.5);
+  --kb-seq-400: #779cc2;
+  --kb-seq-400: oklch(68.0% 0.070 249.6);
+  --kb-seq-500: #537fae;
+  --kb-seq-500: oklch(58.5% 0.087 251.0);
+  --kb-seq-600: #2e629b;
+  --kb-seq-600: oklch(48.9% 0.107 252.7);
+  --kb-seq-700: #004587;
+  --kb-seq-700: oklch(39.4% 0.126 254.1);
+  /* what the page master reads */
+  --kb-accent: var(--kb-text);
+  --kb-accent-deep: var(--kb-text);
+  --kb-accent-soft: var(--kb-sunken);
+  --kb-accent-line: var(--kb-rule);
+}
+.kb-num { font-family: var(--kb-font-data); font-variant-numeric: tabular-nums; }

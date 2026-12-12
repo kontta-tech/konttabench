@@ -1,0 +1,9 @@
+{
+  "run_file": "run_20261210T224827_55d220d5.jsonl",
+  "edition": "v0.1",
+  "preregistration_sha256": "2204dcb6afe95c39401a1a40d5976e37926f318d65184dce6510edcfce6d89bd",
+  "preregistration_file": "runs/v0.1/PREREGISTRO.md",
+  "preregistration_commit": "f83b29195391938b9cf0a6f55d9a4436214846e4",
+  "status_against_preregistration": "post-hoc run (not preregistered)",
+  "backfilled": true
+}

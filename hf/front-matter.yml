@@ -1,0 +1,23 @@
+---
+license: cc-by-4.0
+language:
+  - es
+pretty_name: KonttaBench public set v1.0
+size_categories:
+  - n<1K
+task_categories:
+  - question-answering
+  - text-generation
+tags:
+  - benchmark
+  - evaluation
+  - accounting
+  - tax
+  - spain
+  - agents
+configs:
+  - config_name: default
+    data_files:
+      - split: dev
+        path: data/public.jsonl
+---

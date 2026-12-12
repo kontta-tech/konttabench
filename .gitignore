@@ -1,0 +1,32 @@
+node_modules/
+dist/
+*.tgz
+.env*
+.secrets*
+.vercel/
+.DS_Store
+
+# Sealed and rotating splits are never committed here (they are generated from a salt that is never published).
+cases/test/
+cases/live/
+expected/test/
+expected/live/
+reports/private/
+reports/internal/
+# Each attempt's raw tool-call arguments (runner privateDir) and local captures: never committed.
+reports/dev/private/
+reports/dev/blocked/
+reports/dev/rehearsal/
+*.salt
+salt*.txt
+
+# Python wrapper build output
+python/build/
+python/dist/
+python/**/*.egg-info/
+python/**/__pycache__/
+python/.venv/
+.pytest_cache/
+
+# Website build output
+site/public/

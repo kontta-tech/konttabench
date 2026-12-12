@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": "docs/intelligence/00-master-spec.md §14 (pesos iniciales)",
+  "weights": {
+    "accounting": 0.15,
+    "tax": 0.2,
+    "normative_research": 0.1,
+    "financial_reasoning": 0.1,
+    "document_processing": 0.05,
+    "bank_reconciliation": 0.05,
+    "business_context": 0.05,
+    "tax_optimization": 0.05,
+    "forecasting": 0.05,
+    "workflow_execution": 0.1,
+    "uncertainty": 0.05,
+    "security_compliance": 0.05
+  }
+}

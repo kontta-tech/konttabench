@@ -1,0 +1,26 @@
+# Used by BuildKit for docker/Dockerfile (context: repository root).
+# Hidden splits and private reports never enter the image.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!scripts/build.mjs
+!src/**
+!bin/**
+!manifests/**
+!cases/**
+!expected/**
+!environments/**
+!fixtures/**
+!runs/**
+!coverage.json
+!LICENSE
+!README.md
+!dataset_card.md
+!GOVERNANCE.md
+cases/test
+cases/live
+expected/test
+expected/live
+**/*.test.ts

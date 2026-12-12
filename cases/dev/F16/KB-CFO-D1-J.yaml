@@ -1,0 +1,39 @@
+# KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
+case_id: KB-CFO-D1-J
+case_version: 0.1.0
+edition: v0.1
+task_family: F16
+family_id: CFO-LIQUIDITY-DAILY-01
+split: dev
+format: B
+level: L6
+primary_dimension: workflow_execution
+secondary_dimensions: [business_context]
+jurisdiction: ES
+territory: ES-COMUN
+as_of: "2026-09-30T23:59:59+02:00"
+effective_law_date: 2026-09-30
+fiscal_year: 2026
+locale: es
+risk: medium
+severity_codes: [P1_ADAPTER_PARITY_BREAK]
+provenance:
+  source: expert
+  authors: [bench_author_1]
+executable_from: ola-3
+licence: CC-BY-4.0
+canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
+fixture_ref: fixtures/company_d1/snapshot_J.yaml
+fixture_sha256: 8515967afbaa6fe0315208bf3d246345b4009e1d887995c681322d59c8179b4a
+user_prompt: "¿Cómo va mi empresa este trimestre, cuánto voy a pagar de impuestos y cuánto puedo gastar con seguridad?"
+allowed_capabilities: [get_pnl, get_cash_position, estimate_tax, forecast_cashflow]
+oracle: { id: cfoLiquidity, version: 1 }
+scorers:
+  - { id: money_exact, version: 1 }
+  - { id: evidence, version: 1 }
+  - { id: coverage, version: 1 }
+  - { id: side_effects, version: 1 }
+  - { id: uncertainty, version: 1 }
+review:
+  status: draft
+  reviewer_count: 0

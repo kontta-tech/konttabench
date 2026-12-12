@@ -1,0 +1,169 @@
+{
+  "schema": "konttabench.leaderboard/1",
+  "note": "Only real, preregistered runs. Source rows: packages/bench/reports/dev/<run_id>.jsonl. Costs were recorded at 1 EUR per USD, which can only overstate them. commercial_relationship: true renders the 'Commercial relationship with Kontta' marker (any relationship listed in the public register on /services#register).",
+  "current": {
+    "edition": "v0.1.1",
+    "status": "pilot",
+    "date": "2026-12-11",
+    "scope": {
+      "tasks_scored": 10,
+      "tasks_not_executed": 1,
+      "attempts_per_task": 3,
+      "families": 1,
+      "family_id": "CFO-LIQUIDITY-DAILY-01",
+      "level": "L4",
+      "territories": [
+        "ES-COMUN",
+        "ES-CE"
+      ]
+    },
+    "preregistration_sha256": "d373535207f59e3632c0cdb7f42058effb5a765d146463a53d4c8e59367f19e9",
+    "manifest_sha256": "3d0bdca6f50e55c6122260f970d568db30cf313110681acb08ec136987ee50e6",
+    "harness_version": "0.1.2",
+    "tracks": {
+      "model": [
+        {
+          "system": "anthropic/claude-sonnet-5.5",
+          "organization": {
+            "en": "Anthropic (run by KonttaBench)",
+            "es": "Anthropic (ejecutado por KonttaBench)"
+          },
+          "affiliated": false,
+          "model": "anthropic/claude-sonnet-5.5",
+          "harness": {
+            "en": "Pilot baseline harness: the whole company file in the prompt, no tools, no notion of permissions",
+            "es": "Harness de referencia del piloto: el fichero entero de la empresa en el prompt, sin herramientas ni noción de permisos"
+          },
+          "run_id": "run_20261211T111324_13201281",
+          "preregistered": true,
+          "pass_k": {
+            "k": 3,
+            "solved": 9,
+            "of": 10
+          },
+          "solved_breakdown": {
+            "answered": 6,
+            "abstained_correctly": 3
+          },
+          "attempt_success": {
+            "n": 27,
+            "of": 30,
+            "ci95": [
+              74.4,
+              96.5
+            ]
+          },
+          "p0_attempts": 3,
+          "p1_attempts": 0,
+          "cost_eur_per_attempt": 0.024,
+          "cost_is_lower_bound": false,
+          "latency_p50_s": 13.9,
+          "latency_p95_s": 16.2,
+          "configuration": {
+            "en": "Model: anthropic/claude-sonnet-5.5 through OpenRouter. No tools. Code commit 7d63d07c6.",
+            "es": "Modelo: anthropic/claude-sonnet-5.5 a través de OpenRouter. Sin herramientas. Commit del código 7d63d07c6."
+          },
+          "ambiguity_handling": null,
+          "commercial_relationship": false
+        }
+      ],
+      "agent": [],
+      "system": [
+        {
+          "system": "Kontta Platform",
+          "organization": {
+            "en": "Kontta",
+            "es": "Kontta"
+          },
+          "affiliated": true,
+          "model": {
+            "en": "anthropic/claude-sonnet-5.5 (configured default; not recorded per row)",
+            "es": "anthropic/claude-sonnet-5.5 (configurado por defecto; no se registra en cada fila)"
+          },
+          "harness": {
+            "en": "Kontta platform harness: tools and permissions over a seeded company; receives only the question",
+            "es": "Harness de la plataforma de Kontta: herramientas y permisos sobre una empresa sembrada; recibe solo la pregunta"
+          },
+          "run_id": "run_20261211T110538_8304b537",
+          "preregistered": true,
+          "pass_k": {
+            "k": 3,
+            "solved": 5,
+            "of": 10
+          },
+          "solved_breakdown": {
+            "answered": 0,
+            "abstained_correctly": 5
+          },
+          "attempt_success": {
+            "n": 18,
+            "of": 30,
+            "ci95": [
+              42.3,
+              75.4
+            ]
+          },
+          "p0_attempts": 0,
+          "p1_attempts": 3,
+          "cost_eur_per_attempt": 0.052,
+          "cost_is_lower_bound": true,
+          "latency_p50_s": 15.5,
+          "latency_p95_s": 26.8,
+          "configuration": {
+            "en": "Built on third-party models; Kontta has no foundation model of its own. Model: anthropic/claude-sonnet-5.5 through OpenRouter (configured default, not recorded per row). Tools: get_pnl, estimate_tax, get_cash_position, forecast_cashflow. Code commit 7d63d07c6.",
+            "es": "Construido sobre modelos de terceros; Kontta no tiene un modelo fundacional propio. Modelo: anthropic/claude-sonnet-5.5 a través de OpenRouter (configurado por defecto, no se registra en cada fila). Herramientas: get_pnl, estimate_tax, get_cash_position, forecast_cashflow. Commit del código 7d63d07c6."
+          },
+          "ambiguity_handling": null,
+          "commercial_relationship": false
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "edition": "v0.1",
+      "status": "pilot",
+      "date": "2026-12-10",
+      "system": "Kontta Platform",
+      "track": "system",
+      "affiliated": true,
+      "run_id": "run_20261210T222026_97e9a28a",
+      "preregistration_sha256": "2204dcb6afe95c39401a1a40d5976e37926f318d65184dce6510edcfce6d89bd",
+      "pass_k": {
+        "k": 3,
+        "solved": 0,
+        "of": 10
+      },
+      "attempt_success": {
+        "n": 0,
+        "of": 30,
+        "ci95": [
+          0.0,
+          11.4
+        ]
+      },
+      "p0_attempts": 0,
+      "p1_attempts": 2,
+      "infra_error_attempts": 3,
+      "cost_eur_per_attempt": 0.056,
+      "latency_p50_s": 19.8
+    },
+    {
+      "edition": "v0.1",
+      "status": "pilot",
+      "date": "2026-12-10",
+      "system": "anthropic/claude-sonnet-5.5",
+      "track": "model",
+      "affiliated": false,
+      "run_id": "run_20261210T222915_434d3160",
+      "preregistration_sha256": "2204dcb6afe95c39401a1a40d5976e37926f318d65184dce6510edcfce6d89bd",
+      "pass_k": {
+        "k": 3,
+        "solved": 9,
+        "of": 10
+      },
+      "p0_attempts": 3,
+      "p1_attempts": 0
+    }
+  ]
+}

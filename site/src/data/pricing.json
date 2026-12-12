@@ -1,0 +1,83 @@
+{
+  "schema": "konttabench.pricing/2",
+  "note": "Services price list. price_eur null renders as 'Quoted in writing'. Fill prices only from measured costs; never invent. Certification is charged per evaluation, never per approval.",
+  "currency": "EUR",
+  "vat_note": {
+    "en": "Prices exclude VAT.",
+    "es": "Precios sin IVA."
+  },
+  "items": [
+    {
+      "id": "private",
+      "name": {
+        "en": "Private evaluation",
+        "es": "Evaluación privada"
+      },
+      "what": {
+        "en": "Your system on a private split, five repetitions per task, run against your endpoint. Signed report by family: pass^5, € at risk, silent errors, ambiguity handling, abstention, cost and latency, and your estimated position against the current leaderboard as a range.",
+        "es": "Tu sistema sobre un split privado, cinco repeticiones por tarea, ejecutado contra tu endpoint. Informe firmado por familia: pass^5, € en riesgo, errores silenciosos, gestión de la ambigüedad, abstención, coste y latencia, y tu posición estimada frente al leaderboard vigente, como un rango."
+      },
+      "price_eur": null
+    },
+    {
+      "id": "certification",
+      "name": {
+        "en": "Certification",
+        "es": "Certificación"
+      },
+      "what": {
+        "en": "A Certified-phase evaluation against the public threshold: the system beats the reference system of its track and has no critical amount or deadline error, both measured at pass^5. Charged per evaluation, the same whatever the outcome. Valid for the evaluated version and edition, and revocable. The price is set once the committee exists and published before certification opens.",
+        "es": "Una evaluación de la fase Certificada frente al umbral público: el sistema supera al sistema de referencia de su clasificación y no tiene ningún error crítico de importe ni de plazo, ambos medidos en pass^5. Se cobra por evaluación, igual sea cual sea el resultado. Válida para la versión y la edición evaluadas, y revocable. El precio se fija cuando exista el comité y se publica antes de que se abra la certificación."
+      },
+      "price_eur": null
+    },
+    {
+      "id": "continuous",
+      "name": {
+        "en": "Continuous testing",
+        "es": "Pruebas continuas"
+      },
+      "what": {
+        "en": "Scheduled private runs on every new version of your system, with paired comparisons between versions.",
+        "es": "Ejecuciones privadas programadas en cada versión nueva de tu sistema, con comparaciones pareadas entre versiones."
+      },
+      "price_eur": null
+    },
+    {
+      "id": "audit",
+      "name": {
+        "en": "Custom-model audit",
+        "es": "Auditoría de modelo propio"
+      },
+      "what": {
+        "en": "An evaluation of a model you trained or fine-tuned for accounting and tax, on the territories and families you use.",
+        "es": "Una evaluación de un modelo que has entrenado o ajustado para contabilidad e impuestos, en los territorios y familias que usas."
+      },
+      "price_eur": null
+    },
+    {
+      "id": "api",
+      "name": {
+        "en": "Metrics API",
+        "es": "API de métricas"
+      },
+      "what": {
+        "en": "Programmatic access to published results and their metadata, for dashboards and procurement processes.",
+        "es": "Acceso programático a los resultados publicados y sus metadatos, para cuadros de mando y procesos de compra."
+      },
+      "price_eur": null
+    },
+    {
+      "id": "licence",
+      "name": {
+        "en": "Evaluation-tool licence",
+        "es": "Licencia de herramientas de evaluación"
+      },
+      "what": {
+        "en": "A licence to run the company simulator and graders inside your own infrastructure, with private task generation.",
+        "es": "Una licencia para ejecutar el simulador de empresas y los evaluadores en tu propia infraestructura, con generación privada de tareas."
+      },
+      "price_eur": null
+    }
+  ]
+}
