@@ -61,7 +61,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "expect": "node scripts/expect.ts",
     "expect:check": "node scripts/expect.ts --check",
-    "export:hf": "node scripts/export-hf.mjs"
+    "export:hf": "node scripts/export-hf.mjs",
+    "readme:assets": "node scripts/readme-assets.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1",
