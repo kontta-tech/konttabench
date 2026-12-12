@@ -1,0 +1,6 @@
+{
+  "run_file": "pilot-1.0-cost_anthropic-claude-sonnet-5-5_20261212T145838.jsonl",
+  "edition": "v1.0",
+  "preregistration_sha256": "61d7bcb8e432a30ce6fc2a71a2284407bc8aa877a19ded04335c224df12db31f",
+  "preregistration_file": "runs/pilot-1.0-cost/PREREGISTRO.md"
+}

@@ -1,0 +1,1 @@
+{"case_id":"KB-F01-VAT-COMUN-P0002","attempt":1,"response":"","tool_calls":[],"effects":[],"notes":["format: response does not match the candidate response schema","uncertainty: response does not parse"],"transcript":[{"turn":1,"tokens_in":11657,"tokens_out":2000,"cost_eur":0.0021657,"tool_calls":[],"content_chars":0}]}

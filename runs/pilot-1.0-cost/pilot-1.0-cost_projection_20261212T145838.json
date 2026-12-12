@@ -1,0 +1,105 @@
+{
+  "projections": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "rows": [
+        {
+          "level": "L2",
+          "cases": 9,
+          "tokens_in": 55877,
+          "tokens_out": 10800,
+          "eur": 0.2198
+        },
+        {
+          "level": "L3",
+          "cases": 9,
+          "tokens_in": 49453,
+          "tokens_out": 10800,
+          "eur": 0.2069
+        },
+        {
+          "level": "L4",
+          "cases": 8,
+          "tokens_in": 42877,
+          "tokens_out": 9600,
+          "eur": 0.1818
+        },
+        {
+          "level": "L5",
+          "cases": 6,
+          "tokens_in": 3864665,
+          "tokens_out": 73500,
+          "eur": 8.4643
+        },
+        {
+          "level": "L6",
+          "cases": 4,
+          "tokens_in": 3953430,
+          "tokens_out": 63000,
+          "eur": 8.5369
+        },
+        {
+          "level": "L7",
+          "cases": 4,
+          "tokens_in": 2600290,
+          "tokens_out": 49000,
+          "eur": 5.6906
+        }
+      ],
+      "total_eur": 23.3003,
+      "worst_case_eur": 120
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "rows": [
+        {
+          "level": "L2",
+          "cases": 9,
+          "tokens_in": 55877,
+          "tokens_out": 10800,
+          "eur": 0.011
+        },
+        {
+          "level": "L3",
+          "cases": 9,
+          "tokens_in": 49453,
+          "tokens_out": 10800,
+          "eur": 0.0103
+        },
+        {
+          "level": "L4",
+          "cases": 8,
+          "tokens_in": 42877,
+          "tokens_out": 9600,
+          "eur": 0.0091
+        },
+        {
+          "level": "L5",
+          "cases": 6,
+          "tokens_in": 3864665,
+          "tokens_out": 73500,
+          "eur": 0.4232
+        },
+        {
+          "level": "L6",
+          "cases": 4,
+          "tokens_in": 3953430,
+          "tokens_out": 63000,
+          "eur": 0.4268
+        },
+        {
+          "level": "L7",
+          "cases": 4,
+          "tokens_in": 2600290,
+          "tokens_out": 49000,
+          "eur": 0.2845
+        }
+      ],
+      "total_eur": 1.1649,
+      "worst_case_eur": 120
+    }
+  ],
+  "total_eur": 24.4652,
+  "cap_eur": 50,
+  "proxy": "environment proxy (NODE_USE_ENV_PROXY=1)"
+}

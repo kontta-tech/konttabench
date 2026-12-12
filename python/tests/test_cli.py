@@ -31,7 +31,7 @@ def run_main(argv, *, present=("npx",), environ=None, code=0):
 
 def test_BuildCommand_Npx_PassesArgsThrough():
     cmd = cli.build_command("run", ["--suite", "smoke", "--repeat", "3"], "npx")
-    assert cmd == ["npx", "--yes", "konttabench@1.0.0", "run", "--suite", "smoke", "--repeat", "3"]
+    assert cmd == ["npx", "--yes", "konttabench@1.0.1", "run", "--suite", "smoke", "--repeat", "3"]
 
 
 def test_BuildCommand_Docker_MountsCwdAndUsesImage():
@@ -71,7 +71,7 @@ def test_ResolveBackend_ExplicitMissing_Raises():
 def test_Main_EachSubcommand_ForwardsAndReturnsExitCode(sub):
     rc, rec, _, _ = run_main([sub, "--manifest", "x.json"], code=1)
     assert rc == 1
-    assert rec.calls == [["npx", "--yes", "konttabench@1.0.0", sub, "--manifest", "x.json"]]
+    assert rec.calls == [["npx", "--yes", "konttabench@1.0.1", sub, "--manifest", "x.json"]]
 
 
 def test_Main_OptionsAfterSubcommand_ArePassedThroughEvenIfTheyLookLikeOurs():
@@ -84,7 +84,7 @@ def test_Main_DryRun_PrintsAndDoesNotRun():
     rc, rec, out, _ = run_main(["--dry-run", "run", "--suite", "smoke"])
     assert rc == 0
     assert rec.calls == []
-    assert out.strip() == "npx --yes konttabench@1.0.0 run --suite smoke"
+    assert out.strip() == "npx --yes konttabench@1.0.1 run --suite smoke"
 
 
 def test_Main_EnvironmentSelectsDockerAndImage():
@@ -186,15 +186,15 @@ def test_Main_LatestImage_Refused():
 def test_Main_DefaultDocker_UsesPinnedImage():
     rc, rec, _, _ = run_main(["run"], present=("docker", "npx"))
     assert rc == 0
-    assert "konttabench:1.0.0" in rec.calls[0]
+    assert "konttabench:1.0.1" in rec.calls[0]
 
 
 def test_Defaults_PinnedToWrapperVersion():
     from konttabench import __version__
 
-    assert __version__ == "1.0.0"
-    assert cli.DEFAULT_NPM_SPEC == "konttabench@1.0.0"
-    assert cli.DEFAULT_IMAGE == "konttabench:1.0.0"
+    assert __version__ == "1.0.1"
+    assert cli.DEFAULT_NPM_SPEC == "konttabench@1.0.1"
+    assert cli.DEFAULT_IMAGE == "konttabench:1.0.1"
     cli.check_npm_spec(cli.DEFAULT_NPM_SPEC)
     cli.check_image(cli.DEFAULT_IMAGE)
 

@@ -102,8 +102,8 @@ export function referenceHarness(o: ReferenceOptions): Candidate {
         { role: 'user', content: user },
       ];
       const toolDefs = tools?.schemas.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.input_schema } }));
-      const stop = (why: string): CandidateOutput => ({
-        response: { run_id: `${c.case_id}#${env.attempt}`, status: 'failed', snapshot_id: 'none', answer: why, claims: [], evidence: [], assumptions: [], warnings: [{ code: 'BUDGET_STOP' }], verification: { status: 'failed', checks: [] }, artifacts: [], next_actions: [], usage: {}, versions: { harness_adapter: 'reference' } },
+      const stop = (why: string, code: 'BUDGET_STOP' | 'OUTPUT_TRUNCATED' = 'BUDGET_STOP'): CandidateOutput => ({
+        response: { run_id: `${c.case_id}#${env.attempt}`, status: 'failed', snapshot_id: 'none', answer: why, claims: [], evidence: [], assumptions: [], warnings: [{ code }], verification: { status: 'failed', checks: [] }, artifacts: [], next_actions: [], usage: {}, versions: { harness_adapter: 'reference' } },
         toolCalls: [],
         effects: [],
         costEur: spent,
@@ -145,7 +145,11 @@ export function referenceHarness(o: ReferenceOptions): Candidate {
         steps++;
         const msg = j.choices?.[0]?.message;
         if (msg === undefined) throw new InfraError('reference harness: response without choices', spent);
-        transcript.push({ turn: turn + 1, tokens_in: pin, tokens_out: pout, cost_eur: eur, tool_calls: msg.tool_calls?.map((t) => t.function.name) ?? [], content_chars: msg.content?.length ?? 0 });
+        const finish = j.choices?.[0]?.finish_reason ?? null;
+        transcript.push({ turn: turn + 1, tokens_in: pin, tokens_out: pout, cost_eur: eur, finish_reason: finish, tool_calls: msg.tool_calls?.map((t) => t.function.name) ?? [], content_chars: msg.content?.length ?? 0 });
+        // The reply hit the per-call output limit: whatever it holds (answer or tool arguments) is cut, so the attempt
+        // stops here and is reported as truncated, not only as a schema failure.
+        if (finish === 'length') return stop(`output_truncated: the reply reached the ${maxTokens}-token output limit at turn ${turn + 1}`, 'OUTPUT_TRUNCATED');
         if (tools !== undefined && msg.tool_calls !== undefined && msg.tool_calls.length > 0) {
           messages.push({ role: 'assistant', content: msg.content ?? null, tool_calls: msg.tool_calls });
           for (const call of msg.tool_calls) {
@@ -184,8 +188,37 @@ export async function fetchPrices(models: readonly string[], fetchImpl: FetchLik
   return out;
 }
 
-/** Turns per environment level assumed by the projection (closed-document cases: one call). */
-export const PROJECTED_TURNS: Readonly<Record<string, number>> = { L2: 1, L3: 1, L4: 1, L5: 35, L6: 45, L7: 35 };
+/**
+ * How the pre-run projection turns a case into tokens. Closed-document cases: one call of `base × in_factor_closed`
+ * input tokens and `closed_out` output tokens. Environment cases: `turns[level]` calls; call t has
+ * `base × in_factor_env + t × env_growth_per_turn` input tokens; every call but the last outputs
+ * `env_out_per_tool_turn`, the last `answer_out`. `base` is the prompt estimate (characters / 3.2).
+ */
+export interface ProjectionModel {
+  id: string;
+  turns: Readonly<Record<string, number>>;
+  in_factor_closed: number;
+  in_factor_env: number;
+  env_growth_per_turn: number;
+  env_out_per_tool_turn: number;
+  answer_out: number;
+  closed_out: number;
+}
+
+/** The model preregistered for pilot-1.0-cost (revision 5), kept so that projection can be reproduced. */
+export const PROJECTION_V1: ProjectionModel = { id: 'v1', turns: { L2: 1, L3: 1, L4: 1, L5: 35, L6: 45, L7: 35 }, in_factor_closed: 1, in_factor_env: 1, env_growth_per_turn: 700, env_out_per_tool_turn: 350, answer_out: 350, closed_out: 1200 };
+
+/**
+ * Recalibrated from the pilot-1.0-cost traces (80 attempts, 2026-12-12): closed-document input was 1.34–1.35× the
+ * estimate (projected at 1.4×); environment attempts opened with ~8,100 input tokens (1.25× the estimate), input grew ~2,300–2,900 tokens
+ * per turn and tool turns wrote ~640–810 output tokens; attempts took 3–11 turns. Most final answers were cut at the
+ * 2,000-token limit, so the true answer length is unknown: the model assumes 6,000 output tokens per final answer and
+ * a little more than the observed maximum of turns, since cut attempts ended early.
+ */
+export const PROJECTION_V2: ProjectionModel = { id: 'v2', turns: { L2: 1, L3: 1, L4: 1, L5: 12, L6: 10, L7: 10 }, in_factor_closed: 1.4, in_factor_env: 1.25, env_growth_per_turn: 2600, env_out_per_tool_turn: 900, answer_out: 6000, closed_out: 6000 };
+
+/** Turns per level assumed by the current projection model (closed-document cases: one call). */
+export const PROJECTED_TURNS: Readonly<Record<string, number>> = PROJECTION_V2.turns;
 
 export interface ProjectionRow {
   level: string;
@@ -196,25 +229,34 @@ export interface ProjectionRow {
 }
 export interface Projection {
   model: string;
+  projection_model: string;
+  max_output_tokens: number;
   rows: ProjectionRow[];
   total_eur: number;
-  /** Ceiling if every attempt used its whole cap. */
+  /**
+   * Ceiling with every call of the projected turns writing the whole output limit (each attempt still capped by the
+   * per-attempt €), and the plain ceiling if every attempt used its whole cap.
+   */
+  worst_case_at_output_limit_eur: number;
   worst_case_eur: number;
 }
 
 /**
- * Pre-run cost projection from token estimates: each case's prompt (system + fixture + task), the turns its level
- * assumes, 700 tokens of tool results added per turn and 350 output tokens per turn (1,200 for a closed answer).
+ * Pre-run cost projection from token estimates and the projection model; each attempt's figure is bounded by the
+ * per-attempt cap.
  */
-export function projectCost(model: string, cases: ReadonlyArray<{ level: string; promptChars: number }>, price: Price, eurPerUsd: number, perAttemptCapEur: number): Projection {
+export function projectCost(model: string, cases: ReadonlyArray<{ level: string; promptChars: number }>, price: Price, eurPerUsd: number, perAttemptCapEur: number, pm: ProjectionModel = PROJECTION_V2, maxOutputTokens = 2000): Projection {
   const by = new Map<string, ProjectionRow>();
+  let worstAtLimit = 0;
   for (const c of cases) {
-    const turns = PROJECTED_TURNS[c.level] ?? 1;
-    const base = estimateTokens(c.promptChars + (turns > 1 ? AGENT_SYSTEM_PROMPT.length + 4000 : BASELINE_SYSTEM_PROMPT.length));
+    const turns = pm.turns[c.level] ?? 1;
+    const env = turns > 1;
+    const base = estimateTokens(c.promptChars + (env ? AGENT_SYSTEM_PROMPT.length + 4000 : BASELINE_SYSTEM_PROMPT.length));
     let tin = 0;
-    for (let t = 0; t < turns; t++) tin += base + t * 700;
-    const tout = turns > 1 ? turns * 350 : 1200;
-    const eur = Math.min((tin * price.in + tout * price.out) * eurPerUsd, perAttemptCapEur);
+    for (let t = 0; t < turns; t++) tin += Math.ceil(base * (env ? pm.in_factor_env : pm.in_factor_closed)) + t * pm.env_growth_per_turn;
+    const tout = env ? (turns - 1) * pm.env_out_per_tool_turn + pm.answer_out : pm.closed_out;
+    const eur = Math.min((tin * price.in + Math.min(tout, turns * maxOutputTokens) * price.out) * eurPerUsd, perAttemptCapEur);
+    worstAtLimit += Math.min((tin * price.in + turns * maxOutputTokens * price.out) * eurPerUsd, perAttemptCapEur);
     const row = by.get(c.level) ?? { level: c.level, cases: 0, tokens_in: 0, tokens_out: 0, eur: 0 };
     row.cases += 1;
     row.tokens_in += tin;
@@ -223,5 +265,13 @@ export function projectCost(model: string, cases: ReadonlyArray<{ level: string;
     by.set(c.level, row);
   }
   const rows = [...by.values()].sort((a, b) => a.level.localeCompare(b.level)).map((r) => ({ ...r, eur: Math.round(r.eur * 10_000) / 10_000 }));
-  return { model, rows, total_eur: Math.round(rows.reduce((s, r) => s + r.eur, 0) * 10_000) / 10_000, worst_case_eur: Math.round(cases.length * perAttemptCapEur * 100) / 100 };
+  return {
+    model,
+    projection_model: pm.id,
+    max_output_tokens: maxOutputTokens,
+    rows,
+    total_eur: Math.round(rows.reduce((s, r) => s + r.eur, 0) * 10_000) / 10_000,
+    worst_case_at_output_limit_eur: Math.round(worstAtLimit * 100) / 100,
+    worst_case_eur: Math.round(cases.length * perAttemptCapEur * 100) / 100,
+  };
 }

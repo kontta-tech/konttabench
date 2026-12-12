@@ -20,7 +20,7 @@ import { HARNESS_OLA, runSuite } from './runner';
 import { fetchDrandRound } from './sim/drand';
 import { editionCommitment, sha256Bytes } from './sim/seeds';
 import { mcpToolList, toolSchemas } from './env/schemas';
-import { PILOT_ID, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, runPilot } from './pilot';
+import { PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSpec, runPilot } from './pilot';
 import type { FetchLike } from './adapters/openrouter';
 import { generateLiveSet, liveCommitment, liveSetDir } from './sim/live';
 import { EDITION, PUBLIC_SET_DIR, composition, generateHiddenSet, generatePublicSet, hiddenSetDir, writeSet } from './sim/sets';
@@ -30,7 +30,7 @@ import { InfraError } from './types';
 export const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /**
  * Ola 1c fix round 1 (I-3): where every run keeps its private copy of the raw tool arguments, keyed by run id, whatever
- * --out is (an --out under a tracked folder would publish them). Git-ignored: packages/bench/reports/dev/private/.
+ * --out is (an --out under a tracked folder would publish them). Git-ignored: reports/dev/private/.
  */
 export const PRIVATE_ROOT = join(PACKAGE_ROOT, 'reports', 'dev', 'private');
 
@@ -71,9 +71,10 @@ const USAGE = `konttabench <command> [options]
                                         --salt-sha256 the salt must match the published commitment
   generate --split live --quarter <YYYY-Tn> --beacon-round <n> (--beacon-randomness <hex> | --fetch-beacon) --salt-file <p> --out <root>
                                         draws a Live edition (v1.0-live-YYYY-Tn) only from rules whose validity starts in that quarter
-  pilot --models <id>[,<id>] --out <dir> (--preregistration <file> | --dry-run) [--budget-eur 50] [--budget-eur-per-attempt 3]
-        [--eur-per-usd <n>] [--max-turns <n>] [--concurrency 1]
-                                        pilot-1.0-cost through the reference harness: prints the cost projection before any
+  pilot --models <id>[,<id>] --out <dir> (--preregistration <file> | --dry-run) [--pilot-id pilot-1.0-cost-2] [--budget-eur 50]
+        [--budget-eur-per-attempt 3] [--eur-per-usd <n>] [--max-output-tokens <n>] [--max-turns <n>] [--concurrency 1]
+                                        a preregistered pilot (default pilot-1.0-cost-2: 16,000 output tokens per call; pilot-1.0-cost:
+                                        2,000) on the 40-case pilot manifest through the reference harness: prints the cost projection before any
                                         model call, refuses if it exceeds the cap, hard stop at the cap; key from OPENROUTER_API_KEY;
                                         --dry-run uses a scripted fake model (no network). pilot --write-manifest rebuilds its manifest
   tools [--track agent|system] [--mcp]  prints the environment tool schemas (plain JSON, or an MCP tools/list result)
@@ -417,8 +418,15 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
         const models = (one(a, 'models') ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '');
         if (models.length === 0) throw new UsageError('pass the model ids with --models <id>[,<id>...]');
         if ((num(a, 'concurrency') ?? 1) !== 1) throw new UsageError('--concurrency: the pilot runs with concurrency 1');
+        let spec;
+        try {
+          spec = pilotSpec(one(a, 'pilot-id'));
+        } catch (err) {
+          throw new UsageError((err as Error).message);
+        }
+        const PILOT_ID = spec.id;
         const prereg = preregistrationOf(a);
-        if (!dry && prereg === undefined) throw new UsageError('a pilot run needs --preregistration runs/pilot-1.0-cost/PREREGISTRO.md');
+        if (!dry && prereg === undefined) throw new UsageError(`a pilot run needs --preregistration ${spec.preregistration}`);
         const outDir = need(a, 'out');
         mkdirSync(outDir, { recursive: true });
         const manifest = loadManifest(join(PACKAGE_ROOT, PILOT_MANIFEST));
@@ -434,6 +442,8 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
             eurPerUsd: num(a, 'eur-per-usd') ?? 1,
             key: dry ? 'dry-run' : process.env.OPENROUTER_API_KEY,
             fetch: dry ? fakeModelFetch() : (globalThis.fetch as unknown as FetchLike),
+            pilotId: spec.id,
+            ...(num(a, 'max-output-tokens') !== undefined ? { maxTokens: num(a, 'max-output-tokens') } : {}),
             ...(num(a, 'max-turns') !== undefined ? { maxTurns: num(a, 'max-turns') } : {}),
             ...(prereg !== undefined ? { preregistration: prereg } : {}),
             runId: runIdOf,

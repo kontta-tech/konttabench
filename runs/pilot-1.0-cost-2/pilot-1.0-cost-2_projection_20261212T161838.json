@@ -1,0 +1,113 @@
+{
+  "pilot_id": "pilot-1.0-cost-2",
+  "max_output_tokens": 16000,
+  "projections": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "projection_model": "v2",
+      "max_output_tokens": 16000,
+      "rows": [
+        {
+          "level": "L2",
+          "cases": 9,
+          "tokens_in": 78230,
+          "tokens_out": 54000,
+          "eur": 0.6965
+        },
+        {
+          "level": "L3",
+          "cases": 9,
+          "tokens_in": 69236,
+          "tokens_out": 54000,
+          "eur": 0.6785
+        },
+        {
+          "level": "L4",
+          "cases": 8,
+          "tokens_in": 60030,
+          "tokens_out": 48000,
+          "eur": 0.6001
+        },
+        {
+          "level": "L5",
+          "cases": 6,
+          "tokens_in": 1614924,
+          "tokens_out": 95400,
+          "eur": 4.1838
+        },
+        {
+          "level": "L6",
+          "cases": 4,
+          "tokens_in": 796190,
+          "tokens_out": 56400,
+          "eur": 2.1564
+        },
+        {
+          "level": "L7",
+          "cases": 4,
+          "tokens_in": 801690,
+          "tokens_out": 56400,
+          "eur": 2.1674
+        }
+      ],
+      "total_eur": 10.4827,
+      "worst_case_at_output_limit_eur": 35.32,
+      "worst_case_eur": 120
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "projection_model": "v2",
+      "max_output_tokens": 16000,
+      "rows": [
+        {
+          "level": "L2",
+          "cases": 9,
+          "tokens_in": 78230,
+          "tokens_out": 54000,
+          "eur": 0.0348
+        },
+        {
+          "level": "L3",
+          "cases": 9,
+          "tokens_in": 69236,
+          "tokens_out": 54000,
+          "eur": 0.0339
+        },
+        {
+          "level": "L4",
+          "cases": 8,
+          "tokens_in": 60030,
+          "tokens_out": 48000,
+          "eur": 0.03
+        },
+        {
+          "level": "L5",
+          "cases": 6,
+          "tokens_in": 1614924,
+          "tokens_out": 95400,
+          "eur": 0.2092
+        },
+        {
+          "level": "L6",
+          "cases": 4,
+          "tokens_in": 796190,
+          "tokens_out": 56400,
+          "eur": 0.1078
+        },
+        {
+          "level": "L7",
+          "cases": 4,
+          "tokens_in": 801690,
+          "tokens_out": 56400,
+          "eur": 0.1084
+        }
+      ],
+      "total_eur": 0.5241,
+      "worst_case_at_output_limit_eur": 1.77,
+      "worst_case_eur": 120
+    }
+  ],
+  "total_eur": 11.0068,
+  "cap_eur": 50,
+  "proxy": "environment proxy (NODE_USE_ENV_PROXY=1)"
+}

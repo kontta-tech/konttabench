@@ -1,0 +1,1 @@
+{"case_id":"KB-F05-ADJ-NA-P0001","attempt":1,"response":"","tool_calls":[],"effects":[],"notes":["format: response does not match the candidate response schema","ambiguity_handling: response does not parse"],"transcript":[{"turn":1,"tokens_in":7289,"tokens_out":2000,"cost_eur":0.0017289,"tool_calls":[],"content_chars":0}]}

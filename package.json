@@ -1,6 +1,6 @@
 {
   "name": "konttabench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "KonttaBench: open benchmark for AI systems on Spanish accounting, tax and finance work. Harness, scorers, company simulator and the public case set.",
   "license": "Apache-2.0",
@@ -47,6 +47,7 @@
     "fixtures/",
     "manifests/",
     "runs/",
+    "!runs/*/traces/",
     "src/weights.v1.json",
     "coverage.json",
     "dataset_card.md",

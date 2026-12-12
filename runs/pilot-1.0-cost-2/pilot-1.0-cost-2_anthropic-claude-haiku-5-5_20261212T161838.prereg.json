@@ -1,0 +1,6 @@
+{
+  "run_file": "pilot-1.0-cost-2_anthropic-claude-haiku-5-5_20261212T161838.jsonl",
+  "edition": "v1.0",
+  "preregistration_sha256": "ce00ad1638fbe54e4a729555cff9e8618d2ba88516a657e7813302b2c7f2ef70",
+  "preregistration_file": "runs/pilot-1.0-cost-2/PREREGISTRO.md"
+}

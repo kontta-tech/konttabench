@@ -42,27 +42,27 @@ España: territorio común, Álava, Bizkaia, Gipuzkoa, Navarra y Canarias.
 ## Inicio rápido
 
 Necesitas Node.js 22.18 o posterior, o Docker, o Python 3 con cualquiera de los dos. Los comandos se han comprobado con
-los paquetes publicados 1.0.0.
+los paquetes publicados 1.0.1.
 
 <details open>
 <summary><b>npm</b>: regenerar, comprobar y ejecutar el conjunto público</summary>
 
 ```bash
 # regenera los 300 casos públicos desde sus semillas publicadas
-npx konttabench@1.0.0 generate --split public --out public-set/
+npx konttabench@1.0.1 generate --split public --out public-set/
 
 # comprueba cada caso, respuesta esperada y peso frente al manifest sellado (SHA-256)
-npx konttabench@1.0.0 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.0.1 validate --manifest public-set/manifests/v1.0/public.json
 
 # ejecuta un modelo a través de OpenRouter: cinco intentos por caso, tope de gasto, tu clave y tu inferencia
-npx konttabench@1.0.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.0.1 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<proveedor/modelo> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # resume la ejecución por territorio (o task_family, level, format, track, slice)
-npx konttabench@1.0.0 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.0.1 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.0.0 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
+`npx konttabench@1.0.1 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
 stdin), `rank`, `compare`, `gate` y `tools` (los esquemas de herramientas del entorno de agentes, en JSON o como MCP).
 </details>
 
@@ -70,7 +70,7 @@ stdin), `rank`, `compare`, `gate` y `tools` (los esquemas de herramientas del en
 <summary><b>pip</b>: la misma CLI desde Python</summary>
 
 ```bash
-pip install konttabench==1.0.0
+pip install konttabench==1.0.1
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -84,8 +84,8 @@ imagen construida como se indica abajo. Ver [`python/README.md`](python/README.m
 <summary><b>Docker</b>: construir la imagen desde este repositorio</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.0.0 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.0.1 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.1 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Las imágenes no se publican en ningún registro. La imagen solo contiene material público; los conjuntos ocultos nunca

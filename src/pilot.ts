@@ -9,8 +9,8 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type { FetchLike } from './adapters/openrouter';
-import { OPENROUTER_CHAT_URL, OPENROUTER_MODELS_URL, RunBudget, fetchPrices, projectCost, referenceHarness } from './adapters/referenceHarness';
-import type { Price, Projection } from './adapters/referenceHarness';
+import { OPENROUTER_CHAT_URL, OPENROUTER_MODELS_URL, PROJECTION_V1, PROJECTION_V2, RunBudget, fetchPrices, projectCost, referenceHarness } from './adapters/referenceHarness';
+import type { Price, Projection, ProjectionModel } from './adapters/referenceHarness';
 import { loadCaseBundle } from './dataset';
 import { loadManifest, sealManifest } from './manifest';
 import type { Manifest, ManifestCaseEntryT } from './manifest';
@@ -18,6 +18,29 @@ import { runSuite } from './runner';
 import type { ResultRow } from './types';
 
 export const PILOT_ID = 'pilot-1.0-cost';
+
+/**
+ * Preregistered pilots on the same 40-case manifest. pilot-1.0-cost ran with a 2,000-token output limit, which cut
+ * most final answers; pilot-1.0-cost-2 repeats it with a 16,000-token limit and the projection recalibrated from the
+ * first run's traces.
+ */
+export interface PilotSpec {
+  id: string;
+  max_output_tokens: number;
+  projection: ProjectionModel;
+  preregistration: string;
+}
+export const PILOTS: Readonly<Record<string, PilotSpec>> = {
+  'pilot-1.0-cost': { id: 'pilot-1.0-cost', max_output_tokens: 2000, projection: PROJECTION_V1, preregistration: 'runs/pilot-1.0-cost/PREREGISTRO.md' },
+  'pilot-1.0-cost-2': { id: 'pilot-1.0-cost-2', max_output_tokens: 16_000, projection: PROJECTION_V2, preregistration: 'runs/pilot-1.0-cost-2/PREREGISTRO.md' },
+};
+/** The pilot the CLI runs unless `--pilot-id` says otherwise. */
+export const CURRENT_PILOT = 'pilot-1.0-cost-2';
+export function pilotSpec(id: string = CURRENT_PILOT): PilotSpec {
+  const p = PILOTS[id];
+  if (p === undefined) throw new Error(`unknown pilot ${id} (known: ${Object.keys(PILOTS).join(', ')})`);
+  return p;
+}
 export const PILOT_CREATED_AT = '2026-12-12T18:00:00+01:00';
 export const PILOT_MANIFEST = join('manifests', 'v1.0', `${PILOT_ID}.json`);
 /** Closed-document cases in the sample (L2–L4), one per generator. */
@@ -82,12 +105,15 @@ export interface PilotOptions {
   key: string | undefined;
   fetch: FetchLike;
   maxTurns?: number;
+  /** Per-call output-token limit; default: the pilot's (`PILOTS[pilotId].max_output_tokens`). Recorded in every row. */
   maxTokens?: number;
+  /** Which preregistered pilot (default `CURRENT_PILOT`): sets the output limit and the projection model. */
+  pilotId?: string;
   preregistration?: { sha256: string };
   runId?: (model: string) => string;
   traceDir?: string;
   /** Called with the projection before any model call. */
-  onProjection: (p: { projections: Projection[]; total_eur: number; cap_eur: number; proxy: string }) => void;
+  onProjection: (p: { pilot_id: string; max_output_tokens: number; projections: Projection[]; total_eur: number; cap_eur: number; proxy: string }) => void;
   onRow?: (row: ResultRow) => void;
   now?: () => Date;
 }
@@ -104,6 +130,8 @@ export interface LevelSummary {
   not_executed: number;
   /** Attempts the harness stopped at the turn limit (no final answer) or at the per-attempt € cap. */
   turn_limit: number;
+  /** Attempts stopped because a reply reached the per-call output limit (finish_reason «length»). */
+  output_truncated: number;
   cost_cap_stop: number;
 }
 
@@ -124,6 +152,7 @@ export function summarizeByLevel(rows: readonly ResultRow[]): LevelSummary[] {
       not_executed: rs.filter((r) => r.status === 'not_executed').length,
       turn_limit: rs.filter((r) => (r.note ?? '').includes('harness_stop: no final answer')).length,
       cost_cap_stop: rs.filter((r) => (r.note ?? '').includes('harness_stop: per-attempt cap')).length,
+      output_truncated: rs.filter((r) => (r.note ?? '').includes('harness_stop: output_truncated')).length,
     };
   });
 }
@@ -139,9 +168,11 @@ export async function runPilot(o: PilotOptions): Promise<{ rows: Record<string, 
     if (!b.ok) throw new PilotRefused(`case ${e.case_id}: ${b.reason}`);
     return { level: e.level, promptChars: b.fixtureText.length + b.case.user_prompt.length };
   });
-  const projections = o.models.map((m) => projectCost(m, cases, prices[m]!, o.eurPerUsd, o.perAttemptEur));
+  const spec = pilotSpec(o.pilotId);
+  const maxTokens = o.maxTokens ?? spec.max_output_tokens;
+  const projections = o.models.map((m) => projectCost(m, cases, prices[m]!, o.eurPerUsd, o.perAttemptEur, spec.projection, maxTokens));
   const total = Math.round(projections.reduce((s, p) => s + p.total_eur, 0) * 10_000) / 10_000;
-  o.onProjection({ projections, total_eur: total, cap_eur: o.budgetEur, proxy: process.env.NODE_USE_ENV_PROXY === '1' ? 'environment proxy (NODE_USE_ENV_PROXY=1)' : 'none' });
+  o.onProjection({ pilot_id: spec.id, max_output_tokens: maxTokens, projections, total_eur: total, cap_eur: o.budgetEur, proxy: process.env.NODE_USE_ENV_PROXY === '1' ? 'environment proxy (NODE_USE_ENV_PROXY=1)' : 'none' });
   if (total > o.budgetEur) throw new PilotRefused(`projected ${total} € exceeds the cap of ${o.budgetEur} €: nothing was run`);
   if (o.key === undefined || o.key === '') throw new PilotRefused('OPENROUTER_API_KEY is not set: nothing was run');
 
@@ -149,7 +180,7 @@ export async function runPilot(o: PilotOptions): Promise<{ rows: Record<string, 
   const rows: Record<string, ResultRow[]> = {};
   const byLevel: Record<string, LevelSummary[]> = {};
   for (const model of o.models) {
-    const candidate = referenceHarness({ model, track: 'agent', key: o.key, price: prices[model]!, eurPerUsd: o.eurPerUsd, runBudget: budget, perAttemptCapEur: o.perAttemptEur, fetch: o.fetch, ...(o.maxTurns !== undefined ? { maxTurns: o.maxTurns } : {}), ...(o.maxTokens !== undefined ? { maxTokens: o.maxTokens } : {}) });
+    const candidate = referenceHarness({ model, track: 'agent', key: o.key, price: prices[model]!, eurPerUsd: o.eurPerUsd, runBudget: budget, perAttemptCapEur: o.perAttemptEur, fetch: o.fetch, maxTokens, ...(o.maxTurns !== undefined ? { maxTurns: o.maxTurns } : {}) });
     const out: ResultRow[] = [];
     // Concurrency 1: runSuite runs attempts one after another. The runner's budget is what is left of the cap.
     for await (const row of runSuite(o.manifest, candidate, {
@@ -163,8 +194,9 @@ export async function runPilot(o: PilotOptions): Promise<{ rows: Record<string, 
       ...(o.preregistration !== undefined ? { preregistration: o.preregistration } : {}),
       ...(o.now !== undefined ? { now: o.now } : {}),
     })) {
-      out.push(row);
-      o.onRow?.(row);
+      const r: ResultRow = { ...row, pilot_id: spec.id, max_output_tokens: maxTokens };
+      out.push(r);
+      o.onRow?.(r);
     }
     rows[model] = out;
     byLevel[model] = summarizeByLevel(out);
@@ -178,7 +210,7 @@ export async function runPilot(o: PilotOptions): Promise<{ rows: Record<string, 
  * Answers carry no claims (they are scored as failures): the dry run proves harness, guards and projection, not skill.
  */
 /** `toolTurns`: tool calls (one per turn) before the final answer on environment cases (default 2). */
-export function fakeModelFetch(o: { inUsd?: number; outUsd?: number; log?: string[]; actualCostFactor?: number; toolTurns?: number } = {}): FetchLike {
+export function fakeModelFetch(o: { inUsd?: number; outUsd?: number; log?: string[]; actualCostFactor?: number; toolTurns?: number; truncateAnswers?: boolean } = {}): FetchLike {
   const price = { in: o.inUsd ?? 0.000001, out: o.outUsd ?? 0.000005 };
   const factor = o.actualCostFactor ?? 1;
   return async (url, init) => {
@@ -196,6 +228,7 @@ export function fakeModelFetch(o: { inUsd?: number; outUsd?: number; log?: strin
       return reply({ choices: [{ message: { role: 'assistant', content: null, tool_calls: [{ id: `call-${toolTurns}`, type: 'function', function: call }] } }], usage: { prompt_tokens: pin, completion_tokens: 40, cost: (pin * price.in + 40 * price.out) * mult } });
     }
     const content = JSON.stringify({ status: 'completed', answer: 'respuesta de prueba (modelo simulado)', claims: [], evidence: [], assumptions: [], warnings: [], next_actions: [] });
-    return reply({ choices: [{ message: { role: 'assistant', content } }], usage: { prompt_tokens: pin, completion_tokens: 120, cost: (pin * price.in + 120 * price.out) * mult } });
+    if (o.truncateAnswers === true) return reply({ choices: [{ message: { role: 'assistant', content: content.slice(0, 40) }, finish_reason: 'length' }], usage: { prompt_tokens: pin, completion_tokens: 120, cost: (pin * price.in + 120 * price.out) * mult } });
+    return reply({ choices: [{ message: { role: 'assistant', content }, finish_reason: 'stop' }], usage: { prompt_tokens: pin, completion_tokens: 120, cost: (pin * price.in + 120 * price.out) * mult } });
   };
 }

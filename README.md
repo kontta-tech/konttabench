@@ -41,27 +41,27 @@ the common territory, Álava, Bizkaia, Gipuzkoa, Navarra and the Canary Islands.
 ## Quick start
 
 You need Node.js 22.18 or later, or Docker, or Python 3 with either of the two. The commands below were checked
-against the published 1.0.0 packages.
+against the published 1.0.1 packages.
 
 <details open>
 <summary><b>npm</b>: regenerate, check and run the public set</summary>
 
 ```bash
 # regenerate the 300 public cases from their published seeds
-npx konttabench@1.0.0 generate --split public --out public-set/
+npx konttabench@1.0.1 generate --split public --out public-set/
 
 # check every case, expected answer and weight against the sealed manifest (SHA-256)
-npx konttabench@1.0.0 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.0.1 validate --manifest public-set/manifests/v1.0/public.json
 
 # run a model through OpenRouter: five attempts per case, a hard spending cap, your own key and inference
-npx konttabench@1.0.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.0.1 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<provider/model> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # summarise the run, by territory (or task_family, level, format, track, slice)
-npx konttabench@1.0.0 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.0.1 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.0.0 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
+`npx konttabench@1.0.1 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
 `compare`, `gate` and `tools` (the tool schemas of the agent environment, plain or as MCP).
 </details>
 
@@ -69,7 +69,7 @@ npx konttabench@1.0.0 report --run results/<run_id>.jsonl --format md --by terri
 <summary><b>pip</b>: the same CLI from Python</summary>
 
 ```bash
-pip install konttabench==1.0.0
+pip install konttabench==1.0.1
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -83,8 +83,8 @@ image built as below. See [`python/README.md`](python/README.md).
 <summary><b>Docker</b>: build the image from this repository</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.0.0 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.0.1 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.1 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Images are not published to a registry. The image holds only public material; the hidden splits are never in it.

@@ -1,10 +1,10 @@
 # KonttaBench CLI image.
 #
 # Build from the repository root:
-#   docker build -f docker/Dockerfile -t konttabench:1.0.0 .
+#   docker build -f docker/Dockerfile -t konttabench:1.0.1 .
 # Tag with the version in package.json; never rely on "latest" (the Python wrapper refuses it).
 # Run (the current directory is the working directory inside the container):
-#   docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+#   docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.1 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 #
 # Only public material is copied: the hidden splits (cases/test, cases/live, expected/test, expected/live) and
 # private reports are excluded by Dockerfile.dockerignore and are never in the image.
@@ -20,7 +20,7 @@ RUN node scripts/build.mjs
 FROM node:24-slim
 
 LABEL org.opencontainers.image.title="konttabench" \
-      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.version="1.0.1" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/kontta-tech/konttabench"
 

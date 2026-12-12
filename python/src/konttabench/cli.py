@@ -15,8 +15,8 @@ Configuration (flags win over environment variables):
   --image / KONTTABENCH_IMAGE         Docker image, pinned (default: konttabench:<this version>, built from
                                       docker/Dockerfile in the repository)
 
-The wrapper's version is the npm package's version: konttabench 1.0.0 on PyPI runs konttabench@1.0.0 from npm
-and the konttabench:1.0.0 image.
+The wrapper's version is the npm package's version: konttabench 1.0.1 on PyPI runs konttabench@1.0.1 from npm
+and the konttabench:1.0.1 image.
 
 Exit codes follow the KonttaBench CLI: 0 ok, 1 invalid or blocked, 2 usage, 3 infrastructure
 (here also: no backend available).
@@ -82,7 +82,7 @@ def check_npm_spec(spec: str) -> None:
     """Refuse an npm spec that is not ``name@X.Y.Z`` (exact version, optional scope)."""
     if not _NPM_PINNED.match(spec):
         raise UnpinnedError(
-            f"npm spec {spec!r} is not pinned to an exact version (expected e.g. konttabench@1.0.0)"
+            f"npm spec {spec!r} is not pinned to an exact version (expected e.g. konttabench@1.0.1)"
         )
 
 
@@ -92,7 +92,7 @@ def check_image(image: str) -> None:
         return
     last = image.rsplit("/", 1)[-1]
     if ":" not in last:
-        raise UnpinnedError(f"Docker image {image!r} has no tag (expected e.g. konttabench:1.0.0)")
+        raise UnpinnedError(f"Docker image {image!r} has no tag (expected e.g. konttabench:1.0.1)")
     if last.rsplit(":", 1)[1] in ("", "latest"):
         raise UnpinnedError(f"Docker image {image!r} uses 'latest'; pin a version tag or a digest")
 

@@ -2,8 +2,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readdirSync } from 'node:fs';
+import { PROJECTION_V1, PROJECTION_V2, projectCost } from './adapters/referenceHarness';
+import { loadCaseBundle } from './dataset';
 import { loadManifest, sealManifest } from './manifest';
-import { PILOT_CASE_IDS, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSelection, runPilot } from './pilot';
+import { CURRENT_PILOT, PILOTS, PILOT_CASE_IDS, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSelection, runPilot } from './pilot';
 import type { PilotOptions } from './pilot';
 
 const PKG = join(import.meta.dirname, '..');
@@ -111,5 +114,55 @@ describe('pilot-1.0-cost', () => {
     const turnLimited = await runPilot({ ...opts(), manifest: envOnly, maxTurns: 5, fetch: fakeModelFetch({ toolTurns: 60 }) });
     expect(turnLimited.by_level['fake/model-a']![0]!.turn_limit).toBe(1);
     expect(longRun.by_level['fake/model-a']![0]!.turn_limit).toBe(0);
+  });
+
+  it('pilot-1.0-cost-2: 16,000 output tokens per call by default, recorded in every row; a cut reply is counted as output_truncated', async () => {
+    expect(CURRENT_PILOT).toBe('pilot-1.0-cost-2');
+    expect(PILOTS['pilot-1.0-cost-2']!.max_output_tokens).toBe(16_000);
+    let proj: { pilot_id: string; max_output_tokens: number } | undefined;
+    const ok = await runPilot({ ...opts(), onProjection: (p) => { proj = p; } });
+    expect(proj).toMatchObject({ pilot_id: 'pilot-1.0-cost-2', max_output_tokens: 16_000 });
+    expect(ok.rows['fake/model-a']!.every((r) => r.max_output_tokens === 16_000 && r.pilot_id === 'pilot-1.0-cost-2')).toBe(true);
+    const cut = await runPilot({ ...opts(), fetch: fakeModelFetch({ truncateAnswers: true }) });
+    const rows = cut.rows['fake/model-a']!;
+    expect(rows.every((r) => (r.note ?? '').startsWith('harness_stop: output_truncated: the reply reached the 16000-token output limit'))).toBe(true);
+    expect(cut.by_level['fake/model-a']!.reduce((n, l) => n + l.output_truncated, 0)).toBe(40);
+    const old = await runPilot({ ...opts(), pilotId: 'pilot-1.0-cost' });
+    expect(old.rows['fake/model-a']!.every((r) => r.max_output_tokens === 2000)).toBe(true);
+  });
+
+  it('projection v1 reproduces the pilot-1.0-cost projection; v2 is calibrated on its traces', () => {
+    const dir = join(PKG, 'runs', 'pilot-1.0-cost');
+    const cases = manifest.cases.map((e) => {
+      const b = loadCaseBundle(PKG, e);
+      if (!b.ok) throw new Error(b.reason);
+      return { id: e.case_id, level: e.level, promptChars: b.fixtureText.length + b.case.user_prompt.length };
+    });
+    const recorded = JSON.parse(readFileSync(join(dir, readdirSync(dir).find((f) => f.includes('_projection_'))!), 'utf8')) as { projections: Array<{ rows: Array<{ level: string; tokens_in: number; tokens_out: number }> }> };
+    const v1 = projectCost('m', cases, { in: 0.000002, out: 0.00001 }, 1, 3, PROJECTION_V1, 2000);
+    expect(v1.rows.map((r) => [r.level, r.tokens_in, r.tokens_out])).toEqual(recorded.projections[0]!.rows.map((r) => [r.level, r.tokens_in, r.tokens_out]));
+    // Observed tokens per case and level, from the committed traces of both models.
+    const level = new Map(cases.map((c) => [c.id, c.level]));
+    const obs = new Map<string, { tin: number[]; tout: number[] }>();
+    const traces = join(dir, 'traces');
+    for (const run of readdirSync(traces)) for (const id of readdirSync(join(traces, run))) {
+      const t = (JSON.parse(readFileSync(join(traces, run, id, '1.json'), 'utf8')) as { transcript: Array<{ tokens_in: number; tokens_out: number }> }).transcript;
+      const o = obs.get(level.get(id)!) ?? { tin: [], tout: [] };
+      o.tin.push(t.reduce((s, x) => s + x.tokens_in, 0));
+      o.tout.push(t.reduce((s, x) => s + x.tokens_out, 0));
+      obs.set(level.get(id)!, o);
+    }
+    const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const v2 = projectCost('m', cases, { in: 0.000002, out: 0.00001 }, 1, 3, PROJECTION_V2, 16_000);
+    for (const r of v2.rows) {
+      const o = obs.get(r.level)!;
+      const perCaseIn = r.tokens_in / r.cases;
+      // Input: at least the observed mean, at most 3× (cut attempts ended early, so the observation is a floor).
+      expect(perCaseIn, r.level).toBeGreaterThanOrEqual(mean(o.tin));
+      expect(perCaseIn, r.level).toBeLessThanOrEqual(3 * mean(o.tin));
+      // Output: above the observation, which the 2,000-token limit cut.
+      expect(r.tokens_out / r.cases, r.level).toBeGreaterThan(mean(o.tout));
+    }
+    expect(v2.worst_case_at_output_limit_eur).toBeGreaterThan(v2.total_eur);
   });
 });

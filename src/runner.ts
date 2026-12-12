@@ -276,9 +276,12 @@ export async function collect<T>(it: AsyncIterable<T>): Promise<T[]> {
   return out;
 }
 
-/** A harness that stopped an attempt (turn limit, € cap) says why in a failed response with a BUDGET_STOP warning. */
+/**
+ * A harness that stopped an attempt says why in a failed response: BUDGET_STOP (turn limit, € cap) or
+ * OUTPUT_TRUNCATED (a reply cut at the per-call output limit).
+ */
 function harnessStop(response: unknown): string | undefined {
   const r = response as { status?: unknown; answer?: unknown; warnings?: Array<{ code?: unknown }> } | null;
-  if (r === null || typeof r !== 'object' || r.status !== 'failed' || !Array.isArray(r.warnings) || !r.warnings.some((w) => w.code === 'BUDGET_STOP')) return undefined;
+  if (r === null || typeof r !== 'object' || r.status !== 'failed' || !Array.isArray(r.warnings) || !r.warnings.some((w) => w.code === 'BUDGET_STOP' || w.code === 'OUTPUT_TRUNCATED')) return undefined;
   return `harness_stop: ${String(r.answer ?? '')}`;
 }

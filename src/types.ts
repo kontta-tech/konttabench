@@ -194,6 +194,9 @@ export interface ResultRow {
   note: string | null;
   infra_retries: number;
   budget_exceeded: boolean;
+  /** Pilot runs: the pilot id and the per-call output-token limit the harness used (absent in other runs). */
+  pilot_id?: string;
+  max_output_tokens?: number;
   /**
    * Product track: what of the fixture the harness could not represent in the product (`[]`: everything was), so a
    * result is never read as covering what was not seeded. `null` for candidates that seed nothing; rows written before

@@ -7,7 +7,7 @@ rule used to derive the expected answer cites its legal source.
 
 - Website and method: <https://konttabench.org>
 - Code (harness, simulator, oracles, scorers; Apache-2.0): <https://github.com/kontta-tech/konttabench>
-- Run it: `npx konttabench@1.0.0 --help`, `pip install konttabench==1.0.0`, or the Docker image `konttabench:1.0.0`
+- Run it: `npx konttabench@1.0.1 --help`, `pip install konttabench==1.0.1`, or the Docker image `konttabench:1.0.1`
   built from the repository.
 
 ## Canary
