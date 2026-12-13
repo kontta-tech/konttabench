@@ -1,10 +1,10 @@
 {
   "schema": "konttabench.paper/1",
   "note": "Fill the links when they exist. A link with url null renders as plain text with the 'where it will appear' line.",
-  "title": "KonttaBench: Measuring AI Systems on Company Accounting and Tax Work with a Simulator of Known Truth",
+  "title": "KonttaBench: Measuring AI Systems on Accounting and Tax Work with Simulated Companies and Known Ground Truth",
   "authors_bibtex": "{KonttaBench Team}",
-  "year": "2027",
-  "bibkey": "konttabench2027",
+  "year": "2026",
+  "bibkey": "konttabench2026",
   "links": [
     {
       "id": "arxiv",

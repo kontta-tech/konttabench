@@ -432,6 +432,70 @@ function buildSimplified(rng: Rng, territory: SimTerritory, difficulty: number):
   return { observation, hidden: { year, income, expenses, depreciation }, prompt, as_of: `${year + 1}-04-10T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...withC(contradiction) };
 }
 
+/**
+ * Álava and Gipuzkoa (art. 28.1: reduction by parts of the difference), Bizkaia (one percentage chosen by the previous
+ * year's difference) and Navarra (art. 36.A: 5 % of the net yield after table depreciation, no cap).
+ */
+function buildSimplifiedForal(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<SimplifiedInput> {
+  const imp = imperfections(difficulty, rng.fork('imp'));
+  const year = 2026;
+  const mr = rng.fork('mutations');
+  const mutations: string[] = [];
+  const navarra = territory === 'ES-NA';
+  const income = eur(mr, 25_000, 300_000);
+  const expenses: SimplifiedInput['expenses'] = [];
+  const docs: Array<Record<string, unknown>> = [];
+  const spend = (income * BigInt(mr.int(20, 60))) / 100n;
+  const parts = mr.int(2, 4);
+  for (let k = 0; k < parts; k++) {
+    const amount = spend / BigInt(parts);
+    expenses.push({ amount, deductible: true });
+    docs.push({ type: 'gasto', concept: mr.pick(['Compras de material', 'Alquiler del local', 'Suministros', 'Seguro de responsabilidad civil', 'Reparaciones']), amount_minor: amount });
+  }
+  if (imp.distractors || mr.chance(1, 2)) {
+    const fine = eur(mr, 100, 3_000);
+    expenses.push({ amount: fine, deductible: false });
+    docs.push({ type: 'gasto', concept: mr.pick(['Multa de tráfico', 'Sanción por presentación fuera de plazo', 'Donativo a una asociación']), amount_minor: fine });
+    mutations.push('non_deductible_expense');
+  }
+  const depreciation = eur(mr, 500, 8_000);
+  docs.push({ type: 'amortizaciones', method: 'tabla de amortizaciones', amount_minor: depreciation });
+  docs.push({ type: 'ingresos', concept: 'Ingresos íntegros de la actividad', amount_minor: income });
+  if (!navarra) mutations.push('depreciation_inside_percentage');
+  const diff = income - expenses.filter((e) => e.deductible).reduce((a, e) => a + e.amount, 0n);
+  // Bizkaia: the previous year's difference chooses the percentage; sometimes on the other side of a limit from this year's.
+  const previous = territory === 'ES-BI' ? (imp.edge ? mr.pick([3_500_000n, 8_500_000n]) : eur(mr, 15_000, 160_000)) : undefined;
+  if (previous !== undefined) {
+    docs.push({ type: 'resumen_ejercicio_anterior', year: year - 1, difference_income_minus_expenses_minor: previous, note: 'Diferencia entre ingresos y gastos (sin amortizaciones ni deterioros) del año anterior' });
+    if (imp.edge) mutations.push('previous_difference_on_limit');
+  }
+  let contradiction: Contradiction<SimplifiedInput> | undefined;
+  if (imp.contradictory) {
+    const altIncome = income + eur(mr, 2_000, 20_000);
+    docs.push({ type: 'ingresos', concept: 'Ingresos íntegros de la actividad', amount_minor: altIncome, note: imperfectionNote(mr, 'contradictory_copy', { ref: 'el libro de ingresos' }) });
+    contradiction = { ref: 'the income of the activity', alternative: (h) => ({ ...h, income: altIncome }) };
+    mutations.push('contradictory_income');
+  }
+  const name = `${mr.pick(NAMES)} ${mr.pick(SURNAMES)} ${mr.pick(SURNAMES)} (persona física sintética)`;
+  const observation: Record<string, unknown> = {
+    taxpayer: { name, tax_id: dni(mr.int(10_000_000, 99_999_999)), kind: 'persona física', activity: mr.pick(['diseño gráfico', 'fontanería', 'academia de repaso', 'reparación de bicicletas']), territory, method: 'estimación directa simplificada' },
+    policy: [
+      navarra
+        ? `Ejercicio ${year}. Cifra de negocios de ${year - 1} inferior a 600.000 €; tributa en el régimen general del IVA (no en recargo de equivalencia ni en el régimen simplificado), así que no está en la modalidad especial. Todos los gastos están justificados con factura.`
+        : `Ejercicio ${year}. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados con factura.`,
+    ],
+    documents: numberDocs(mr, docs),
+  };
+  const prompt = [
+    navarra
+      ? `Calcula el importe que se deduce del rendimiento neto positivo en la modalidad simplificada y el rendimiento neto de la actividad de ${name} en ${year}.`
+      : `Calcula la minoración porcentual de la modalidad simplificada (por amortizaciones, deterioros y gastos de difícil justificación) y el rendimiento neto de la actividad de ${name} en ${year}.`,
+    answerContract(['irpf_hard_to_justify_expenses', 'irpf_activity_net_income'], ` Usa period = ${year}.`),
+  ].join(' ');
+  if (diff <= 0n) throw new Error('simplified generator keeps a positive difference');
+  return { observation, hidden: { year, income, expenses, depreciation, ...(previous !== undefined ? { previous_difference: previous } : {}) }, prompt, as_of: `${year + 1}-04-10T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...withC(contradiction) };
+}
+
 // ---------------------------------------------------------------------------------------------------------
 export const PLACE_OF_SUPPLY: FamilySpec<PlaceInput> = {
   generator: 'place_of_supply_services', code: 'POS', task_family: 'F02', territories: VAT_T, oracle: PLACE_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
@@ -439,7 +503,7 @@ export const PLACE_OF_SUPPLY: FamilySpec<PlaceInput> = {
   build: (rng, t, d) => buildPlace(rng, t, d), compute: placeOfSupply,
 };
 export const OSS_ELECTRONIC: FamilySpec<OssInput> = {
-  generator: 'oss_electronic_services', code: 'OSS', task_family: 'F02', territories: ['ES-COMUN'], oracle: OSS_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT', 'P1_WRONG_JURISDICTION'],
+  generator: 'oss_electronic_services', code: 'OSS', task_family: 'F02', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'], oracle: OSS_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT', 'P1_WRONG_JURISDICTION'],
   metrics: { vat_output_total: 'Cuota de IVA devengada total del período (incluye autoliquidaciones por inversión del sujeto pasivo y adquisiciones intracomunitarias)', oss_taxable_base: 'Base de las ventas a consumidores de otros Estados miembros que se declaran en la ventanilla única' },
   build: (rng, t, d) => buildOss(rng, t, d), compute: ossElectronic,
 };
@@ -469,7 +533,7 @@ export const PROFIT_DISTRIBUTION: FamilySpec<DistributionInput> = {
   build: (rng, t, d) => buildDistribution(rng, t, d), compute: profitDistribution,
 };
 export const SELF_EMPLOYED_SIMPLIFIED: FamilySpec<SimplifiedInput> = {
-  generator: 'self_employed_simplified', code: 'EDS', task_family: 'F04', territories: ['ES-COMUN', 'ES-CN'], oracle: SIMPLIFIED_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['accounting'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'self_employed_simplified', code: 'EDS', task_family: 'F04', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: SIMPLIFIED_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['accounting'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: { irpf_hard_to_justify_expenses: 'Provisiones y gastos de difícil justificación (5 %, máximo 2.000 €)', irpf_activity_net_income: 'Rendimiento neto de la actividad en estimación directa simplificada' },
-  build: (rng, t, d) => buildSimplified(rng, t, d), compute: selfEmployedSimplified,
+  build: (rng, t, d) => (t === 'ES-COMUN' || t === 'ES-CN' ? buildSimplified(rng, t, d) : buildSimplifiedForal(rng, t, d)), compute: selfEmployedSimplified,
 };

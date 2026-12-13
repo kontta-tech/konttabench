@@ -18,7 +18,11 @@ describe('wave 7 oracles', () => {
     const r = payrollWithholding({ year: 2026, payment: 400_000n, payments_per_year: 12, employee_ss: 304_800n, ss_unknown: false }, COMUN);
     expect(amounts(r)).toEqual({ payroll_withholding_base: 4_295_200n, payroll_withholding_quota: 1_053_924n, payroll_withholding_per_payment: 87_840n });
     expect(payrollWithholding({ year: 2026, payment: 400_000n, payments_per_year: 12, employee_ss: 0n, ss_unknown: true }, COMUN).status).toBe('needs_input');
-    expect(() => payrollWithholding({ year: 2026, payment: 400_000n, payments_per_year: 12, employee_ss: 304_800n, ss_unknown: false }, rulePack('ES-VI'))).toThrow();
+    // Álava and Bizkaia: 48,000 € falls in 44,560.01–48,060 → 19 %; Navarra: «más de 41.250» → 20 %.
+    for (const t of ['ES-VI', 'ES-BI'] as const) expect(amounts(payrollWithholding({ year: 2026, payment: 400_000n, payments_per_year: 12, employee_ss: 304_800n, ss_unknown: false }, rulePack(t)))).toEqual({ payroll_withholding_per_payment: 76_000n });
+    expect(amounts(payrollWithholding({ year: 2026, payment: 400_000n, payments_per_year: 12, employee_ss: 304_800n, ss_unknown: false }, rulePack('ES-NA')))).toEqual({ payroll_withholding_per_payment: 80_000n });
+    // Navarra 25,500 € → «más de 25.250» 13,3 %: 2,125 × 13.3 % = 282.63 €.
+    expect(amounts(payrollWithholding({ year: 2026, payment: 212_500n, payments_per_year: 12, employee_ss: 0n, ss_unknown: false }, rulePack('ES-NA')))).toEqual({ payroll_withholding_per_payment: 28_263n });
   });
 
   it('VAT accrual: delivery, performance, exigibility and advance collection (art. 75)', () => {

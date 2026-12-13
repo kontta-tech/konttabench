@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/self_employed_130
-    version: 14
+    version: 15
   seed: "15888114927183341640"
   seed_origin: public:v1.0:self_employed_130:ES-CN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Calcula el pago fraccionado del IRPF (modelo 130) del trimestre 2 
 allowed_capabilities: []
 oracle:
   id: selfEmployed130
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

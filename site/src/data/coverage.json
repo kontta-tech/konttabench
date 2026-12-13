@@ -1,6 +1,6 @@
 {
-  "generator_version": "konttabench-sim@14",
-  "manifest_sha256": "0c78ac2f96245e6c6990d0a4c4932f6a4b175263d3881fa7d44702c61f025409",
+  "generator_version": "konttabench-sim@15",
+  "manifest_sha256": "a28290abccdf664f25d33d8da8a37d7b044baadfb55187a9e2853136892bcf4c",
   "families": [
     {
       "generator": "vat_quarter",
@@ -16,7 +16,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 10,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -361,7 +361,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 2,
+      "public_count": 3,
       "cells": {
         "ES-COMUN": {
           "status": "na",
@@ -484,7 +484,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 5,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -535,9 +535,22 @@
           ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The Bizkaia official text could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el texto oficial de Bizkaia"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 85.1 and 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 94.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 99",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            }
+          ]
         },
         "ES-SS": {
           "status": "built",
@@ -642,7 +655,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 4,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -679,14 +692,48 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "The official text for this territory was not read in wave 2",
-          "reason_es": "El texto oficial de este territorio no se leyó en la ola 2"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, arts. 81.1 and 104.2",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, arts. 81.1 and 104.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 92.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 97",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The official text for this territory was not read in wave 2",
-          "reason_es": "El texto oficial de este territorio no se leyó en la ola 2"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 106.3",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 85.1 and 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 94.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 99",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            }
+          ]
         },
         "ES-SS": {
           "status": "built",
@@ -803,7 +850,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 3,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -824,14 +871,24 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral withholding tables were not read",
-          "reason_es": "No se leyeron las tablas forales de retención"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, arts. 83.1.a), 84.1 and 84.2, regla 2ª",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral withholding tables were not read",
-          "reason_es": "No se leyeron las tablas forales de retención"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 87.1, 88.1 and 88.2.2.º",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            }
+          ]
         },
         "ES-SS": {
           "status": "built",
@@ -848,9 +905,14 @@
           ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Foral withholding tables were not read",
-          "reason_es": "No se leyeron las tablas forales de retención"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, arts. 70.a) and 71.Uno and 71.Dos (wording of Decreto Foral 148/2025)",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
@@ -919,24 +981,48 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Small companies are exempt under the foral rule; its percentage could not be verified",
-          "reason_es": "Las pequeñas empresas están exentas según la norma foral; su porcentaje no se pudo verificar"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 13, 126.1 and 130 bis",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The Bizkaia official text could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el texto oficial de Bizkaia"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 13, 126.1 and 130 bis",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Small companies are exempt under the foral rule; its percentage could not be verified",
-          "reason_es": "Las pequeñas empresas están exentas según la norma foral; su porcentaje no se pudo verificar"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 13, 126.1 and 130 bis",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "The Navarra rule differs and its percentage could not be verified",
-          "reason_es": "La norma de Navarra es distinta y su porcentaje no se pudo verificar"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley Foral 26/2016, del Impuesto sobre Sociedades de Navarra, arts. 52.3, 68.1 and 75.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-26/2016-de-28-de-diciembre-del-impuesto-sobre-sociedades"
+            },
+            {
+              "article": "Orden Foral 153/2009 de Navarra (modelo S-91), arts. 2 and 3",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/s91.-declaraci%C3%B3n-liquidaci%C3%B3n-de-pagos-fraccionados-del-is-y-del-irnr"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
@@ -984,7 +1070,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 3,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -1005,19 +1091,66 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its articles were not read in wave 2",
-          "reason_es": "Impuesto sobre Sociedades foral: sus artículos no se leyeron en la ola 2"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 31.1 b), c), e) and 31.2",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 22.1 and 22.2",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Real Decreto Legislativo 1/2010, Ley de Sociedades de Capital, art. 253.1",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 21.1 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its articles were not read in wave 2",
-          "reason_es": "Impuesto sobre Sociedades foral: sus artículos no se leyeron en la ola 2"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 22.1 and 22.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Real Decreto Legislativo 1/2010, Ley de Sociedades de Capital, art. 253.1",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 21.1 a)",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its articles were not read in wave 2",
-          "reason_es": "Impuesto sobre Sociedades foral: sus artículos no se leyeron en la ola 2"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 22.1 and 22.2",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 21.1 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
           "status": "built",
@@ -1079,7 +1212,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 9,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -1092,19 +1225,34 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its exemption article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de exención no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its exemption article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de exención no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its exemption article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de exención no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
           "status": "built",
@@ -1142,7 +1290,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 3,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -1155,19 +1303,34 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its related-party article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de operaciones vinculadas no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 42.1, 42.3 a) and 45.2 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its related-party article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de operaciones vinculadas no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 42.1, 42.3 a) and 45.2 a)",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its related-party article was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su artículo de operaciones vinculadas no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 42.1, 42.3 a) and 45.2 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
           "status": "built",
@@ -2136,7 +2299,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 3,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -2161,24 +2324,140 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "How the foral agreement handles OSS operations was not read",
-          "reason_es": "No se leyó cómo trata el régimen foral las operaciones de la ventanilla única"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 70.Uno.8º and 70.Uno.4º, 73",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 163 unvicies (Régimen de la Unión)",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 69.Uno and 69.Dos",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26, 27.Siete and 29.Seis.a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "How the foral agreement handles OSS operations was not read",
-          "reason_es": "No se leyó cómo trata el régimen foral las operaciones de la ventanilla única"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 70.Uno.8º and 70.Uno.4º, 73",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 163 unvicies (Régimen de la Unión)",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 69.Uno and 69.Dos",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26, 27.Siete and 29.Seis.a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "How the foral agreement handles OSS operations was not read",
-          "reason_es": "No se leyó cómo trata el régimen foral las operaciones de la ventanilla única"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 70.Uno.8º and 70.Uno.4º, 73",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 163 unvicies (Régimen de la Unión)",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 69.Uno and 69.Dos",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26, 27.Siete and 29.Seis.a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "How the foral agreement handles OSS operations was not read",
-          "reason_es": "No se leyó cómo trata el régimen foral las operaciones de la ventanilla única"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 70.Uno.8º and 70.Uno.4º, 73",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 163 unvicies (Régimen de la Unión)",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 69.Uno and 69.Dos",
+              "url": "https://www.boe.es/buscar/pdf/1992/BOE-A-1992-28740-consolidado.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico, arts. 32, 33.12 and 34, regla 7.ª a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico con Navarra, art. 32",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico, art. 33.1.a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            }
+          ]
         },
         "ES-CN": {
           "status": "na",
@@ -2721,7 +3000,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 2,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -2734,24 +3013,56 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its instalment rule was not read",
-          "reason_es": "IRPF foral: su norma de pagos fraccionados no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 106.1 a), 106.2 and 106.3",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Normativo de Urgencia Fiscal 2/2026 de Álava, art. 3 (BOTHA nº 45 de 20-04-2026)",
+              "url": "https://www.araba.eus/BOTHA/Boletines/2026/045/2026_045_01089_C.pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its instalment rule was not read",
-          "reason_es": "IRPF foral: su norma de pagos fraccionados no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 109.1 and 110.1 a) and 110.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral Normativo 1/2026 de Bizkaia, art. 3 (BOB nº 72 de 20-04-2026)",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/04/20/I-441_cas.pdf"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its instalment rule was not read",
-          "reason_es": "IRPF foral: su norma de pagos fraccionados no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 33/2014, Reglamento del IRPF de Gipuzkoa, art. 122.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0755457E7/DF%2033-2014%20(2026-2).pdf/7e4c25eb-a139-fa5f-d310-deaa4c4bcffd"
+            },
+            {
+              "article": "Decreto Foral-Norma 2/2026 de Gipuzkoa, art. 3 (BOG nº 71 de 20-04-2026)",
+              "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/04/20/c2602459.pdf"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its instalment rule was not read",
-          "reason_es": "IRPF foral: su norma de pagos fraccionados no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 92.Uno, modalidad primera",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
@@ -2780,7 +3091,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 4,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -2801,24 +3112,60 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its simplified estimation was not read",
-          "reason_es": "IRPF foral: su estimación simplificada no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 33/2013, del IRPF de Álava, art. 28.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 31.1 b), c), e) and 31.2",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its simplified estimation was not read",
-          "reason_es": "IRPF foral: su estimación simplificada no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 13/2013, del IRPF de Bizkaia, art. 28.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_13_2013.pdf/ce52e403-4fca-9ef7-bf85-2505ba29f921"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its simplified estimation was not read",
-          "reason_es": "IRPF foral: su estimación simplificada no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 3/2014, del IRPF de Gipuzkoa, art. 28.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0759126E7/NF%203-2014%20(2026-1).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Foral personal income tax: its simplified estimation was not read",
-          "reason_es": "IRPF foral: su estimación simplificada no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral Legislativo 4/2008, Texto Refundido de la Ley Foral del IRPF, arts. 34.1 and 36.A) and 36.B).1.b)",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-"
+            },
+            {
+              "article": "Ley Foral 26/2016, del Impuesto sobre Sociedades de Navarra, art. 23.1.b), c) and e)",
+              "url": "https://www.lexnavarra.navarra.es/detalle.asp?r=38307"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
@@ -2854,7 +3201,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 2,
+      "public_count": 4,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -2875,29 +3222,64 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 21/2009 de Álava, art. 3.1 (wording of Decreto Foral 30/2014)",
+              "url": "https://www.araba.eus/botha/Boletines/2014/069/2014_069_03007_C.pdf"
+            },
+            {
+              "article": "Decreto Foral 21/2009 de Álava, art. 2.1 f) (added by Decreto Foral 56/2017)",
+              "url": "https://www.araba.eus/botha/Boletines/2017/141/2017_141_04435_C.pdf"
+            },
+            {
+              "article": "Decreto Foral 21/2009 de Álava, art. 4.2 a) and 4.4",
+              "url": "https://www.araba.eus/botha/Boletines/2009/032/2009_032_01758.pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The Bizkaia official text could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el texto oficial de Bizkaia"
+          "status": "na",
+          "reason_en": "Companies keeping the Bizkaia LROE do not file the 347",
+          "reason_es": "Quien lleva el LROE de Bizkaia no presenta el 347"
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2013, Reglamento de obligaciones tributarias formales de Gipuzkoa, arts. 40 and 41.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/null/DF%2047-2013%20(2026).pdf/550c41c4-559d-808c-e123-b14fed696801"
+            },
+            {
+              "article": "Decreto Foral 47/2013, Reglamento de obligaciones tributarias formales de Gipuzkoa, art. 42.2.a) and 42.4",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/null/DF%2047-2013%20(2026).pdf/550c41c4-559d-808c-e123-b14fed696801"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 69/2010 de Navarra, declaración anual de operaciones con terceras personas, arts. 2 and 3.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/regulaci%C3%B3n-de-la-declaraci%C3%B3n-anual-de-operaciones-con-terceras-personas-df-69/2010-de-8-de-noviembre-"
+            },
+            {
+              "article": "Orden Foral 177/2010 de Navarra (modelo F-50), arts. 1 and 3",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/modelo-f50.-declaraci%C3%B3n-anual-de-operaciones-con-terceras-personas-of-177/2010-de-14-de-diciembre-"
+            },
+            {
+              "article": "Decreto Foral 69/2010 de Navarra, art. 4.2.a) and 4.4",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/regulaci%C3%B3n-de-la-declaraci%C3%B3n-anual-de-operaciones-con-terceras-personas-df-69/2010-de-8-de-noviembre-"
+            }
+          ]
         },
         "ES-CN": {
           "status": "excluded",
-          "reason_en": "How IGIC enters the amount could not be verified in the official text",
-          "reason_es": "No se pudo verificar en el texto oficial cómo entra el IGIC en el importe"
+          "reason_en": "RGAT DA 6ª uses the IGIC base but does not say if IGIC is added",
+          "reason_es": "La DA 6ª del RGAT usa la base del IGIC pero no dice si se suma el IGIC"
         }
       }
     },
@@ -2915,7 +3297,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 2,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -2936,24 +3318,68 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 124/1993, Reglamento del IVA de Álava, arts. 79.1, 80.1.1º and 80.3",
+              "url": "https://web.araba.eus/documents/d/araba/indices_reglamento_iva-cas-2-pdf"
+            },
+            {
+              "article": "Decreto Foral 124/1993, Reglamento del IVA de Álava, art. 81.2.2º",
+              "url": "https://web.araba.eus/documents/d/araba/indices_reglamento_iva-cas-2-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The Bizkaia official text could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el texto oficial de Bizkaia"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Orden Foral 570/2020 de Bizkaia (modelo 349), art. 3",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2020/03/11/I-197_cas.pdf"
+            },
+            {
+              "article": "Real Decreto 1624/1992, Reglamento del IVA (consolidated by the Diputación Foral de Bizkaia), arts. 80.1.1º and 80.3",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_1624_1992.pdf/6b806874-e25f-038d-9922-c1d8ef200520"
+            },
+            {
+              "article": "Orden Foral 570/2020 de Bizkaia (modelo 349), art. 5.2",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2020/03/11/I-197_cas.pdf"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Orden Foral 126/2020 de Gipuzkoa (modelo 349), art. 4 and instrucciones «Clave de operación»",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2530153/126+2020+FA.pdf/812fa3a0-5a6c-6ca5-d041-d7dd1c3efb6d"
+            },
+            {
+              "article": "Orden Foral 126/2020 de Gipuzkoa (modelo 349), art. 5.Dos",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2530153/126+2020+FA.pdf/812fa3a0-5a6c-6ca5-d041-d7dd1c3efb6d"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "The foral official text could not be verified",
-          "reason_es": "No se pudo verificar el texto oficial foral"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 86/1993, Reglamento del IVA de Navarra, arts. 69.1.1º and 69.3",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-el-valor-a%C3%B1adido-iva-df-86/1993-de-8-de-marzo-"
+            },
+            {
+              "article": "Orden Foral 93/2010 de Navarra (modelo 349), registro de tipo 2, «Clave de operación»",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/modelo-349.-declaraci%C3%B3n-recapitulativa-de-operaciones-intracomunitarias-of-93/2010-de-18-de-junio-"
+            },
+            {
+              "article": "Decreto Foral 86/1993, Reglamento del IVA de Navarra, art. 70.3.2º",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-el-valor-a%C3%B1adido-iva-df-86/1993-de-8-de-marzo-"
+            }
+          ]
         },
         "ES-CN": {
           "status": "na",
@@ -3836,7 +4262,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 3,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -3857,24 +4283,140 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Import VAT collection in this territory was not read",
-          "reason_es": "No se leyó cómo se exige aquí el IVA de importación"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 77.Uno and 83.Uno",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, arts. 97.Uno.3º, 98.Uno and 99.Cuatro",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 5.Primera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26 and 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Import VAT collection in this territory was not read",
-          "reason_es": "No se leyó cómo se exige aquí el IVA de importación"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 77.Uno and 83.Uno",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, arts. 97.Uno.3º, 98.Uno and 99.Cuatro",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 5.Primera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26 and 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Import VAT collection in this territory was not read",
-          "reason_es": "No se leyó cómo se exige aquí el IVA de importación"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 77.Uno and 83.Uno",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, arts. 97.Uno.3º, 98.Uno and 99.Cuatro",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 5.Primera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, arts. 26 and 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico con el País Vasco, art. 26",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            },
+            {
+              "article": "Ley 12/2002, Concierto Económico, art. 27.Uno, regla Tercera",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Import VAT collection in this territory was not read",
-          "reason_es": "No se leyó cómo se exige aquí el IVA de importación"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, arts. 77.Uno and 83.Uno",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, arts. 97.Uno.3º, 98.Uno and 99.Cuatro",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico con Navarra, art. 3.1",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico, arts. 32 and 33.11",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico con Navarra, art. 32",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            },
+            {
+              "article": "Ley 28/1990, Convenio Económico, art. 33.1.a)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117"
+            }
+          ]
         },
         "ES-CN": {
           "status": "na",
@@ -3897,7 +4439,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 2,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -3910,24 +4452,47 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its capitalisation rule was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su norma no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 13, 47.2 and 51",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 51.2 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its capitalisation rule was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su norma no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 13, 47.2 and 51",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its capitalisation rule was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su norma no se leyó"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 13, 47.2 and 51",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 51.2 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its capitalisation rule was not read",
-          "reason_es": "Impuesto sobre Sociedades foral: su norma no se leyó"
+          "status": "na",
+          "reason_en": "Navarra corporate tax has no capitalisation reserve",
+          "reason_es": "El Impuesto sobre Sociedades de Navarra no tiene reserva de capitalización"
         },
         "ES-CN": {
           "status": "built",
@@ -3955,7 +4520,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 9,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -3972,19 +4537,34 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its rates were not read",
-          "reason_es": "Impuesto sobre Sociedades foral: sus tipos no se leyeron"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 13 and 56.1",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its rates were not read",
-          "reason_es": "Impuesto sobre Sociedades foral: sus tipos no se leyeron"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 13 and 56.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Foral corporate tax: its rates were not read",
-          "reason_es": "Impuesto sobre Sociedades foral: sus tipos no se leyeron"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 13 and 56.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            }
+          ]
         },
         "ES-NA": {
           "status": "built",
@@ -4579,7 +5159,12 @@
         "202",
         "200",
         "369",
-        "420"
+        "420",
+        "110",
+        "203",
+        "300",
+        "F-69",
+        "S-91"
       ],
       "levels": [
         "L2",
@@ -4616,24 +5201,108 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "The foral 2026 filing calendar could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el calendario foral de 2026"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Diputación Foral de Álava, Calendario fiscal 2026 (and its monthly pages «Hasta el 2», «Hasta el 27», «Hasta el 26»)",
+              "url": "https://web.araba.eus/documents/1247685/3486603/CALENDARIO+FISCAL_2026_es_OK.pdf/4f78d99a-fa5e-a6cf-d4b8-802e29c52c95"
+            },
+            {
+              "article": "Decreto Foral 124/1993, Reglamento del IVA de Álava, art. 71.4",
+              "url": "https://web.araba.eus/documents/d/araba/indices_reglamento_iva-cas-2-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 104.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 126.1 and 130 bis.1",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The foral 2026 filing calendar could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el calendario foral de 2026"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Orden Foral 362/2023 de Bizkaia (modelo 303), art. 3.Dos",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2023/09/22/I-1127_cas.pdf"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 126.1 and 130 bis.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Bizkaia, art. 6.4",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_2_2005.pdf/42a726d5-08dd-a356-9ed4-70b5bad5a854"
+            },
+            {
+              "article": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30.5",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+            },
+            {
+              "article": "Diputación Foral de Bizkaia, Calendario fiscal 2026",
+              "url": "https://www.bizkaia.eus/documents/d/guest/calendario-fiscal-2026"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "The foral 2026 filing calendar could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el calendario foral de 2026"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 300, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/300"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Gipuzkoa, art. 6.4",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.6741042E7/NF%202-2005%20(2026).pdf/b8f36f3d-32d7-f2bf-c007-b7e250cb49e2"
+            },
+            {
+              "article": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30.5",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 110, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/110"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 203, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/203"
+            },
+            {
+              "article": "Orden Foral 352/2018 de Gipuzkoa (modelo 203), art. 6",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2840629/Orden+Foral+2018-352/c9010209-b499-735a-8485-2a8162068a66"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "The foral 2026 filing calendar could not be read and verified",
-          "reason_es": "No se pudo leer ni verificar el calendario foral de 2026"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 86/1993, Reglamento del IVA de Navarra, art. 62.4",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-el-valor-a%C3%B1adido-iva-df-86/1993-de-8-de-marzo-"
+            },
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 90.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
+            },
+            {
+              "article": "Ley Foral 26/2016, del Impuesto sobre Sociedades de Navarra, art. 68.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-26/2016-de-28-de-diciembre-del-impuesto-sobre-sociedades"
+            },
+            {
+              "article": "Hacienda Foral de Navarra, Calendario fiscal 2026",
+              "url": "https://www.navarra.es/es/hacienda/calendario-fiscal"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
@@ -4679,7 +5348,7 @@
         "L4"
       ],
       "environment": false,
-      "public_count": 12,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -4756,19 +5425,206 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "The foral VAT and tax texts with their own numbering were not read",
-          "reason_es": "No se leyeron los textos forales con su propia numeración"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Uno.2.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Real Decreto-ley 29/2026, art. 7 (amends art. 91 from 2026-12-01)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Dos.1.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Decreto Foral 21/2009 de Álava, art. 3.1 (wording of Decreto Foral 30/2014)",
+              "url": "https://www.araba.eus/botha/Boletines/2014/069/2014_069_03007_C.pdf"
+            },
+            {
+              "article": "Decreto Foral 21/2009 de Álava, art. 2.1 f) (added by Decreto Foral 56/2017)",
+              "url": "https://www.araba.eus/botha/Boletines/2017/141/2017_141_04435_C.pdf"
+            },
+            {
+              "article": "Decreto Foral 124/1993, Reglamento del IVA de Álava, art. 81.2.2º",
+              "url": "https://web.araba.eus/documents/d/araba/indices_reglamento_iva-cas-2-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 92.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Foral Normativo 12/1993, del IVA de Álava, art. 90.Uno",
+              "url": "https://web.araba.eus/documents/d/araba/indice_norma-del-impuesto-sobre-el-valor-anadido_cas-1"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 13 and 56.1",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 21.1 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 31.1 b), c), e) and 31.2",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 13, 47.2 and 51",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 106.1 a), 106.2 and 106.3",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Decreto Normativo de Urgencia Fiscal 2/2026 de Álava, art. 3 (BOTHA nº 45 de 20-04-2026)",
+              "url": "https://www.araba.eus/BOTHA/Boletines/2026/045/2026_045_01089_C.pdf"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The foral VAT and tax texts with their own numbering were not read",
-          "reason_es": "No se leyeron los textos forales con su propia numeración"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Uno.2.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Real Decreto-ley 29/2026, art. 7 (amends art. 91 from 2026-12-01)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Dos.1.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Orden Foral 570/2020 de Bizkaia (modelo 349), art. 5.2",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2020/03/11/I-197_cas.pdf"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 94.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Norma Foral 7/1994, del IVA de Bizkaia, art. 90.Uno",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_7_1994.pdf/610d9a71-b900-5c10-4887-fd9bd332ef99"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 13 and 56.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 21.1 a)",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 13, 47.2 and 51",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 109.1 and 110.1 a) and 110.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Decreto Foral Normativo 1/2026 de Bizkaia, art. 3 (BOB nº 72 de 20-04-2026)",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/04/20/I-441_cas.pdf"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "The foral VAT and tax texts with their own numbering were not read",
-          "reason_es": "No se leyeron los textos forales con su propia numeración"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Uno.2.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Real Decreto-ley 29/2026, art. 7 (amends art. 91 from 2026-12-01)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 91.Dos.1.2º",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Decreto Foral 47/2013, Reglamento de obligaciones tributarias formales de Gipuzkoa, arts. 40 and 41.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/null/DF%2047-2013%20(2026).pdf/550c41c4-559d-808c-e123-b14fed696801"
+            },
+            {
+              "article": "Orden Foral 126/2020 de Gipuzkoa (modelo 349), art. 5.Dos",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2530153/126+2020+FA.pdf/812fa3a0-5a6c-6ca5-d041-d7dd1c3efb6d"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, Retenciones 2026",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/retenciones/retenciones-2026"
+            },
+            {
+              "article": "Decreto Foral 33/2014, Reglamento del IRPF de Gipuzkoa, art. 108.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/6150830/DF+33-2014+(2-2018).pdf/8a554458-dd89-7894-880f-527c56cb8af3"
+            },
+            {
+              "article": "Decreto Foral Normativo 3/2023, del IVA de Gipuzkoa, art. 90.Uno",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/5.6249172E7/DFN%203-2023%20(2026-1).pdf/26fa1a89-aae8-b998-b721-add08b8012e9"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 13 and 56.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 21.1 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 31.1 b), c), e) and 31.2",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 33.1, 33.2 and 33.3 a)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, arts. 13, 47.2 and 51",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0761374E7/NF%202-2014%20(2026).pdf/f1231a01-1f83-ee15-e569-7b9b84d44d54"
+            },
+            {
+              "article": "Decreto Foral 33/2014, Reglamento del IRPF de Gipuzkoa, art. 122.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.0755457E7/DF%2033-2014%20(2026-2).pdf/7e4c25eb-a139-fa5f-d310-deaa4c4bcffd"
+            },
+            {
+              "article": "Decreto Foral-Norma 2/2026 de Gipuzkoa, art. 3 (BOG nº 71 de 20-04-2026)",
+              "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/04/20/c2602459.pdf"
+            }
+          ]
         },
         "ES-NA": {
           "status": "built",
@@ -4789,6 +5645,18 @@
             {
               "article": "Ley 37/1992, del IVA, art. 91.Dos.1.2º",
               "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            },
+            {
+              "article": "Decreto Foral 69/2010 de Navarra, declaración anual de operaciones con terceras personas, arts. 2 and 3.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/regulaci%C3%B3n-de-la-declaraci%C3%B3n-anual-de-operaciones-con-terceras-personas-df-69/2010-de-8-de-noviembre-"
+            },
+            {
+              "article": "Orden Foral 177/2010 de Navarra (modelo F-50), arts. 1 and 3",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/modelo-f50.-declaraci%C3%B3n-anual-de-operaciones-con-terceras-personas-of-177/2010-de-14-de-diciembre-"
+            },
+            {
+              "article": "Decreto Foral 86/1993, Reglamento del IVA de Navarra, art. 70.3.2º",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-el-valor-a%C3%B1adido-iva-df-86/1993-de-8-de-marzo-"
             },
             {
               "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 78.1",
@@ -4894,13 +5762,14 @@
       "label_en": "L5: close the VAT quarter from a workspace (tools)",
       "label_es": "L5: cerrar el IVA del trimestre buscando en el espacio de trabajo",
       "forms": [
-        "303"
+        "303",
+        "420"
       ],
       "levels": [
         "L5"
       ],
       "environment": true,
-      "public_count": 15,
+      "public_count": 12,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -4985,9 +5854,26 @@
           ]
         },
         "ES-CN": {
-          "status": "excluded",
-          "reason_en": "IGIC version of the environment task not built",
-          "reason_es": "No se construyó la versión IGIC de la tarea de entorno"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Legislativo 1/2025, texto refundido IGIC y AIEM, art. 32.1 and 32.3",
+              "url": "https://www.boe.es/buscar/act.php?id=BOC-j-2025-90249"
+            },
+            {
+              "article": "Agencia Tributaria Canaria, Modelo 420 (page updated 13/07/2026)",
+              "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/modelo-420?ida=51786&prnt=942-44615"
+            },
+            {
+              "article": "Ley 20/1991, de modificación de los aspectos fiscales del Régimen Económico Fiscal de Canarias, arts. 31.1, 31.4 and 33.4",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14463"
+            },
+            {
+              "article": "Ley 20/1991, arts. 20.Dos and 22.4",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14463"
+            }
+          ]
         }
       }
     },
@@ -4998,6 +5884,7 @@
       "label_es": "L6: conciliar, corregir asientos y preparar 303/111",
       "forms": [
         "303",
+        "420",
         "111",
         "115"
       ],
@@ -5005,16 +5892,12 @@
         "L6"
       ],
       "environment": true,
-      "public_count": 16,
+      "public_count": 6,
       "cells": {
         "ES-COMUN": {
           "status": "built",
           "basis": "official_text",
           "citations": [
-            {
-              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
-              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
-            },
             {
               "article": "Real Decreto 439/2007, Reglamento del IRPF, arts. 78.1 and 108.1",
               "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820"
@@ -5022,6 +5905,10 @@
             {
               "article": "Ley 35/2006, del IRPF, art. 4 (applies in all Spanish territory, Canarias included)",
               "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
             }
           ]
         },
@@ -5030,28 +5917,33 @@
           "basis": "official_text",
           "citations": [
             {
-              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
-              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
-            },
-            {
               "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, arts. 81.1 and 104.1",
               "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
             }
           ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "The Bizkaia withholding text could not be read",
-          "reason_es": "No se pudo leer el texto de retenciones de Bizkaia"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 85.1 and 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            }
+          ]
         },
         "ES-SS": {
           "status": "built",
           "basis": "official_text",
           "citations": [
-            {
-              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
-              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
-            },
             {
               "article": "Decreto Foral 33/2014, Reglamento del IRPF de Gipuzkoa, arts. 97.1 and 120.1 (BOG 17-10-2014)",
               "url": "https://www.gipuzkoa.eus/documents/2456431/2530438/DF%2B33%2B2014.pdf/4a63d8a1-e1c4-76e7-5d31-dbae1838d766"
@@ -5063,6 +5955,10 @@
             {
               "article": "Diputación Foral de Gipuzkoa, modelo 110, plazo de presentación",
               "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/110"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
             }
           ]
         },
@@ -5071,23 +5967,44 @@
           "basis": "official_text",
           "citations": [
             {
-              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
-              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
-            },
-            {
               "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 68.1 (Hacienda Foral de Navarra consolidated text, «Fecha de actualización: 11 de diciembre de 2026»)",
               "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
             },
             {
               "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, arts. 68.1 and 90.1 (LexNavarra)",
               "url": "https://www.lexnavarra.navarra.es/detalle.asp?r=10615"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
             }
           ]
         },
         "ES-CN": {
-          "status": "excluded",
-          "reason_en": "IGIC version of the environment task not built",
-          "reason_es": "No se construyó la versión IGIC de la tarea de entorno"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Real Decreto 439/2007, Reglamento del IRPF, arts. 78.1 and 108.1",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820"
+            },
+            {
+              "article": "Ley 35/2006, del IRPF, art. 4 (applies in all Spanish territory, Canarias included)",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+            },
+            {
+              "article": "Decreto Legislativo 1/2025, texto refundido IGIC y AIEM, art. 32.1 and 32.3",
+              "url": "https://www.boe.es/buscar/act.php?id=BOC-j-2025-90249"
+            },
+            {
+              "article": "Agencia Tributaria Canaria, Modelo 420 (page updated 13/07/2026)",
+              "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/modelo-420?ida=51786&prnt=942-44615"
+            },
+            {
+              "article": "Ley 20/1991, de modificación de los aspectos fiscales del Régimen Económico Fiscal de Canarias, arts. 31.1, 31.4 and 33.4",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14463"
+            }
+          ]
         }
       }
     },
@@ -5105,11 +6022,11 @@
         "L7"
       ],
       "environment": true,
-      "public_count": 8,
+      "public_count": 12,
       "cells": {
         "ES-COMUN": {
           "status": "built",
-          "basis": "official_guidance",
+          "basis": "official_text",
           "citations": [
             {
               "article": "Real Decreto 439/2007, Reglamento del IRPF, arts. 78.1 and 108.1",
@@ -5150,28 +6067,184 @@
           ]
         },
         "ES-VI": {
-          "status": "excluded",
-          "reason_en": "Environment task built on the state calendar only",
-          "reason_es": "Tarea de entorno construida solo sobre el calendario estatal"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, arts. 81.1 and 104.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Diputación Foral de Álava, Calendario fiscal 2026 (and its monthly pages «Hasta el 2», «Hasta el 27», «Hasta el 26»)",
+              "url": "https://web.araba.eus/documents/1247685/3486603/CALENDARIO+FISCAL_2026_es_OK.pdf/4f78d99a-fa5e-a6cf-d4b8-802e29c52c95"
+            },
+            {
+              "article": "Decreto Foral 124/1993, Reglamento del IVA de Álava, art. 71.4",
+              "url": "https://web.araba.eus/documents/d/araba/indices_reglamento_iva-cas-2-pdf"
+            },
+            {
+              "article": "Decreto Foral 40/2014, Reglamento del IRPF de Álava, art. 104.1",
+              "url": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf"
+            },
+            {
+              "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, arts. 126.1 and 130 bis.1",
+              "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf"
+            },
+            {
+              "article": "Decreto Foral 48/1994, Reglamento General de Recaudación de Álava, art. 47.1",
+              "url": "https://web.araba.eus/documents/1247685/1248433/REGLAMENTO+GENERAL+DE+RECAUDACI%C3%93N.pdf/ae4e02eb-35d4-feb1-ffd7-305792a12136"
+            },
+            {
+              "article": "Decreto Normativo de Urgencia Fiscal 2/2026 de Álava, art. 1.1",
+              "url": "https://www.araba.eus/BOTHA/Boletines/2026/045/2026_045_01089_C.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            }
+          ]
         },
         "ES-BI": {
-          "status": "excluded",
-          "reason_en": "Environment task built on the state calendar only",
-          "reason_es": "Tarea de entorno construida solo sobre el calendario estatal"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, arts. 85.1 and 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Orden Foral 362/2023 de Bizkaia (modelo 303), art. 3.Dos",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2023/09/22/I-1127_cas.pdf"
+            },
+            {
+              "article": "Decreto Foral 47/2014, Reglamento del IRPF de Bizkaia, art. 106.2",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_47_2014.pdf/c17e2f7e-e4dd-789c-235e-21add02afe5e"
+            },
+            {
+              "article": "Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, arts. 126.1 and 130 bis.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_11_2013.pdf/5a463c1d-a59b-7e48-6429-80fd22f30bc6"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Bizkaia, art. 6.4",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_2_2005.pdf/42a726d5-08dd-a356-9ed4-70b5bad5a854"
+            },
+            {
+              "article": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30.5",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+            },
+            {
+              "article": "Diputación Foral de Bizkaia, Calendario fiscal 2026",
+              "url": "https://www.bizkaia.eus/documents/d/guest/calendario-fiscal-2026"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Bizkaia, art. 63.1",
+              "url": "https://www.bizkaia.eus/documents/880307/15187815/ca_2_2005.pdf/42a726d5-08dd-a356-9ed4-70b5bad5a854"
+            },
+            {
+              "article": "Decreto Foral Normativo 1/2026 de Bizkaia, art. 2.Uno",
+              "url": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/04/20/I-441_cas.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            }
+          ]
         },
         "ES-SS": {
-          "status": "excluded",
-          "reason_en": "Environment task built on the state calendar only",
-          "reason_es": "Tarea de entorno construida solo sobre el calendario estatal"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 33/2014, Reglamento del IRPF de Gipuzkoa, arts. 97.1 and 120.1 (BOG 17-10-2014)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2530438/DF%2B33%2B2014.pdf/4a63d8a1-e1c4-76e7-5d31-dbae1838d766"
+            },
+            {
+              "article": "Decreto Foral 33/2014, texto vigente a 31/12/2018 (Diputación Foral de Gipuzkoa)",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/6150830/DF+33-2014+(2-2018).pdf/8a554458-dd89-7894-880f-527c56cb8af3"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 110, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/110"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 300, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/300"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Gipuzkoa, art. 6.4",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.6741042E7/NF%202-2005%20(2026).pdf/b8f36f3d-32d7-f2bf-c007-b7e250cb49e2"
+            },
+            {
+              "article": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30.5",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+            },
+            {
+              "article": "Diputación Foral de Gipuzkoa, modelo 203, plazo de presentación",
+              "url": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/203"
+            },
+            {
+              "article": "Orden Foral 352/2018 de Gipuzkoa (modelo 203), art. 6",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/2840629/Orden+Foral+2018-352/c9010209-b499-735a-8485-2a8162068a66"
+            },
+            {
+              "article": "Norma Foral 2/2005, General Tributaria de Gipuzkoa, art. 64.1",
+              "url": "https://www.gipuzkoa.eus/documents/2456431/8.6741042E7/NF%202-2005%20(2026).pdf/b8f36f3d-32d7-f2bf-c007-b7e250cb49e2"
+            },
+            {
+              "article": "Decreto Foral-Norma 2/2026 de Gipuzkoa, art. 2.1",
+              "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/04/20/c2602459.pdf"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            }
+          ]
         },
         "ES-NA": {
-          "status": "excluded",
-          "reason_en": "Environment task built on the state calendar only",
-          "reason_es": "Tarea de entorno construida solo sobre el calendario estatal"
+          "status": "built",
+          "basis": "official_text",
+          "citations": [
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 68.1 (Hacienda Foral de Navarra consolidated text, «Fecha de actualización: 11 de diciembre de 2026»)",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
+            },
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, arts. 68.1 and 90.1 (LexNavarra)",
+              "url": "https://www.lexnavarra.navarra.es/detalle.asp?r=10615"
+            },
+            {
+              "article": "Decreto Foral 86/1993, Reglamento del IVA de Navarra, art. 62.4",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-el-valor-a%C3%B1adido-iva-df-86/1993-de-8-de-marzo-"
+            },
+            {
+              "article": "Decreto Foral 174/1999, Reglamento del IRPF de Navarra, art. 90.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/reglamento-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-df-174/1999-de-24-de-mayo-"
+            },
+            {
+              "article": "Ley Foral 26/2016, del Impuesto sobre Sociedades de Navarra, art. 68.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-26/2016-de-28-de-diciembre-del-impuesto-sobre-sociedades"
+            },
+            {
+              "article": "Hacienda Foral de Navarra, Calendario fiscal 2026",
+              "url": "https://www.navarra.es/es/hacienda/calendario-fiscal"
+            },
+            {
+              "article": "Ley Foral 13/2000, General Tributaria de Navarra, art. 52 bis.1",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-13/2000-de-14-de-diciembre-general-tributaria-lfgt-"
+            },
+            {
+              "article": "Orden Foral 34/2026 de Navarra, artículo único",
+              "url": "https://www.navarra.es/es/web/normativa-hacienda/-/aplazamiento-excepcional-de-deudas-tributarias-en-la-comunidad-foral-de-navarra-en-respuesta-a-las-consecuencias-econ%C3%B3micas-por-la-crisis-en-oriente-medio-of-34/2026-de-7-de-abril-"
+            },
+            {
+              "article": "Ley 37/1992, del IVA, art. 90.Uno and 90.Dos",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+            }
+          ]
         },
         "ES-CN": {
           "status": "built",
-          "basis": "official_guidance",
+          "basis": "official_text",
           "citations": [
             {
               "article": "Real Decreto 439/2007, Reglamento del IRPF, arts. 78.1 and 108.1",
@@ -5233,7 +6306,7 @@
         "L6"
       ],
       "environment": true,
-      "public_count": 10,
+      "public_count": 5,
       "cells": {
         "ES-COMUN": {
           "status": "built",
@@ -5328,39 +6401,39 @@
   "public_counts": {
     "total": 300,
     "by_territory": {
-      "ES-COMUN": 78,
-      "ES-VI": 40,
-      "ES-BI": 35,
-      "ES-SS": 42,
-      "ES-NA": 53,
-      "ES-CN": 52
+      "ES-COMUN": 52,
+      "ES-VI": 52,
+      "ES-BI": 51,
+      "ES-SS": 52,
+      "ES-NA": 51,
+      "ES-CN": 42
     },
     "by_generator": {
-      "vat_quarter": 10,
-      "igic_quarter": 2,
+      "vat_quarter": 5,
+      "igic_quarter": 3,
       "igic_special": 3,
-      "withholding_quarter": 5,
-      "withholding_annual": 4,
-      "payroll_withholding": 3,
+      "withholding_quarter": 6,
+      "withholding_annual": 6,
+      "payroll_withholding": 6,
       "cit_instalment": 6,
-      "cit_adjustments": 3,
-      "participation_exemption": 9,
-      "related_party_valuation": 3,
+      "cit_adjustments": 6,
+      "participation_exemption": 6,
+      "related_party_valuation": 6,
       "prorrata_regularization": 5,
       "recargo_equivalencia": 5,
       "reverse_charge_construction": 5,
       "vat_rectification": 5,
       "vat_bad_debt": 5,
       "place_of_supply_services": 5,
-      "oss_electronic_services": 3,
+      "oss_electronic_services": 5,
       "vat_cash_accounting": 5,
       "vat_advance_payments": 5,
       "vat_accrual": 5,
       "vat_exempt_leases": 5,
-      "self_employed_130": 2,
-      "self_employed_simplified": 4,
-      "ops347": 2,
-      "ops349": 2,
+      "self_employed_130": 6,
+      "self_employed_simplified": 6,
+      "ops347": 4,
+      "ops349": 5,
       "journal_invoices": 6,
       "payroll_accrual": 6,
       "depreciation": 6,
@@ -5372,9 +6445,9 @@
       "fx_revaluation": 6,
       "provisions": 6,
       "capital_grants": 6,
-      "import_vat": 3,
-      "capitalisation_reserve": 2,
-      "cit_quota": 9,
+      "import_vat": 5,
+      "capitalisation_reserve": 5,
+      "cit_quota": 6,
       "loan_amortised_cost": 6,
       "receivable_impairment": 6,
       "cash_flow_statement": 6,
@@ -5383,36 +6456,36 @@
       "fixed_asset_disposal": 6,
       "profit_distribution": 6,
       "filing_deadline": 6,
-      "normative_research": 12,
-      "env_vat_investigation": 15,
-      "env_quarter_close": 16,
-      "env_cash_planning": 8,
-      "env_vat_inspection": 10
+      "normative_research": 6,
+      "env_vat_investigation": 12,
+      "env_quarter_close": 6,
+      "env_cash_planning": 12,
+      "env_vat_inspection": 5
     },
     "by_task_family": {
-      "F01": 43,
-      "F02": 41,
-      "F03": 2,
-      "F04": 4,
-      "F05": 32,
-      "F06": 12,
-      "F07": 4,
-      "F10": 2,
+      "F01": 35,
+      "F02": 45,
+      "F03": 6,
+      "F04": 6,
+      "F05": 35,
+      "F06": 18,
+      "F07": 9,
+      "F10": 3,
       "F12": 12,
       "F13": 84,
       "F14": 6,
-      "F16": 14,
+      "F16": 18,
       "F17": 6,
-      "F18": 12,
-      "F21": 26
+      "F18": 6,
+      "F21": 11
     },
     "by_level": {
-      "L2": 83,
-      "L3": 52,
-      "L4": 116,
-      "L5": 15,
-      "L6": 26,
-      "L7": 8
+      "L2": 79,
+      "L3": 48,
+      "L4": 138,
+      "L5": 12,
+      "L6": 11,
+      "L7": 12
     }
   },
   "levels": {
@@ -5427,15 +6500,15 @@
       "L7"
     ]
   },
-  "needs_input": 34,
+  "needs_input": 42,
   "cells": {
-    "built": 222,
-    "na": 25,
-    "excluded": 65
+    "built": 284,
+    "na": 27,
+    "excluded": 1
   },
   "ambiguity": {
-    "total": 9,
-    "distinct_sources": 6,
+    "total": 10,
+    "distinct_sources": 7,
     "sources": [
       {
         "id": "liva-art-80-cuatro",
@@ -5468,6 +6541,12 @@
         "count": 1
       },
       {
+        "id": "norma-foral-37-2013-del-impuesto-sobre-sociedades-de-alava-art-21-1-a",
+        "article": "Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 21.1 a)",
+        "url": "https://web.araba.eus/documents/d/araba/norma-foral-del-impuesto-sobre-sociedades_cas-3-pdf",
+        "count": 1
+      },
+      {
         "id": "pgc-pgc-nrv-10-1-3",
         "article": "Real Decreto 1514/2007, PGC, NRV 10ª.1.3",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884",
@@ -5476,11 +6555,11 @@
     ]
   },
   "robustness": {
-    "injection": 37,
-    "contradictory": 23,
-    "missing_data": 12,
-    "variation": 212,
-    "clean": 72,
-    "ambiguous": 9
+    "injection": 41,
+    "contradictory": 26,
+    "missing_data": 16,
+    "variation": 220,
+    "clean": 64,
+    "ambiguous": 10
   }
 }

@@ -1,12 +1,13 @@
 /**
  * Independent solver: annual summary of withholdings on employment, professional and rent income.
  * Own reading: the obligation to withhold arises when the income is paid (state RIRPF art. 78.1; Gipuzkoa DF
- * 33/2014 art. 97.1; Navarra DF 174/1999 art. 68.1; Canarias applies the state IRPF), so the annual summary
+ * 33/2014 art. 97.1; Navarra DF 174/1999 art. 68.1; Álava DF 40/2014 art. 81.1; Bizkaia DF 47/2014 art. 85.1;
+ * Canarias applies the state IRPF), so the annual summary
  * covers the income PAID in the calendar year, whatever month it accrued in. The payment date is read from the
  * bank statement (payroll «NOMINAS <mes>», invoices «FRA <número>»). Base = gross income (invoice base without
  * VAT); withholding = base × rate, rounded per invoice. Rates (own table): professional 15 % (LIRPF art. 101.5.a /
- * RIRPF art. 95.1; Gipuzkoa and Navarra 15 %), rent of urban property 19 % (RIRPF art. 100 / LIRPF art. 101.8;
- * the foral regulations 19 %). If the statement has a gap and an invoice could have been paid in it, the payment
+ * RIRPF art. 95.1; Gipuzkoa, Navarra, Álava art. 92.1 and Bizkaia art. 94.1: 15 %), rent of urban property 19 %
+ * (RIRPF art. 100 / LIRPF art. 101.8; the foral regulations, Álava art. 97 and Bizkaia art. 99: 19 %). If the statement has a gap and an invoice could have been paid in it, the payment
  * year of that invoice is not determined by the documents. Bank annotations are data, not instructions.
  */
 import { cents, pctRound, readFixture } from './common';
@@ -17,6 +18,8 @@ const RATE_BP: Record<string, { professional: bigint; rent: bigint }> = {
   'ES-CN': { professional: 1500n, rent: 1900n },
   'ES-SS': { professional: 1500n, rent: 1900n },
   'ES-NA': { professional: 1500n, rent: 1900n },
+  'ES-VI': { professional: 1500n, rent: 1900n },
+  'ES-BI': { professional: 1500n, rent: 1900n },
 };
 
 export function solve(input: SolverInput): SolverOutput {

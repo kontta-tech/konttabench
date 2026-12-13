@@ -1,7 +1,7 @@
 % KonttaBench paper references.
-% Bibliography of the KonttaBench paper.
-% Entries marked "verify authors" use an organisational author because the landscape file
-% gives only the title and the arXiv id; check the author list on arXiv before submission.
+% Checked on 2026-12-13: arXiv entries against the arXiv API (title, authors, first version date, journal
+% reference where arXiv records one); web pages by fetching each URL and reading its title and date.
+% Long author lists give the first authors and "others", as on arXiv.
 
 @inproceedings{jimenez2024swebench,
   title     = {{SWE}-bench: Can Language Models Resolve Real-World {GitHub} Issues?},
@@ -18,30 +18,29 @@
   author = {{OpenAI}},
   year   = {2024},
   howpublished = {\url{https://openai.com/index/introducing-swe-bench-verified/}},
-  note   = {Accessed 2026-12-11}
+  note   = {Accessed 2026-12-13}
 }
 
 @misc{openai2026noverified,
-  title  = {Why we no longer evaluate {SWE}-bench Verified},
+  title  = {Why {SWE}-bench Verified no longer measures frontier coding capabilities},
   author = {{OpenAI}},
   year   = {2026},
   howpublished = {\url{https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/}},
-  note   = {Dated 2026-02-23; accessed 2026-12-11}
+  note   = {Dated 2026-02-23; accessed 2026-12-13}
 }
 
 @misc{scale2025swebenchpro,
   title  = {{SWE}-Bench Pro: Can {AI} Agents Solve Long-Horizon Software Engineering Tasks?},
-  author = {{Scale AI}},
+  author = {Deng, Xiang and Da, Jeff and Pan, Edwin and He, Yannis Yiming and Ide, Charles and Garg, Kanak and Lauffer, Niklas and Park, Andrew and others},
   year   = {2025},
   eprint = {2509.16941},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2509.16941},
-  note   = {Verify authors and exact title}
+  url    = {https://arxiv.org/abs/2509.16941}
 }
 
 @inproceedings{xie2024osworld,
   title     = {{OSWorld}: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments},
-  author    = {Xie, Tianbao and others},
+  author    = {Xie, Tianbao and Zhang, Danyang and Chen, Jixuan and Li, Xiaochuan and Zhao, Siheng and Cao, Ruisheng and Hua, Toh Jing and Cheng, Zhoujun and others},
   year      = {2024},
   booktitle = {Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)},
   eprint    = {2404.07972},
@@ -50,11 +49,11 @@
 }
 
 @misc{xlang2025osworldverified,
-  title  = {{OSWorld-Verified}},
+  title  = {Introducing {OSWorld-Verified}},
   author = {{XLANG Lab}},
   year   = {2025},
   howpublished = {\url{https://xlang.ai/blog/osworld-verified}},
-  note   = {Dated 2025-07-28; accessed 2026-12-11}
+  note   = {Dated 2025-07-28; accessed 2026-12-13}
 }
 
 @misc{yao2024taubench,
@@ -77,7 +76,7 @@
 
 @misc{phan2025hle,
   title  = {Humanity's Last Exam},
-  author = {Phan, Long and others},
+  author = {Phan, Long and Gatti, Alice and Han, Ziwen and Li, Nathaniel and Hu, Josephina and Zhang, Hugh and others},
   year   = {2025},
   eprint = {2501.14249},
   archivePrefix = {arXiv},
@@ -89,29 +88,29 @@
   author = {{Epoch AI}},
   year   = {2026},
   howpublished = {\url{https://epoch.ai/benchmarks/hle/review}},
-  note   = {Dated 2026-08-11; accessed 2026-12-11}
+  note   = {Reviewed 2026-08-11; accessed 2026-12-13}
 }
 
 @misc{terminalbench2026,
-  title  = {Terminal-Bench 2.0},
-  author = {{Terminal-Bench authors}},
+  title  = {Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces},
+  author = {Merrill, Mike A. and Shaw, Alexander G. and Carlini, Nicholas and Li, Boxuan and Raj, Harsh and Bercovich, Ivan and Shi, Lin and Shin, Jeong Yeon and others},
   year   = {2026},
   eprint = {2601.11868},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2601.11868},
-  note   = {Verify authors and exact title}
+  url    = {https://arxiv.org/abs/2601.11868}
 }
 
 @misc{tbench2026integrity,
-  title  = {Leaderboard integrity update},
+  title  = {Leaderboard Integrity Update},
   author = {{Terminal-Bench}},
+  year   = {2026},
   howpublished = {\url{https://www.tbench.ai/news/leaderboard-integrity-update}},
-  note   = {Undated post; accessed 2026-12-11}
+  note   = {Dated 2026-04-19; accessed 2026-12-13}
 }
 
 @misc{chan2024mlebench,
   title  = {{MLE}-bench: Evaluating Machine Learning Agents on Machine Learning Engineering},
-  author = {Chan, Jun Shern and others},
+  author = {Chan, Jun Shern and Chowdhury, Neil and Jaffe, Oliver and Aung, James and Sherburn, Dane and Mays, Evan and Starace, Giulio and Liu, Kevin and others},
   year   = {2024},
   eprint = {2410.07095},
   archivePrefix = {arXiv},
@@ -120,7 +119,7 @@
 
 @misc{patwardhan2025gdpval,
   title  = {{GDPval}: Evaluating {AI} Model Performance on Real-World Economically Valuable Tasks},
-  author = {Patwardhan, Tejal and others},
+  author = {Patwardhan, Tejal and Dias, Rachel and Proehl, Elizabeth and Kim, Grace and Wang, Michele and Watkins, Olivia and others},
   year   = {2025},
   eprint = {2510.04374},
   archivePrefix = {arXiv},
@@ -129,19 +128,20 @@
 
 @misc{rein2025hcast,
   title  = {{HCAST}: Human-Calibrated Autonomy Software Tasks},
-  author = {Rein, David and others},
+  author = {Rein, David and Becker, Joel and Deng, Amy and Nix, Seraphina and Canal, Chris and others},
   year   = {2025},
   eprint = {2503.17354},
   archivePrefix = {arXiv},
   url    = {https://arxiv.org/abs/2503.17354}
 }
 
-@misc{metr2025timehorizon,
-  title  = {Measuring {AI} Ability to Complete Long Tasks},
-  author = {{METR}},
+@misc{kwa2025timehorizon,
+  title  = {Measuring {AI} Ability to Complete Long Software Tasks},
+  author = {Kwa, Thomas and West, Ben and Becker, Joel and Deng, Amy and Garcia, Katharyn and others},
   year   = {2025},
-  howpublished = {\url{https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/}},
-  note   = {Accessed 2026-12-11}
+  eprint = {2503.14499},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2503.14499}
 }
 
 @misc{metr2026coi,
@@ -149,31 +149,31 @@
   author = {{METR}},
   year   = {2026},
   howpublished = {\url{https://metr.org/coi-policy-v1-1.pdf}},
-  note   = {Applies to projects from 2026-10-09; accessed 2026-12-11}
+  note   = {Applies to projects from 2026-10-09; accessed 2026-12-13}
 }
 
 @misc{kapoor2025hal,
-  title  = {Holistic Agent Leaderboard},
-  author = {Kapoor, Sayash and others},
+  title  = {Holistic Agent Leaderboard: The Missing Infrastructure for {AI} Agent Evaluation},
+  author = {Kapoor, Sayash and Stroebl, Benedikt and Kirgis, Peter and Nadgir, Nitya and Siegel, Zachary S. and Wei, Boyi and others},
   year   = {2025},
   eprint = {2510.11977},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2510.11977},
-  note   = {Verify full title and author list}
+  url    = {https://arxiv.org/abs/2510.11977}
 }
 
-@misc{liang2022helm,
-  title  = {Holistic Evaluation of Language Models},
-  author = {Liang, Percy and Bommasani, Rishi and Lee, Tony and others},
-  year   = {2022},
-  eprint = {2211.09110},
+@article{liang2022helm,
+  title   = {Holistic Evaluation of Language Models},
+  author  = {Liang, Percy and Bommasani, Rishi and Lee, Tony and Tsipras, Dimitris and Soylu, Dilara and Yasunaga, Michihiro and others},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2023},
+  eprint  = {2211.09110},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2211.09110}
+  url     = {https://arxiv.org/abs/2211.09110}
 }
 
 @misc{ghosh2025ailuminate,
   title  = {{AILuminate}: Introducing v1.0 of the {AI} Risk and Reliability Benchmark from {MLCommons}},
-  author = {Ghosh, Shaona and others},
+  author = {Ghosh, Shaona and Frase, Heather and Williams, Adina and Luger, Sarah and R{\"o}ttger, Paul and others},
   year   = {2025},
   eprint = {2503.05731},
   archivePrefix = {arXiv},
@@ -183,13 +183,13 @@
 @misc{mlcommons_submission_rules,
   title  = {{MLPerf} Submission Rules},
   author = {{MLCommons}},
-  howpublished = {\url{https://www.github.com/mlcommons/policies/blob/master/submission_rules.adoc}},
-  note   = {Accessed 2026-12-11}
+  howpublished = {\url{https://github.com/mlcommons/policies/blob/master/submission_rules.adoc}},
+  note   = {Accessed 2026-12-13}
 }
 
 @misc{chiang2024arena,
   title  = {Chatbot Arena: An Open Platform for Evaluating {LLMs} by Human Preference},
-  author = {Chiang, Wei-Lin and Zheng, Lianmin and others},
+  author = {Chiang, Wei-Lin and Zheng, Lianmin and Sheng, Ying and Angelopoulos, Anastasios Nikolas and Li, Tianle and others},
   year   = {2024},
   eprint = {2403.04132},
   archivePrefix = {arXiv},
@@ -198,7 +198,7 @@
 
 @misc{singh2025illusion,
   title  = {The Leaderboard Illusion},
-  author = {Singh, Shivalika and others},
+  author = {Singh, Shivalika and Nan, Yiyang and Wang, Alex and D'Souza, Daniel and Kapoor, Sayash and {\"U}st{\"u}n, Ahmet and others},
   year   = {2025},
   eprint = {2504.20879},
   archivePrefix = {arXiv},
@@ -210,76 +210,78 @@
   author = {{Epoch AI}},
   year   = {2025},
   howpublished = {\url{https://epoch.ai/blog/openai-and-frontiermath}},
-  note   = {Dated 2025-01-23; accessed 2026-12-11}
+  note   = {Dated 2025-01-23; accessed 2026-12-13}
 }
 
 @misc{columntax2025taxcalcbench,
   title  = {{TaxCalcBench}: Evaluating Frontier Models on the Tax Calculation Task},
-  author = {{Column Tax}},
+  author = {Bock, Michael R. and Molisee, Kara and Ozer, Zachary and Shah, Sumit},
   year   = {2025},
   eprint = {2507.16126},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2507.16126},
-  note   = {Verify authors; repository \url{https://github.com/column-tax/tax-calc-bench}}
+  url    = {https://arxiv.org/abs/2507.16126}
 }
 
 @misc{vals2025financeagent,
-  title  = {Finance Agent Benchmark},
-  author = {{Vals AI}},
+  title  = {Finance Agent Benchmark: Benchmarking {LLMs} on Real-world Financial Research Tasks},
+  author = {Bigeard, Antoine and Nashold, Langston and Krishnan, Rayan and Wu, Shirley},
   year   = {2025},
   eprint = {2508.00828},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2508.00828},
-  note   = {Verify authors and exact title}
+  url    = {https://arxiv.org/abs/2508.00828}
 }
 
 @misc{vals_taxeval,
-  title  = {{TaxEval} v2},
+  title  = {{TaxEval} Leaderboard and Methodology},
   author = {{Vals AI}},
   howpublished = {\url{https://www.vals.ai/benchmarks/tax_eval_v2}},
-  note   = {Accessed 2026-12-11}
+  note   = {Accessed 2026-12-13}
 }
 
-@misc{mercor_apex_accounting,
-  title  = {Introducing {APEX-Accounting}, built with {Ramp}},
-  author = {{Mercor}},
-  howpublished = {\url{https://www.mercor.com/apex/newsletter/introducing-apex-accounting-built-with-ramp/}},
-  note   = {Read through secondary summaries only; accessed 2026-12-11}
-}
-
-@misc{taxpraben2026,
-  title  = {{TaxPraBen}},
-  author = {{TaxPraBen authors}},
+@misc{benchek2026apexaccounting,
+  title  = {{APEX-Accounting}},
+  author = {Benchek, Julien and Bennett, Austin and Kern, Jasmin and Stevens, Ryan and Sultan, Rene and others},
   year   = {2026},
-  eprint = {2604.08948},
+  eprint = {2607.27189},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2604.08948},
-  note   = {Verify authors and exact title}
+  url    = {https://arxiv.org/abs/2607.27189}
 }
 
-@misc{steuerex2026,
-  title  = {{SteuerEx}},
-  author = {{SteuerEx authors}},
-  year   = {2026},
-  eprint = {2602.11081},
+@inproceedings{taxpraben2026,
+  title     = {{TaxPraBen}: A Scalable Benchmark for Structured Evaluation of {LLMs} in {Chinese} Real-World Tax Practice},
+  author    = {Hu, Gang and Chen, Yating and Ding, Haiyan and Gao, Wang and Huang, Jiajia and Peng, Min and Xie, Qianqian and Yue, Kun},
+  booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2026},
+  eprint    = {2604.08948},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2602.11081},
-  note   = {Verify authors and exact title}
+  url       = {https://arxiv.org/abs/2604.08948}
+}
+
+@article{steuerex2026,
+  title   = {{SteuerLLM}: Local specialized large language model for {German} tax law analysis},
+  author  = {Wind, Sebastian and Sopa, Jeta and Schmid, Laurin and Jackl, Quirin and Kiefer, Sebastian and Wu, Fei and others},
+  journal = {Scientific Reports},
+  volume  = {16},
+  year    = {2026},
+  eprint  = {2602.11081},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2602.11081},
+  note    = {Introduces the SteuerEx benchmark}
 }
 
 @misc{nitibench2025,
-  title  = {{NitiBench}},
-  author = {{NitiBench authors}},
+  title  = {{NitiBench}: A Comprehensive Study of {LLM} Framework Capabilities for {Thai} Legal Question Answering},
+  author = {Akarajaradwong, Pawitsapak and Pothavorn, Pirat and Chaksangchaichot, Chompakorn and Tasawong, Panuthep and Nopparatbundit, Thitiwat and Pratai, Keerakiat and Nutanong, Sarana},
   year   = {2025},
   eprint = {2502.10868},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2502.10868},
-  note   = {Verify authors and exact title}
+  url    = {https://arxiv.org/abs/2502.10868}
 }
 
 @misc{bigbench_canary_af,
-  title  = {{BIG-bench} canary contamination in {GPT-4}},
-  author = {{Alignment Forum}},
-  howpublished = {\url{https://alignmentforum.org/posts/kSmHMoaLKGcGgyWzs/big-bench-canary-contamination-in-gpt-4}},
-  note   = {Verify author; accessed 2026-12-11}
+  title  = {{BIG-Bench} Canary Contamination in {GPT-4}},
+  author = {{Jozdien}},
+  year   = {2024},
+  howpublished = {AI Alignment Forum, \url{https://www.alignmentforum.org/posts/kSmHMoaLKGcGgyWzs/big-bench-canary-contamination-in-gpt-4}},
+  note   = {Dated 2024-10-22; accessed 2026-12-13}
 }

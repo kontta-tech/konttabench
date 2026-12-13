@@ -35,41 +35,45 @@ the common territory, Álava, Bizkaia, Gipuzkoa, Navarra and the Canary Islands.
   oracles grade the answer; they share no code with any product under evaluation, and no language model grades a figure.
 - **Errors in euros.** Results report pass^5, euros at risk, silent errors, critical errors by type, abstention,
   efficiency and robustness, including prompt injection inside documents.
+- **Documents as they arrive.** Each case is served as text, PDF, an image or a spreadsheet, with the same expected
+  answer. In the public set: 100 text, 80 PDF, 78 image and 42 spreadsheet cases.
 - **Hidden majority.** 300 public cases live in this repository. Three quarters of each edition are hidden, drawn at
   evaluation time from a public randomness beacon and a committed salt.
 
 ## Quick start
 
 You need Node.js 22.18 or later, or Docker, or Python 3 with either of the two. The commands below were checked
-against the published 1.0.1 packages.
+against the published 1.1.0 packages.
 
 <details open>
 <summary><b>npm</b>: regenerate, check and run the public set</summary>
 
 ```bash
 # regenerate the 300 public cases from their published seeds
-npx konttabench@1.0.1 generate --split public --out public-set/
+npx konttabench@1.1.0 generate --split public --out public-set/
 
 # check every case, expected answer and weight against the sealed manifest (SHA-256)
-npx konttabench@1.0.1 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.1.0 validate --manifest public-set/manifests/v1.0/public.json
 
 # run a model through OpenRouter: five attempts per case, a hard spending cap, your own key and inference
-npx konttabench@1.0.1 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.1.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<provider/model> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # summarise the run, by territory (or task_family, level, format, track, slice)
-npx konttabench@1.0.1 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.1.0 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.0.1 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
-`compare`, `gate` and `tools` (the tool schemas of the agent environment, plain or as MCP).
+`npx konttabench@1.1.0 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
+`compare`, `gate`, `tools` (the tool schemas of the agent environment, plain or as MCP), `modalities`, `export`
+(the rendered PDF, image and spreadsheet files of each case) and `modality-gap` (the same cases as text against their
+rendered form).
 </details>
 
 <details>
 <summary><b>pip</b>: the same CLI from Python</summary>
 
 ```bash
-pip install konttabench==1.0.1
+pip install konttabench==1.1.0
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -83,8 +87,8 @@ image built as below. See [`python/README.md`](python/README.md).
 <summary><b>Docker</b>: build the image from this repository</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.0.1 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.1 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.1.0 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.1.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Images are not published to a registry. The image holds only public material; the hidden splits are never in it.
@@ -199,6 +203,9 @@ a rank.
   and a secret salt are published, and a future [drand](https://drand.love) round is announced. The hidden companies are
   generated from that round and the salt, so nobody knows them in advance; the generator refuses a salt that does not
   match its commitment. When the edition closes the salt is revealed, and anyone can regenerate and audit the set.
+- **Edition 1.0 commitment.** [`manifests/v1.0/commitment.json`](manifests/v1.0/commitment.json) publishes the SHA-256
+  of the salt, the rule packs, the public manifest and the modality manifest, and announces drand round 6819446
+  (expected 15 January 2027, 12:00 UTC), from which the 900 hidden instances will be drawn.
 - **Live editions.** Each quarter, tasks are built only on rules whose validity starts in that quarter, with their own
   committed salt.
 - **Closed environment.** No internet, the grader out of reach, injected instructions in documents, logs reviewed;
@@ -216,7 +223,8 @@ a rank.
 
 A cell is scored only where its rules were read and verified in the official text (or, where marked, in official
 guidance from the tax administration). Where the text could not be verified, the cell is excluded and the reason is
-recorded. The legal articles behind every cell and the reason for every exclusion are on
+recorded. At generator `konttabench-sim@15`, 284 generator-territory cells are built, 27 are not applicable and 1 is
+excluded (the 347 return in the Canary Islands). The legal articles behind every cell and the reason for every exclusion are on
 [konttabench.org/methodology](https://konttabench.org/methodology#coverage) and in [`coverage.json`](coverage.json).
 
 ## Participate
@@ -259,16 +267,16 @@ and intervals. This README carries no scores.
 
 | Path | Content |
 |---|---|
-| `src/` | Harness (`runner.ts`, `cli.ts`), scorers, statistics, reports; company simulator (`sim/`) with territory rule packs (`sim/rules/`); independent oracles (`oracles/`); tool environment (`env/`); candidate adapters (`adapters/`) |
+| `src/` | Harness (`runner.ts`, `cli.ts`), scorers, statistics, reports; company simulator (`sim/`) with territory rule packs (`sim/rules/`); independent oracles (`oracles/`); tool environment (`env/`); candidate adapters (`adapters/`); document renderer for PDF, image and spreadsheet inputs (`render/`) |
 | `cases/`, `fixtures/`, `environments/`, `expected/` | Public set v1.0 (`public-1.0/`) and the earlier `dev` and `parity` editions |
-| `manifests/` | Sealed manifests with the SHA-256 of every case, expected answer and the weights |
+| `manifests/` | Sealed manifests with the SHA-256 of every case, expected answer and the weights; the modality manifest and the edition 1.0 commitment (`v1.0/`) |
 | `coverage.json` | Generators × territories, levels, families, legal citations, ambiguity sources, robustness slices |
 | `runs/` | Preregistrations of past runs |
 | `reports/dev/` | Result rows of the preregistered v0.1 pilot runs cited in the paper (traces not published) |
-| `docs/` | Response contract, harness reference, paper sources, governance and legal documents |
+| `docs/` | Response contract, harness reference, input modalities, expert review protocol, paper sources, governance and legal documents |
 | `python/` | The `konttabench` Python package |
 | `site/` | Source of konttabench.org |
-| `scripts/` | Build, Hugging Face export, expected answers, coverage, README graphics |
+| `scripts/` | Build, Hugging Face export, expected answers, coverage, README graphics, expert review kit |
 | `dataset_card.md` | Dataset card; `npm run export:hf` writes the public set as a Hugging Face dataset folder |
 
 ## Development

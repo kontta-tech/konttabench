@@ -104,6 +104,11 @@ export default {
     </fieldset>
     <div class="actions"><button class="btn solid" type="submit" id="sub-btn">${L('Send submission', 'Enviar')}</button><span class="form-out" id="sub-out" role="status" aria-live="polite"></span></div>
   </form>
+</div></section>
+
+<section class="section tint" aria-labelledby="review"><div class="wrap split">
+  <div class="sec-head"><span class="sec-no">04</span><h2 id="review">${L('Not submitting a system?', '¿No envías un sistema?')}</h2></div>
+  <div class="prose"><p>${L(`If you work in tax or accounting, you can check our expected answers instead: batches of one to two hours, credited with your consent. <a href="${href('review')}">Expert review</a>.`, `Si trabajas en fiscalidad o contabilidad, puedes comprobar nuestras respuestas esperadas: lotes de una a dos horas, con reconocimiento si das tu consentimiento. <a href="${href('review')}">Revisión experta</a>.`)}</p></div>
 </div></section>`;
   },
   scripts({ L }) {

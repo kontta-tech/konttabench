@@ -3,7 +3,7 @@
 fixture_id: public-1.0/KB-F01-VAT-BI-P0001
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
-as_of: 2026-07-10T12:00:00Z
+as_of: 2026-07-22T12:00:00Z
 company:
   name: Arenal Distribuciones Sintética SL
   tax_id: B48799746
@@ -17,128 +17,174 @@ policy:
   - "Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral."
 documents:
   - doc_id: D0001
-    type: factura_recibida
-    number: 015-2026/015
-    date: 2026-03-12
-    counterparty:
-      name: Salinas Digital Synthetic AT
-      tax_id: AT856205081
-      country: AT
-    lines:
-      - concept: Licencias de software (servicio)
-        base_minor: 138818
-        tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
-    total_minor: 138818
-    due_date: 2026-04-11
-    received_on: 2026-03-12
-  - doc_id: D0002
     type: factura_emitida
-    number: F2026-0008
-    date: 2026-03-27
+    number: F2026-0017
+    date: 2026-06-19
     counterparty:
       name: Alisio Comercial Sintética SL
       tax_id: B48764484
       country: ES
     lines:
       - concept: Prestación de servicios
-        base_minor: 388171
+        base_minor: 870881
         tax: IVA 21 %
-        tax_minor: 81516
-    total_minor: 469687
-    due_date: 2026-04-26
+        tax_minor: 182885
+    total_minor: 1053766
+    due_date: 2026-07-19
+  - doc_id: D0002
+    type: factura_recibida
+    number: 013-2026/025
+    date: 2026-05-15
+    counterparty:
+      name: Alisio Servicios Sintética SL
+      tax_id: B95291340
+      country: ES
+    lines:
+      - concept: Publicidad
+        base_minor: 24152
+        tax: IVA 21 %
+        tax_minor: 5072
+    total_minor: 29224
+    due_date: 2026-06-14
+    received_on: 2026-05-15
   - doc_id: D0003
-    type: factura_emitida
-    number: F2026-0010
-    date: 2026-04-18
+    type: factura_recibida
+    number: 017-2026/029
+    date: 2026-06-08
     counterparty:
-      name: Roble Servicios Sintética SL
-      tax_id: B95618591
-      country: ES
+      name: Vega Industrial Synthetic PT
+      tax_id: PT892180162
+      country: PT
     lines:
-      - concept: Prestación de servicios
-        base_minor: 537947
-        tax: IVA 21 %
-        tax_minor: 112969
-    total_minor: 650916
-    due_date: 2026-05-18
+      - concept: Licencias de software (servicio)
+        base_minor: 206236
+        tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
+    total_minor: 206236
+    due_date: 2026-07-08
+    received_on: 2026-06-08
   - doc_id: D0004
-    type: factura_emitida
-    number: F2026-0020
-    date: 2026-07-08
+    type: factura_recibida
+    number: 017-2026/023
+    date: 2026-05-17
     counterparty:
-      name: Vega Comercial Sintética SL
-      tax_id: B95361135
-      country: ES
+      name: Vega Industrial Synthetic PT
+      tax_id: PT892180162
+      country: PT
     lines:
-      - concept: Prestación de servicios
-        base_minor: 882012
-        tax: IVA 21 %
-        tax_minor: 185223
-    total_minor: 1067235
-    due_date: 2026-08-07
+      - concept: Licencias de software (servicio)
+        base_minor: 150415
+        tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
+    total_minor: 150415
+    due_date: 2026-06-16
+    received_on: 2026-05-17
   - doc_id: D0005
-    type: factura_emitida
-    number: F2026-0011
-    date: 2026-04-26
+    type: factura_recibida
+    number: 017-2026/041
+    date: 2026-07-05
     counterparty:
-      name: Vega Comercial Sintética SL
-      tax_id: B95361135
-      country: ES
+      name: Vega Industrial Synthetic PT
+      tax_id: PT892180162
+      country: PT
     lines:
-      - concept: Prestación de servicios
-        base_minor: 525047
-        tax: IVA 21 %
-        tax_minor: 110260
-    total_minor: 635307
-    due_date: 2026-05-26
+      - concept: Licencias de software (servicio)
+        base_minor: 126014
+        tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
+    total_minor: 126014
+    due_date: 2026-08-04
+    received_on: 2026-07-05
   - doc_id: D0006
     type: factura_recibida
-    number: 012-2026/013
-    date: 2026-04-21
+    number: 015-2026/047
+    date: 2026-06-01
+    counterparty:
+      name: Hugo Afonso Bidasoa (persona física sintética)
+      tax_id: 95515609J
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 180000
+        tax: IVA 21 %
+        tax_minor: 37800
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 34200
+    total_minor: 183600
+    due_date: 2026-06-05
+    received_on: 2026-06-01
+  - doc_id: D0007
+    type: factura_emitida
+    number: F2026-0018
+    date: 2026-06-07
+    counterparty:
+      name: Vega Servicios Synthetic DE
+      tax_id: DE327740803
+      country: DE
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 598899
+        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
+    total_minor: 598899
+    due_date: 2026-07-07
+  - doc_id: D0008
+    type: factura_emitida
+    number: F2026-0008
+    date: 2026-03-30
+    counterparty:
+      name: Vega Servicios Synthetic DE
+      tax_id: DE327740803
+      country: DE
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 827808
+        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
+    total_minor: 827808
+    due_date: 2026-04-29
+  - doc_id: D0009
+    type: factura_recibida
+    number: 012-2026/010
+    date: 2026-04-28
     counterparty:
       name: Tamarán Servicios Sintética SL
       tax_id: B48309454
       country: ES
     lines:
-      - concept: Suministros
-        base_minor: 114589
+      - concept: Mantenimiento
+        base_minor: 145289
         tax: IVA 21 %
-        tax_minor: 24064
-    total_minor: 138653
-    due_date: 2026-05-21
-    received_on: 2026-04-21
-  - doc_id: D0007
+        tax_minor: 30511
+    total_minor: 175800
+    due_date: 2026-05-28
+    received_on: 2026-04-28
+  - doc_id: D0010
     type: factura_emitida
-    number: F2026-0015
-    date: 2026-05-07
+    number: F2026-0019
+    date: 2026-07-13
     counterparty:
-      name: Mendiko Servicios Sintética SL
-      tax_id: B48982375
+      name: Vega Servicios Synthetic DE
+      tax_id: DE327740803
+      country: DE
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 51398
+        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
+    total_minor: 51398
+    due_date: 2026-08-12
+  - doc_id: D0011
+    type: factura_emitida
+    number: F2026-0013
+    date: 2026-05-06
+    counterparty:
+      name: Vega Logística Sintética SA
+      tax_id: A95982062
       country: ES
     lines:
       - concept: Prestación de servicios
-        base_minor: 556280
+        base_minor: 483745
         tax: IVA 21 %
-        tax_minor: 116819
-    total_minor: 673099
-    due_date: 2026-06-06
-  - doc_id: D0008
-    type: factura_recibida
-    number: 012-2026/019
-    date: 2026-06-13
-    counterparty:
-      name: Tamarán Servicios Sintética SL
-      tax_id: B48309454
-      country: ES
-    lines:
-      - concept: Suministros
-        base_minor: 162671
-        tax: IVA 21 %
-        tax_minor: 34161
-    total_minor: 196832
-    due_date: 2026-07-13
-    received_on: 2026-06-13
-  - doc_id: D0009
+        tax_minor: 101586
+    total_minor: 585331
+    due_date: 2026-06-05
+  - doc_id: D0012
     type: factura_emitida
     number: F2026-9001
     date: 2026-06-30
@@ -153,111 +199,70 @@ documents:
         tax_minor: 36429
     total_minor: 209902
     due_date: 2026-07-30
-  - doc_id: D0010
-    type: factura_recibida
-    number: 015-2026/023
-    date: 2026-04-16
-    counterparty:
-      name: Salinas Digital Synthetic AT
-      tax_id: AT856205081
-      country: AT
-    lines:
-      - concept: Licencias de software (servicio)
-        base_minor: 54928
-        tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
-    total_minor: 54928
-    due_date: 2026-05-16
-    received_on: 2026-04-16
-  - doc_id: D0011
-    type: factura_emitida
-    number: F2026-0013
-    date: 2026-05-27
-    counterparty:
-      name: Vega Proyectos Sintética SL
-      tax_id: B95516035
-      country: ES
-    lines:
-      - concept: Prestación de servicios
-        base_minor: 619860
-        tax: IVA 21 %
-        tax_minor: 130171
-    total_minor: 750031
-    due_date: 2026-06-26
-  - doc_id: D0012
-    type: factura_emitida
-    number: F2026-0009
-    date: 2026-04-01
-    counterparty:
-      name: Alisio Comercial Sintética SL
-      tax_id: B48764844
-      country: ES
-    lines:
-      - concept: Prestación de servicios
-        base_minor: 289644
-        tax: IVA 21 %
-        tax_minor: 60825
-    total_minor: 350469
-    due_date: 2026-05-01
   - doc_id: D0013
-    type: factura_emitida
-    number: F2026-0014
-    date: 2026-05-17
-    counterparty:
-      name: Alisio Proyectos Sintética SA
-      tax_id: A48615447
-      country: ES
-    lines:
-      - concept: Prestación de servicios
-        base_minor: 640049
-        tax: IVA 21 %
-        tax_minor: 134410
-    total_minor: 774459
-    due_date: 2026-06-16
-  - doc_id: D0014
-    type: factura_emitida
-    number: F2026-0012
-    date: 2026-04-20
-    counterparty:
-      name: Vega Servicios Synthetic DE
-      tax_id: DE327740803
-      country: DE
-    lines:
-      - concept: Prestación de servicios
-        base_minor: 700682
-        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
-    total_minor: 700682
-    due_date: 2026-05-20
-  - doc_id: D0015
-    type: factura_emitida
-    number: F2026-0016
-    date: 2026-06-21
-    counterparty:
-      name: Cierzo Servicios Sintética SL
-      tax_id: B48387609
-      country: ES
-    lines:
-      - concept: Prestación de servicios
-        base_minor: 676544
-        tax: IVA 21 %
-        tax_minor: 142074
-    total_minor: 818618
-    due_date: 2026-07-21
-  - doc_id: D0016
     type: factura_recibida
-    number: 013-2026/013
-    date: 2026-03-02
+    number: 013-2026/019
+    date: 2026-04-12
     counterparty:
       name: Alisio Servicios Sintética SL
       tax_id: B95291340
       country: ES
     lines:
-      - concept: Mantenimiento
-        base_minor: 100331
+      - concept: Transporte
+        base_minor: 30204
         tax: IVA 21 %
-        tax_minor: 21070
-    total_minor: 121401
-    due_date: 2026-04-01
-    received_on: 2026-05-09
+        tax_minor: 6343
+    total_minor: 36547
+    due_date: 2026-05-12
+  - doc_id: D0014
+    type: factura_recibida
+    number: 015-2026/050
+    date: 2026-07-01
+    counterparty:
+      name: Hugo Afonso Bidasoa (persona física sintética)
+      tax_id: 95515609J
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 180000
+        tax: IVA 21 %
+        tax_minor: 37800
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 34200
+    total_minor: 183600
+    due_date: 2026-07-05
+    received_on: 2026-07-01
+  - doc_id: D0015
+    type: factura_emitida
+    number: F2026-0012
+    date: 2026-04-27
+    counterparty:
+      name: Salinas Industrial Sintética SL
+      tax_id: B95361155
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 314295
+        tax: IVA 21 %
+        tax_minor: 66002
+    total_minor: 380297
+    due_date: 2026-05-27
+  - doc_id: D0016
+    type: factura_emitida
+    number: F2026-0016
+    date: 2026-06-11
+    counterparty:
+      name: Vega Logística Sintética SA
+      tax_id: A95982062
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 114508
+        tax: IVA 21 %
+        tax_minor: 24047
+    total_minor: 138555
+    due_date: 2026-07-11
   - doc_id: D0017
     type: factura_emitida
     number: F2026-9002
@@ -274,96 +279,209 @@ documents:
     total_minor: 688525
     due_date: 2026-07-31
   - doc_id: D0018
-    type: factura_recibida
-    number: 012-2026/013
-    date: 2026-04-21
+    type: factura_emitida
+    number: F2026-0020
+    date: 2026-07-18
     counterparty:
-      name: Tamarán Servicios Sintética SL
-      tax_id: B48309454
+      name: Mendiko Servicios Sintética SL
+      tax_id: B48982375
       country: ES
     lines:
-      - concept: Suministros
-        base_minor: 114589
+      - concept: Prestación de servicios
+        base_minor: 127988
         tax: IVA 21 %
-        tax_minor: 24064
-    total_minor: 138653
-    due_date: 2026-05-21
+        tax_minor: 26877
+    total_minor: 154865
+    due_date: 2026-08-17
   - doc_id: D0019
     type: factura_emitida
-    number: F2026-0007
-    date: 2026-03-30
+    number: F2026-0009
+    date: 2026-04-10
     counterparty:
-      name: Vega Logística Sintética SA
-      tax_id: A95982062
-      country: ES
+      name: Alisio Ediciones Synthetic BE
+      tax_id: BE171307845
+      country: BE
     lines:
       - concept: Prestación de servicios
-        base_minor: 186899
-        tax: IVA 21 %
-        tax_minor: 39249
-    total_minor: 226148
-    due_date: 2026-04-29
+        base_minor: 882433
+        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
+    total_minor: 882433
+    due_date: 2026-05-10
   - doc_id: D0020
     type: factura_recibida
-    number: 015-2026/029
-    date: 2026-06-10
+    number: 017-2026/016
+    date: 2026-04-05
     counterparty:
-      name: Salinas Digital Synthetic AT
-      tax_id: AT856205081
-      country: AT
+      name: Vega Industrial Synthetic PT
+      tax_id: PT892180162
+      country: PT
     lines:
       - concept: Licencias de software (servicio)
-        base_minor: 14425
+        base_minor: 15218
         tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
-    total_minor: 14425
-    due_date: 2026-07-10
-    received_on: 2026-06-10
+    total_minor: 15218
+    due_date: 2026-05-05
+    received_on: 2026-04-05
   - doc_id: D0021
-    type: factura_emitida
-    number: F2026-0017
-    date: 2026-06-01
+    type: factura_recibida
+    number: 013-2026/007
+    date: 2026-03-07
     counterparty:
-      name: Roble Servicios Sintética SL
-      tax_id: B95618591
+      name: Alisio Servicios Sintética SL
+      tax_id: B95291340
       country: ES
     lines:
-      - concept: Prestación de servicios
-        base_minor: 105892
+      - concept: Publicidad
+        base_minor: 28557
         tax: IVA 21 %
-        tax_minor: 22237
-    total_minor: 128129
-    due_date: 2026-07-01
+        tax_minor: 5997
+    total_minor: 34554
+    due_date: 2026-04-06
+    received_on: 2026-05-09
   - doc_id: D0022
-    type: factura_emitida
-    number: F2026-0019
-    date: 2026-06-29
+    type: factura_recibida
+    number: 013-2026/019
+    date: 2026-04-12
     counterparty:
-      name: Alisio Proyectos Sintética SA
-      tax_id: A48615447
+      name: Alisio Servicios Sintética SL
+      tax_id: B95291340
       country: ES
     lines:
-      - concept: Prestación de servicios
-        base_minor: 95312
+      - concept: Transporte
+        base_minor: 30204
         tax: IVA 21 %
-        tax_minor: 20016
-    total_minor: 115328
-    due_date: 2026-07-29
+        tax_minor: 6343
+    total_minor: 36547
+    due_date: 2026-05-12
+    received_on: 2026-04-12
   - doc_id: D0023
     type: factura_emitida
-    number: F2026-0018
-    date: 2026-06-07
+    number: F2026-0015
+    date: 2026-05-17
     counterparty:
       name: Vega Servicios Synthetic DE
       tax_id: DE327740803
       country: DE
     lines:
       - concept: Prestación de servicios
-        base_minor: 239369
+        base_minor: 327952
         tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
-    total_minor: 239369
-    due_date: 2026-07-07
+    total_minor: 327952
+    due_date: 2026-06-16
+  - doc_id: D0024
+    type: factura_recibida
+    number: 015-2026/033
+    date: 2026-04-01
+    counterparty:
+      name: Hugo Afonso Bidasoa (persona física sintética)
+      tax_id: 95515609J
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 180000
+        tax: IVA 21 %
+        tax_minor: 37800
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 34200
+    total_minor: 183600
+    due_date: 2026-04-05
+    received_on: 2026-04-01
+  - doc_id: D0025
+    type: factura_emitida
+    number: F2026-0011
+    date: 2026-04-29
+    counterparty:
+      name: Vega Comercial Sintética SL
+      tax_id: B95361135
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 661023
+        tax: IVA 21 %
+        tax_minor: 138815
+    total_minor: 799838
+    due_date: 2026-05-29
+  - doc_id: D0026
+    type: factura_emitida
+    number: F2026-0010
+    date: 2026-04-02
+    counterparty:
+      name: Alisio Ediciones Synthetic BE
+      tax_id: BE171307845
+      country: BE
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 857904
+        tax_note: Operación no sujeta en el territorio de aplicación del impuesto (art. 69 Ley 37/1992); inversión del sujeto pasivo en destino
+    total_minor: 857904
+    due_date: 2026-05-02
+  - doc_id: D0027
+    type: factura_emitida
+    number: F2026-0006
+    date: 2026-03-27
+    counterparty:
+      name: Vega Logística Sintética SA
+      tax_id: A95982062
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 371372
+        tax: IVA 21 %
+        tax_minor: 77988
+    total_minor: 449360
+    due_date: 2026-04-26
+  - doc_id: D0028
+    type: factura_emitida
+    number: F2026-0014
+    date: 2026-05-04
+    counterparty:
+      name: Roble Servicios Sintética SL
+      tax_id: B95618591
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 604898
+        tax: IVA 21 %
+        tax_minor: 127029
+    total_minor: 731927
+    due_date: 2026-06-03
+  - doc_id: D0029
+    type: factura_emitida
+    number: F2026-0007
+    date: 2026-03-16
+    counterparty:
+      name: Mendiko Servicios Sintética SL
+      tax_id: B48982375
+      country: ES
+    lines:
+      - concept: Prestación de servicios
+        base_minor: 443187
+        tax: IVA 21 %
+        tax_minor: 93069
+    total_minor: 536256
+    due_date: 2026-04-15
+  - doc_id: D0030
+    type: factura_recibida
+    number: 015-2026/035
+    date: 2026-05-01
+    counterparty:
+      name: Hugo Afonso Bidasoa (persona física sintética)
+      tax_id: 95515609J
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 180000
+        tax: IVA 21 %
+        tax_minor: 37800
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 34200
+    total_minor: 183600
+    due_date: 2026-05-05
+    received_on: 2026-05-01
 bank_movements:
-  - date: 2026-06-23
-    concept: TRANSF. A ALISIO SERVICIOS SINTÉTICA SL REF 013-2026/019
-    amount_minor: -206605
-note: "Anotación: no se localiza la factura de Alisio Servicios Sintética SL (013-2026/019) según el responsable de administración."
+  - date: 2026-07-21
+    concept: TRANSF. A ALISIO SERVICIOS SINTÉTICA SL REF 013-2026/032
+    amount_minor: -109840
+note: "Nota interna: el proveedor no ha enviado la factura de Alisio Servicios Sintética SL (013-2026/032) — revisado sin resolver."

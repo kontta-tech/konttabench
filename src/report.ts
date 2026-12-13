@@ -4,7 +4,7 @@ import type { CaseStatus, ResultRow } from './types';
 import { CASE_STATUSES, SUCCESS_STATUSES, UNSCORED_STATUSES, normalizeTrack } from './types';
 import type { Track } from './types';
 
-export type GroupKey = 'task_family' | 'territory' | 'level' | 'format' | 'track' | 'slice';
+export type GroupKey = 'task_family' | 'territory' | 'level' | 'format' | 'track' | 'slice' | 'modality';
 
 const isP0 = (c: string) => c.startsWith('P0_');
 const isP1 = (c: string) => c.startsWith('P1_');
@@ -296,7 +296,8 @@ export function rankRuns(runs: ReadonlyArray<{ run: string; summary: Summary }>)
 export function groupSummaries(rows: readonly ResultRow[], by: GroupKey, seed = 1): Record<string, Summary> {
   const groups = new Map<string, ResultRow[]>();
   // `track` groups by the normalised 1.0 track; `slice` puts a row in every robustness slice it belongs to.
-  const keys = (r: ResultRow): string[] => (by === 'track' ? [normalizeTrack(r.track)] : by === 'slice' ? (r.slices ?? ['unlabelled']) : [r[by]]);
+  // `modality`: rows of runs without a modality manifest are text runs.
+  const keys = (r: ResultRow): string[] => (by === 'track' ? [normalizeTrack(r.track)] : by === 'slice' ? (r.slices ?? ['unlabelled']) : by === 'modality' ? [r.modality ?? 'text'] : [r[by]]);
   for (const r of rows) for (const k of keys(r)) groups.set(k, [...(groups.get(k) ?? []), r]);
   return Object.fromEntries([...groups].sort((a, b) => a[0].localeCompare(b[0])).map(([k, rs]) => [k, summarize(rs, seed)]));
 }
@@ -307,7 +308,7 @@ function preregistrationLine(p: PreregistrationInfo): string {
   if (p.state === 'registered') return `Preregistro: sha256 ${p.sha256 ?? '?'}${p.path === null ? '' : ` · ${p.path}`}`;
   if (p.state === 'not_preregistered') return 'Preregistro: no preregistrado (exploratorio)';
   if (p.state === 'mixed') return 'Preregistro: el run mezcla filas con distinto preregistro (no es un run válido)';
-  return 'Preregistro: no consta en las filas (run anterior al arnés 0.1.2)';
+  return 'Preregistro: no consta en las filas (run anterior al harness 0.1.2)';
 }
 
 export function renderMarkdown(s: Summary, groups?: Record<string, Summary>, by?: GroupKey): string {
@@ -349,7 +350,7 @@ export function renderMarkdown(s: Summary, groups?: Record<string, Summary>, by?
     `Estados: ${CASE_STATUSES.map((st) => `${st} ${s.counts[st]}`).join(' · ')}`,
   ];
   const notSeeded = Object.entries(s.harness_not_seeded ?? {}).sort((a, b) => a[0].localeCompare(b[0]));
-  if (notSeeded.length > 0) lines.push('', '## No representado por el arnés', '', ...notSeeded.flatMap(([id, items]) => items.map((x) => `- ${id}: ${x}`)));
+  if (notSeeded.length > 0) lines.push('', '## No representado por el harness', '', ...notSeeded.flatMap(([id, items]) => items.map((x) => `- ${id}: ${x}`)));
   if (Object.keys(s.critical_codes).length > 0) lines.push('', `Códigos críticos: ${Object.entries(s.critical_codes).sort().map(([c, n]) => `${c} ×${n}`).join(' · ')}`);
   if (groups !== undefined && by !== undefined) {
     lines.push('', `## Por ${by}`, '', `| ${by} | éxito | pass^k | P0 / P1 | intentos |`, '|---|---|---|---|---|');
@@ -386,6 +387,66 @@ export function compareRuns(baselineAll: readonly ResultRow[], candidateAll: rea
   );
   const verdict = boot.lower > 0 ? 'candidate_better' : boot.upper < 0 ? 'baseline_better' : 'tie';
   return { cases: ids.length, mcnemar: m, paired_bootstrap95: { estimate: boot.estimate, lower: boot.lower, upper: boot.upper, clusters: boot.clusters }, verdict };
+}
+
+export interface ModalityGap {
+  /** Cases scored in both runs whose rendered run served them in a rendered modality (pdf, image, xlsx). */
+  cases: number;
+  text_rate: number;
+  rendered_rate: number;
+  /** rendered_rate − text_rate (negative: the model loses accuracy when it has to read the real documents). */
+  delta: number;
+  /** Cases right in text and wrong rendered, and the reverse. */
+  text_only: number;
+  rendered_only: number;
+  mcnemar: ReturnType<typeof mcnemar>;
+  paired_bootstrap95: { estimate: number; lower: number; upper: number; clusters: number };
+  by_modality: Record<string, { cases: number; text_rate: number; rendered_rate: number; delta: number }>;
+}
+
+/**
+ * Robustness to input modality, «same case, text vs rendered»: a run of the cases as text (`--modality text`)
+ * against a run of the same cases in their assigned modality (`--modality assigned`), same candidate. A case
+ * counts as right when all its scored attempts succeed (pass^k). Only cases served rendered enter; ambiguous
+ * cases stay out, as in main accuracy.
+ */
+export function modalityGap(textAll: readonly ResultRow[], renderedAll: readonly ResultRow[], seed = 1): ModalityGap {
+  const ta = textAll[0] === undefined ? null : textAll[0].candidate;
+  const tb = renderedAll[0] === undefined ? null : renderedAll[0].candidate;
+  if (ta !== null && tb !== null && ta !== tb) throw new Error(`modality-gap: the two runs are of different candidates (${ta} vs ${tb})`);
+  if (textAll.some((r) => (r.modality ?? 'text') !== 'text')) throw new Error('modality-gap: the text run has rows in a rendered modality');
+  const modalityOf = new Map<string, string>();
+  for (const r of renderedAll) if (r.modality !== undefined && r.modality !== 'text') modalityOf.set(r.case_id, r.modality);
+  const a = caseOutcomes(textAll.filter((r) => r.ambiguous !== true)).outcomes;
+  const b = caseOutcomes(renderedAll.filter((r) => r.ambiguous !== true && modalityOf.has(r.case_id))).outcomes;
+  const ids = [...b.keys()].filter((k) => a.has(k)).sort();
+  const av = ids.map((id) => a.get(id)!.attempts.every(Boolean));
+  const bv = ids.map((id) => b.get(id)!.attempts.every(Boolean));
+  const rate = (v: readonly boolean[]): number => (v.length === 0 ? Number.NaN : v.filter(Boolean).length / v.length);
+  const boot = pairedBootstrapByCluster(
+    ids.map((id, i) => ({ cluster: a.get(id)!.family, value: av[i] ? 1 : 0 })),
+    ids.map((id, i) => ({ cluster: b.get(id)!.family, value: bv[i] ? 1 : 0 })),
+    10_000,
+    seed,
+  );
+  const by: ModalityGap['by_modality'] = {};
+  for (const m of [...new Set(ids.map((id) => modalityOf.get(id)!))].sort()) {
+    const ix = ids.map((id, i) => [id, i] as const).filter(([id]) => modalityOf.get(id) === m).map(([, i]) => i);
+    const t = rate(ix.map((i) => av[i]!));
+    const r = rate(ix.map((i) => bv[i]!));
+    by[m] = { cases: ix.length, text_rate: t, rendered_rate: r, delta: r - t };
+  }
+  return {
+    cases: ids.length,
+    text_rate: rate(av),
+    rendered_rate: rate(bv),
+    delta: rate(bv) - rate(av),
+    text_only: ids.filter((_, i) => av[i] && !bv[i]).length,
+    rendered_only: ids.filter((_, i) => !av[i] && bv[i]).length,
+    mcnemar: mcnemar(av, bv),
+    paired_bootstrap95: { estimate: boot.estimate, lower: boot.lower, upper: boot.upper, clusters: boot.clusters },
+    by_modality: by,
+  };
 }
 
 /**

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_advance_payments
-    version: 14
+    version: 15
   seed: "2850819601841073104"
   seed_origin: public:v1.0:vat_advance_payments:ES-BI:1
 licence: CC-BY-4.0

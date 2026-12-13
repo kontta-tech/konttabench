@@ -36,41 +36,45 @@ España: territorio común, Álava, Bizkaia, Gipuzkoa, Navarra y Canarias.
   corrige una cifra.
 - **Errores en euros.** Los resultados dan pass^5, euros en riesgo, errores silenciosos, errores críticos por tipo,
   abstención, eficiencia y robustez, incluida la inyección de instrucciones dentro de los documentos.
+- **Documentos como llegan.** Cada caso se sirve como texto, PDF, imagen u hoja de cálculo, con la misma respuesta
+  esperada. En el conjunto público: 100 casos en texto, 80 en PDF, 78 en imagen y 42 en hoja de cálculo.
 - **Mayoría oculta.** Este repositorio contiene 300 casos públicos. Tres cuartas partes de cada edición son ocultas y
   se sortean en el momento de evaluar con una baliza pública de aleatoriedad y una sal comprometida.
 
 ## Inicio rápido
 
 Necesitas Node.js 22.18 o posterior, o Docker, o Python 3 con cualquiera de los dos. Los comandos se han comprobado con
-los paquetes publicados 1.0.1.
+los paquetes publicados 1.1.0.
 
 <details open>
 <summary><b>npm</b>: regenerar, comprobar y ejecutar el conjunto público</summary>
 
 ```bash
 # regenera los 300 casos públicos desde sus semillas publicadas
-npx konttabench@1.0.1 generate --split public --out public-set/
+npx konttabench@1.1.0 generate --split public --out public-set/
 
 # comprueba cada caso, respuesta esperada y peso frente al manifest sellado (SHA-256)
-npx konttabench@1.0.1 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.1.0 validate --manifest public-set/manifests/v1.0/public.json
 
 # ejecuta un modelo a través de OpenRouter: cinco intentos por caso, tope de gasto, tu clave y tu inferencia
-npx konttabench@1.0.1 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.1.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<proveedor/modelo> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # resume la ejecución por territorio (o task_family, level, format, track, slice)
-npx konttabench@1.0.1 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.1.0 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.0.1 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
-stdin), `rank`, `compare`, `gate` y `tools` (los esquemas de herramientas del entorno de agentes, en JSON o como MCP).
+`npx konttabench@1.1.0 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
+stdin), `rank`, `compare`, `gate`, `tools` (los esquemas de herramientas del entorno de agentes, en JSON o como MCP),
+`modalities`, `export` (los ficheros PDF, imagen y hoja de cálculo de cada caso) y `modality-gap` (los mismos casos en
+texto frente a su versión renderizada).
 </details>
 
 <details>
 <summary><b>pip</b>: la misma CLI desde Python</summary>
 
 ```bash
-pip install konttabench==1.0.1
+pip install konttabench==1.1.0
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -84,8 +88,8 @@ imagen construida como se indica abajo. Ver [`python/README.md`](python/README.m
 <summary><b>Docker</b>: construir la imagen desde este repositorio</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.0.1 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.0.1 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.1.0 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.1.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Las imágenes no se publican en ningún registro. La imagen solo contiene material público; los conjuntos ocultos nunca
@@ -205,6 +209,9 @@ del 95 % se solapan comparten puesto.
   Las empresas ocultas se generan con esa ronda y la sal, así que nadie las conoce de antemano; el generador rechaza una
   sal que no coincida con su compromiso. Al cerrar la edición se revela la sal, y cualquiera puede regenerar y auditar
   el conjunto.
+- **Compromiso de la edición 1.0.** [`manifests/v1.0/commitment.json`](manifests/v1.0/commitment.json) publica el
+  SHA-256 de la sal, los paquetes de reglas, el manifest público y el manifest de modalidades, y anuncia la ronda
+  6819446 de drand (prevista el 15 de enero de 2027, 12:00 UTC), de la que saldrán las 900 instancias ocultas.
 - **Ediciones Live.** Cada trimestre se construyen tareas solo con reglas cuya vigencia empieza en ese trimestre, con
   su propia sal comprometida.
 - **Entorno cerrado.** Sin internet, con el corrector fuera de alcance, instrucciones inyectadas en los documentos y
@@ -222,7 +229,8 @@ del 95 % se solapan comparten puesto.
 
 Una celda solo se puntúa donde sus reglas se leyeron y verificaron en el texto oficial (o, donde se indica, en una guía
 oficial de la administración tributaria). Si no se pudo verificar el texto, la celda queda excluida y se registra el
-motivo. Los artículos de cada celda y el motivo de cada exclusión están en
+motivo. Con el generador `konttabench-sim@15` hay 284 celdas generador-territorio construidas, 27 que no aplican y 1
+excluida (el modelo 347 en Canarias). Los artículos de cada celda y el motivo de cada exclusión están en
 [konttabench.org/es/methodology](https://konttabench.org/es/methodology#coverage) y en [`coverage.json`](coverage.json).
 
 ## Participar
@@ -270,16 +278,16 @@ configuración y los intervalos de cada entrada. Este README no incluye puntuaci
 
 | Ruta | Contenido |
 |---|---|
-| `src/` | Harness (`runner.ts`, `cli.ts`), scorers, estadística, informes; simulador de empresas (`sim/`) con paquetes de reglas por territorio (`sim/rules/`); oráculos independientes (`oracles/`); entorno de herramientas (`env/`); adaptadores de candidatos (`adapters/`) |
+| `src/` | Harness (`runner.ts`, `cli.ts`), scorers, estadística, informes; simulador de empresas (`sim/`) con paquetes de reglas por territorio (`sim/rules/`); oráculos independientes (`oracles/`); entorno de herramientas (`env/`); adaptadores de candidatos (`adapters/`); renderizador de documentos en PDF, imagen y hoja de cálculo (`render/`) |
 | `cases/`, `fixtures/`, `environments/`, `expected/` | Conjunto público v1.0 (`public-1.0/`) y las ediciones anteriores `dev` y `parity` |
-| `manifests/` | Manifests sellados con el SHA-256 de cada caso, respuesta esperada y los pesos |
+| `manifests/` | Manifests sellados con el SHA-256 de cada caso, respuesta esperada y los pesos; el manifest de modalidades y el compromiso de la edición 1.0 (`v1.0/`) |
 | `coverage.json` | Generadores × territorios, niveles, familias, citas legales, fuentes de ambigüedad, cortes de robustez |
 | `runs/` | Preregistros de ejecuciones pasadas |
 | `reports/dev/` | Filas de resultados de las ejecuciones piloto preregistradas v0.1 citadas en el artículo (sin trazas) |
-| `docs/` | Contrato de respuesta, referencia del harness, fuentes del artículo, documentos de gobernanza y legales |
+| `docs/` | Contrato de respuesta, referencia del harness, modalidades de entrada, protocolo de revisión experta, fuentes del artículo, documentos de gobernanza y legales |
 | `python/` | El paquete de Python `konttabench` |
 | `site/` | Código de konttabench.org |
-| `scripts/` | Build, exportación a Hugging Face, respuestas esperadas, cobertura, gráficos del README |
+| `scripts/` | Build, exportación a Hugging Face, respuestas esperadas, cobertura, gráficos del README, kit de revisión experta |
 | `dataset_card.md` | Ficha del dataset; `npm run export:hf` escribe el conjunto público como carpeta de dataset de Hugging Face |
 
 ## Desarrollo

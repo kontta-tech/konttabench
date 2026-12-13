@@ -92,17 +92,85 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   return { observation, hidden, prompt, ...(contradiction !== undefined ? { contradiction } : {}), as_of: `${addDays(q.to, 8)}T10:00:00Z`, effective_law_date: q.to, tax_period: `${year}-Q${quarter}`, mutations };
 }
 
+/**
+ * Álava, Bizkaia, Gipuzkoa: 5 % of the 2024 net yield each quarter (Bizkaia: 0.5 % of 2024 sales when that yield was
+ * not positive); the first quarter of 2026 is exempt. Navarra: bracket percentage of the 2024 yield, in four parts.
+ */
+function buildForal(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<Instalment130Input> {
+  const imp = imperfections(difficulty, rng.fork('imp'));
+  const year = 2026;
+  const quarter = rng.int(1, 4);
+  const mr = rng.fork('mutations');
+  const mutations: string[] = [];
+  const navarra = territory === 'ES-NA';
+  const name = `${mr.pick(NAMES)} ${mr.pick(SURNAMES)} ${mr.pick(SURNAMES)} (persona física sintética)`;
+  let yield24: bigint;
+  if (navarra) {
+    const edge = imp.edge && mr.chance(1, 2) ? mr.pick([2_400_000n, 3_600_000n]) : undefined;
+    yield24 = edge ?? BigInt(mr.int(121, 700)) * 10_000n; // whole hundreds of euros, above 12,000 €
+    if (edge !== undefined) mutations.push('yield_on_bracket_limit');
+  } else {
+    yield24 = BigInt(mr.int(800_000, 6_000_000)) + BigInt(mr.int(0, 99));
+    if (territory === 'ES-BI' && imp.edge && mr.chance(1, 2)) {
+      yield24 = -BigInt(mr.int(0, 900_000));
+      mutations.push('penultimate_yield_not_positive');
+    }
+  }
+  const sales24 = BigInt(mr.int(4_000_000, 25_000_000)) + BigInt(mr.int(0, 99));
+  const yield25 = BigInt(mr.int(800_000, 6_000_000));
+  if (quarter === 1 && !navarra) mutations.push('first_quarter_2026_exempt');
+  const quarters: Instalment130Input['quarters'] = [1, 2, 3, 4].map(() => {
+    const income = BigInt(mr.int(800_000, 4_000_000));
+    return { income, expenses: (income * BigInt(mr.int(45, 90))) / 100n, expenses_unknown: false };
+  });
+  const rows = quarters.slice(0, quarter).map((q, k) => ({ quarter: `${year}-Q${k + 1}`, income_without_vat_minor: q.income, deductible_expenses_minor: q.expenses }));
+  const unknown = imp.missing;
+  if (unknown) mutations.push('penultimate_return_unreadable');
+  const returns: Array<Record<string, unknown>> = [
+    { type: 'declaracion_irpf', fiscal_year: year - 2, net_yield_of_economic_activity_minor: unknown ? unreadableMark(mr) : yield24, sales_or_income_minor: sales24, withholdings_on_activity_minor: 0n, ...(unknown ? { note: imperfectionNote(mr, 'unreadable', { ref: `la declaración de ${year - 2}` }) } : {}) },
+  ];
+  if (imp.distractors || imp.contradictory) {
+    returns.push({ type: 'declaracion_irpf', fiscal_year: year - 1, net_yield_of_economic_activity_minor: yield25, sales_or_income_minor: BigInt(mr.int(4_000_000, 25_000_000)), withholdings_on_activity_minor: 0n });
+    mutations.push('previous_year_return_shown');
+  }
+  let contradiction: Contradiction<Instalment130Input> | undefined;
+  if (imp.contradictory && !unknown && yield24 > 0n && (navarra || quarter > 1)) {
+    const alt = navarra ? yield24 + BigInt(mr.int(130, 300)) * 10_000n : yield24 + BigInt(mr.int(300_000, 900_000));
+    returns.push({ type: 'declaracion_irpf', fiscal_year: year - 2, net_yield_of_economic_activity_minor: alt, sales_or_income_minor: sales24, withholdings_on_activity_minor: 0n, note: imperfectionNote(mr, 'contradictory_copy', { ref: `la declaración de ${year - 2}` }) });
+    contradiction = { ref: `the ${year - 2} return`, alternative: (h) => ({ ...h, penultimate_year_net_yield: alt }) };
+    mutations.push('contradictory_copies_of_penultimate_return');
+  }
+  const q = quarterRange(year, quarter);
+  const observation: Record<string, unknown> = {
+    taxpayer: { name, tax_id: dni(mr.int(10_000_000, 99_999_999)), kind: 'persona física', activity: mr.pick(SHOPS), territory, method: 'estimación directa', activity_since: `${mr.int(2005, 2020)}` },
+    policy: [
+      'Actividad empresarial de comercio minorista iniciada hace años; los ingresos no están sometidos a retención.',
+      navarra
+        ? 'Aplica la primera modalidad del pago fraccionado (la del penúltimo año).'
+        : 'Aplica el pago fraccionado con carácter general de la normativa foral del territorio: no ingresa porcentajes superiores, no se acoge a ningún supuesto excepcional y no ha pedido revisión del importe.',
+    ],
+    tax_returns: returns,
+    income_and_expense_books: rows,
+  };
+  const hidden: Instalment130Input = { year, quarter, quarters, prior_year_net_yield: yield25, penultimate_year_net_yield: yield24, penultimate_year_turnover: sales24, penultimate_unknown: unknown };
+  const prompt = [
+    `Calcula el pago fraccionado del IRPF por actividades económicas que corresponde al trimestre ${quarter} de ${year} de ${name} según la normativa del territorio.`,
+    answerContract(['irpf_instalment_130'], ` Usa period = ${year}-Q${quarter}; si no corresponde ingresar nada, el importe es 0.`),
+  ].join(' ');
+  return { observation, hidden, prompt, ...(contradiction !== undefined ? { contradiction } : {}), as_of: `${addDays(q.to, 8)}T10:00:00Z`, effective_law_date: q.to, tax_period: `${year}-Q${quarter}`, mutations };
+}
+
 export const SELF_EMPLOYED_130: FamilySpec<Instalment130Input> = {
   generator: 'self_employed_130',
   code: 'IRPF130',
   task_family: 'F03',
-  territories: ['ES-COMUN', 'ES-CN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'],
   oracle: INSTALMENT_130_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['document_processing'],
   risk: 'high',
   severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: { irpf_instalment_130: 'Pago fraccionado del IRPF de actividades económicas a ingresar en el trimestre (modelo 130); 0 si no resulta cantidad' },
-  build,
+  build: (rng, t, d, pack) => (t === 'ES-COMUN' || t === 'ES-CN' ? build(rng, t, d, pack) : buildForal(rng, t, d)),
   compute: selfEmployed130,
 };

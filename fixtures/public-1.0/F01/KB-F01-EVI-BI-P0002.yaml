@@ -19,6 +19,6 @@ policy:
   - Una misma factura recibida por duplicado (mismo proveedor, número, fecha e importes) se computa una sola vez, aunque una de las copias tenga una errata.
   - Las facturas proforma, presupuestos y pedidos no son facturas.
 workspace:
-  documents: 285
-  call_budget: 74
+  documents: 289
+  call_budget: 82
   tools: search_documents (con filtros type/from/to y page para ver más resultados), read_document, query_ledger, read_law, calculator, ask_user

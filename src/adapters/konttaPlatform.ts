@@ -81,6 +81,8 @@ export function konttaPlatform(o: KonttaPlatformOptions): Candidate {
   return {
     id: channel === 'chat' ? 'kontta-platform' : `kontta-platform-${channel}`,
     track: 'product',
+    // The product is seeded from the fixture text; rendered inputs are not seeded, so its runs stay text only.
+    modalities: ['text'],
     describe: () => card,
     async run(c: PublicCaseView, env: SandboxEnv): Promise<CandidateOutput> {
       let token: string;

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/payroll_accrual
-    version: 14
+    version: 15
   seed: "10918197086874063590"
   seed_origin: public:v1.0:payroll_accrual:ES-BI:1
 licence: CC-BY-4.0

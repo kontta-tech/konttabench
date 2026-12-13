@@ -7,6 +7,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, SITE, href, layout, outFile } from './lib.mjs';
 import { revealScript } from './visuals.mjs';
+import { loadPilots } from './pilots.mjs';
+import { MANIFESTS, loadCommitment, loadModalities } from './bench.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, '..', 'public');
@@ -103,9 +105,12 @@ const data = {
   paper: readJson('paper.json'),
   pricing: readJson('pricing.json'),
   coverage: normalizeCoverage(readJson('coverage.json')),
+  pilots: loadPilots(),
 };
+data.commitment = loadCommitment(data.coverage);
+data.modalities = loadModalities(data.coverage, data.commitment);
 
-const ORDER = ['thanks', 'home', 'leaderboard', 'how-it-works', 'methodology', 'participate', 'governance', 'lab-notes', 'paper',
+const ORDER = ['thanks', 'home', 'leaderboard', 'how-it-works', 'methodology', 'participate', 'review', 'governance', 'lab-notes', 'paper',
   'jurisdictions', 'services', 'faq', 'about', 'terms', 'privacy'];
 const pages = [];
 for (const name of ORDER) pages.push((await import(`./pages/${name}.mjs`)).default);
@@ -150,6 +155,10 @@ mkdirSync(join(pub, 'css'), { recursive: true });
 copyFileSync(join(here, 'site.css'), join(pub, 'css', 'site.css'));
 mkdirSync(join(pub, 'data'), { recursive: true });
 for (const f of readdirSync(join(here, 'data'))) copyFileSync(join(here, 'data', f), join(pub, 'data', f));
+// The edition 1.0 commitment, byte for byte as the bench published it.
+copyFileSync(join(MANIFESTS, 'commitment.json'), join(pub, 'data', 'commitment.json'));
+// Cost pilots: only the publishable columns (no pass rates), parsed from runs/*/RESULTADOS.md.
+writeFileSync(join(pub, 'data', 'pilots.json'), JSON.stringify({ note: 'Cost and latency per level of the preregistered cost pilots. Pass rates are not published and models are not compared, as both preregistrations require.', pilots: data.pilots }, null, 2) + '\n');
 
 // Sitemap with hreflang alternates.
 const today = new Date().toISOString().slice(0, 10);

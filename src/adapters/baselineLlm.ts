@@ -5,6 +5,7 @@ import { CONTEXT_FACT_IDS } from '../candidateResponse';
 import { METRICS, PERIOD_FORMATS, WARNING_CODES } from '../vocabulary';
 import { chat, readKeyFile } from './openrouter';
 import type { FetchLike } from './openrouter';
+import { userContent } from './multimodal';
 
 /**
  * Frozen system prompt of the `baselineLlm` track: the published protocol only (response shape
@@ -45,6 +46,8 @@ export interface BaselineOptions {
   budgetEurPerCase?: number;
   /** EUR per USD used to convert the provider's cost; recorded in the card's model_id note. */
   eurPerUsd?: number;
+  /** Rendered PDFs: sent as file parts (default) or as their text layer (fallback for models without file input). */
+  pdfInput?: 'file' | 'text';
   fetch?: FetchLike;
 }
 
@@ -104,6 +107,7 @@ export function baselineLlm(o: BaselineOptions): Candidate {
   return {
     id: `baseline:${model}`,
     track: 'model',
+    modalities: ['text', 'pdf', 'image', 'xlsx'],
     describe: () => card,
     async run(c: PublicCaseView, env: SandboxEnv): Promise<CandidateOutput> {
       const key = readKeyFile(o.keyFile);
@@ -114,7 +118,7 @@ export function baselineLlm(o: BaselineOptions): Candidate {
           key,
           model,
           system: BASELINE_SYSTEM_PROMPT,
-          user: `Fecha de referencia: ${c.as_of}\nTerritorio: ${c.territory}\n\nDatos de la empresa (YAML):\n${env.fixtureText}\n\nPregunta: ${c.user_prompt}`,
+          user: userContent(`Fecha de referencia: ${c.as_of}\nTerritorio: ${c.territory}\n\nDatos de la empresa (YAML):\n${env.fixtureText}\n\nPregunta: ${c.user_prompt}`, env.attachments, { pdf: o.pdfInput ?? 'file' }),
           temperature: o.temperature ?? 0,
           seed: o.seed,
           maxTokens: o.maxTokens,

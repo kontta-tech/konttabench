@@ -29,7 +29,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/oss_electronic_services
-    version: 14
+    version: 15
   seed: "8610805140195773878"
   seed_origin: public:v1.0:oss_electronic_services:ES-COMUN:1
 licence: CC-BY-4.0

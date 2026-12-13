@@ -5,18 +5,21 @@
 import type { OracleResult } from '../sim/families/types';
 import { RESEARCH_BANK } from '../sim/rules/research';
 import type { RulePack } from '../sim/rules/types';
+import { FORAL_DEADLINES_2026 } from '../sim/rules/foralDeadlines';
 import { DEADLINES_2026 } from '../sim/rules/wave8';
 
 export interface DeadlineInput {
-  form: '303' | '111' | '202' | '200' | '369' | '420';
+  /** State and Canarias forms; foral ones: 110, 203, F-69, WHT (Navarra quarterly withholding return), S-91. */
+  form: '303' | '111' | '202' | '200' | '369' | '420' | '110' | '203' | 'F-69' | 'WHT' | 'S-91' | '300';
   /** `2026-Q1`, `2025-Q4`, `2026-1P` (202), `2025` (200). */
   period: string;
 }
-export const DEADLINE_ORACLE = { id: 'filingDeadline', version: 1 } as const;
+export const DEADLINE_ORACLE = { id: 'filingDeadline', version: 2 } as const;
 export function filingDeadline(i: DeadlineInput, pack: RulePack): OracleResult {
-  const rule = i.form === '420' ? 'deadline.atc.420.2026' : 'deadline.aeat.2026';
+  const foral = pack.rules['deadline.foral.2026'] !== undefined;
+  const rule = foral ? 'deadline.foral.2026' : i.form === '420' ? 'deadline.atc.420.2026' : 'deadline.aeat.2026';
   if (pack.rules[rule] === undefined) throw new Error(`${pack.territory}: rule ${rule} missing`);
-  const date = DEADLINES_2026[`${i.form}|${i.period}`];
+  const date = foral ? FORAL_DEADLINES_2026[pack.territory]?.[`${i.form}|${i.period}`] : DEADLINES_2026[`${i.form}|${i.period}`];
   if (date === undefined) throw new Error(`no verified 2026 deadline for ${i.form} ${i.period}`);
   return { status: 'completed', claims: [], answers: [{ key: 'filing_deadline', kind: 'date', value: date, critical_on_miss: 'P1_WRONG_DEADLINE' }] };
 }

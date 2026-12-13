@@ -1,14 +1,17 @@
-import { docPage, pageHead } from '../lib.mjs';
-import { ambiguitySources, commitReveal, coverageMatrix, levelsLadder, robustnessChart, toolEnv, iconGrid, more, territoryTiles, tracksNested } from '../visuals.mjs';
+import { docPage, esc, fmt, pageHead } from '../lib.mjs';
+import { ambiguitySources, commitmentCard, commitReveal, coverageMatrix, modalityMix, levelsLadder, robustnessChart, toolEnv, iconGrid, more, territoryTiles, tracksNested } from '../visuals.mjs';
 
 export default {
   slug: 'methodology',
   title: { en: 'Methodology', es: 'Metodología' },
   description: {
-    en: 'How KonttaBench is built and scored: three tracks, task families, six Spanish territories, cited law, ambiguous cases, pass^5, euros at risk, silent errors, efficiency, robustness, statistics, anti-gaming, commit-reveal, canary and reproducibility.',
-    es: 'Cómo se construye y se puntúa KonttaBench: tres clasificaciones, familias de tareas, seis territorios españoles, norma citada, casos ambiguos, pass^5, euros en riesgo, errores silenciosos, eficiencia, robustez, estadística, medidas contra la manipulación, compromiso y revelación, canary y reproducibilidad.',
+    en: 'How KonttaBench is built and scored: three tracks, task families, six Spanish territories, input modalities (text, PDF, image, spreadsheet), cited law, ambiguous cases, pass^5, euros at risk, silent errors, efficiency, robustness, statistics, anti-gaming, commit-reveal, canary and reproducibility.',
+    es: 'Cómo se construye y se puntúa KonttaBench: tres clasificaciones, familias de tareas, seis territorios españoles, modalidades de entrada (texto, PDF, imagen, hoja de cálculo), norma citada, casos ambiguos, pass^5, euros en riesgo, errores silenciosos, eficiencia, robustez, estadística, medidas contra la manipulación, compromiso y revelación, canary y reproducibilidad.',
   },
   render({ L, lang, href, data }) {
+    const c = data.commitment;
+    const m = data.modalities;
+    const w = m.weights;
     const sections = [
       {
         id: 'tasks', title: L('Tasks and families', 'Tareas y familias'),
@@ -55,6 +58,29 @@ ${iconGrid(L, [
 ])}`,
       },
       {
+        id: 'modalities', title: L('Input modalities', 'Modalidades de entrada'),
+        html: `<p class="lead1">${L('Companies do not hand over clean data: they hand over PDF invoices, photographed receipts and messy spreadsheets. So each task is served in one input modality, rendered from the same data. Only the input changes; the expected answer does not.', 'Las empresas no entregan datos limpios: entregan facturas en PDF, tickets fotografiados y hojas de cálculo desordenadas. Por eso cada tarea se sirve en una modalidad de entrada, generada a partir de los mismos datos. Solo cambia la entrada; la respuesta esperada no.')}</p>
+<dl class="rows">
+<div><dt>${L('Text', 'Texto')}</dt><dd>${L('The case data as structured text, as before. Every task can be served this way; tool-environment tasks always are, because their documents already sit behind the tools.', 'Los datos del caso como texto estructurado, como hasta ahora. Toda tarea se puede servir así; las tareas del entorno de herramientas siempre se sirven así, porque sus documentos ya están detrás de las herramientas.')}</dd></div>
+<div><dt>${L('Native PDF', 'PDF nativo')}</dt><dd>${L('Each document as a PDF in one of three styles, with totals boxes and tables that run over pages; each table as a statement-like listing.', 'Cada documento como PDF en uno de tres estilos, con cuadros de totales y tablas que ocupan varias páginas; cada tabla como un listado tipo extracto.')}</dd></div>
+<div><dt>${L('Image', 'Imagen')}</dt><dd>${L('Each document scanned, photographed on a desk or printed as a thermal receipt: slight rotation, blur, specks, shadow, compression loss, fading ink.', 'Cada documento escaneado, fotografiado sobre una mesa o impreso como ticket térmico: leve giro, desenfoque, motas, sombra, pérdida por compresión, tinta que se apaga.')}</dd></div>
+<div><dt>XLSX</dt><dd>${L('Each table (bank statement, VAT registers, payroll, loan schedule) as a spreadsheet with merged titles, stray columns, amounts stored as text and mixed date formats, always unambiguous to a careful reader.', 'Cada tabla (extracto bancario, libros de IVA, nóminas, cuadro de préstamo) como hoja de cálculo con títulos combinados, columnas sueltas, importes guardados como texto y fechas en formatos mezclados, siempre inequívoca para quien lea con cuidado.')}</dd></div>
+</dl>
+${modalityMix(L, lang, m)}
+<h3 class="mt2">${L('Deterministic, and faithful to the data', 'Determinista, y fiel a los datos')}</h3>
+<div class="prose">
+<p>${L(`Rendering is a pure function of the case, its data, the modality and the renderer version: the same bytes on any machine, with no new dependency. Which modality a case gets is drawn from a seed over the modalities it can take, with relative weights text ${w.text} · PDF ${w.pdf} · image ${w.image} · XLSX ${w.xlsx} (XLSX weighs more because few cases have tables). The hidden set uses the same function after the beacon draw, so its modalities are unknown beforehand and reproducible afterwards.`, `El renderizado es una función pura del caso, sus datos, la modalidad y la versión del renderizador: los mismos bytes en cualquier máquina, sin dependencias nuevas. La modalidad de cada caso se sortea con una semilla entre las que puede tomar, con pesos relativos texto ${w.text} · PDF ${w.pdf} · imagen ${w.image} · XLSX ${w.xlsx} (XLSX pesa más porque pocos casos tienen tablas). El conjunto oculto usa la misma función después del sorteo de la baliza, así que sus modalidades no se conocen antes y se reproducen después.`)}</p>
+<p>${L('The package tests check that every fact of every public case appears in every rendering and reads back to the same value: in the PDF text layer, in the spreadsheet cells and in the text drawn on the image. Amounts keep Spanish formats with an exact inverse; nothing is recomputed or rounded. A modality manifest records each case’s modality and the sha256 of every served file, and the harness renders each case again when it runs it: any byte of difference makes the case invalid.', 'Los tests del paquete comprueban que cada hecho de cada caso público aparece en cada renderizado y se lee de vuelta con el mismo valor: en la capa de texto del PDF, en las celdas de la hoja y en el texto dibujado en la imagen. Los importes conservan el formato español con inversa exacta; no se recalcula ni se redondea nada. Un manifest de modalidades registra la modalidad de cada caso y el sha256 de cada fichero servido, y el harness vuelve a renderizar cada caso al ejecutarlo: un solo byte de diferencia invalida el caso.')}</p>
+</div>
+<h3 class="mt2">${L('Modality gap', 'Brecha de modalidad')}</h3>
+<p class="muted">${L('A robustness metric: the same candidate runs the same cases twice, once as text and once as rendered. The gap is the difference in success rate on the rendered cases, with the cases right in only one of the two, an exact McNemar test and a paired bootstrap by family, per modality. Ambiguous cases stay out, as in accuracy. It is reported apart and never mixed into accuracy.', 'Una métrica de robustez: el mismo candidato ejecuta los mismos casos dos veces, una como texto y otra renderizados. La brecha es la diferencia de tasa de acierto en los casos renderizados, con los casos que solo salen bien en una de las dos, una prueba exacta de McNemar y un bootstrap pareado por familia, por modalidad. Los casos ambiguos quedan fuera, como en la exactitud. Se informa aparte y nunca se mezcla con la exactitud.')}</p>
+${more(L, `<ul>
+<li>${L('<b>Model track:</b> images go as image parts and PDFs as file parts; a model without file input can take the PDF’s text layer, extracted from the same bytes. Spreadsheets go as a cell-by-cell text view, because chat interfaces have no spreadsheet part.', '<b>Modelo:</b> las imágenes van como partes de imagen y los PDF como partes de fichero; un modelo sin entrada de ficheros puede recibir la capa de texto del PDF, extraída de los mismos bytes. Las hojas van como una vista de texto celda a celda, porque las interfaces de chat no tienen parte de hoja de cálculo.')}</li>
+<li>${L('<b>Agent and System tracks:</b> the export writes, per case, the served data and the real files.', '<b>Agente y Sistema:</b> la exportación escribe, por caso, los datos servidos y los ficheros reales.')}</li>
+<li>${L('<b>Kontta’s product adapter</b> is seeded from text, so it runs the text modality only; a rendered case is recorded as not executed for it, never scored.', '<b>El adaptador del producto de Kontta</b> se alimenta de texto, así que solo ejecuta la modalidad de texto; un caso renderizado queda como no ejecutado para él, nunca puntuado.')}</li>
+</ul>`, L('How each track receives the files', 'Cómo recibe los ficheros cada clasificación'))}`,
+      },
+      {
         id: 'truth', title: L('Known truth and cited law', 'Verdad conocida y norma citada'),
         html: `<div class="prose">
 <p>${L('The company simulator generates each company’s full economic life, so the correct value of every box in every return is known before any system sees the task. The system only sees what an accountant would see, with the imperfections of real paperwork.',
@@ -96,7 +122,7 @@ ${iconGrid(L, [
   { ic: 'ask', t: L('Abstention and escalation', 'Abstención y escalado'), s: L('Asking when data is missing is right; on a solvable task it fails, but scores above a wrong answer.', 'Preguntar cuando falta un dato es lo correcto; en una tarea resoluble es un fallo, pero puntúa por encima de un error.') },
   { ic: 'oracle', t: L('Ambiguity handling', 'Gestión de la ambigüedad'), s: L('Its own column, described above.', 'Su propia columna, descrita arriba.') },
   { ic: 'clock', t: L('Efficiency', 'Eficiencia'), s: L('Cost per correct task, latency P50 and P95, stability.', 'Coste por tarea resuelta, latencia P50 y P95, estabilidad.') },
-  { ic: 'bolt', t: L('Robustness', 'Robustez'), s: L('Variations, missing data, contradictory documents, prompt injection inside documents.', 'Variaciones, datos que faltan, documentos contradictorios, inyección de instrucciones dentro de documentos.') },
+  { ic: 'bolt', t: L('Robustness', 'Robustez'), s: L('Variations, missing data, contradictory documents, prompt injection inside documents, and the modality gap.', 'Variaciones, datos que faltan, documentos contradictorios, inyección de instrucciones dentro de documentos y la brecha de modalidad.') },
 ])}
 ${robustnessChart(L, lang, data.coverage)}`,
       },
@@ -127,6 +153,20 @@ ${robustnessChart(L, lang, data.coverage)}`,
         id: 'commit-reveal', title: L('Commit and reveal', 'Compromiso y revelación'),
         html: `<p class="lead1">${L('We publish fingerprints before the edition and the files after, so anyone can check nothing changed.', 'Publicamos las huellas antes de la edición y los ficheros después, para que cualquiera compruebe que nada cambió.')}</p>
 ${commitReveal(L)}
+${commitmentCard(L, lang, data.commitment)}
+<h3 class="mt2" id="verify">${L('How anyone checks it after the reveal', 'Cómo lo comprueba cualquiera tras la revelación')}</h3>
+<p class="muted">${L(`When the results are published, the salt is published with them. Save it as <code>salt.bin</code> and, from the edition 1.0 release of the code, run:`, `Cuando se publiquen los resultados, se publica con ellos la sal. Guárdala como <code>salt.bin</code> y, desde la versión del código de la edición 1.0, ejecuta:`)}</p>
+<div class="verify"><pre><span class="c"># ${L('1. The salt is the one committed: the output must be', '1. La sal es la comprometida: la salida debe ser')} ${c.salt_sha256.slice(0, 12)}…</span>
+<span class="p">$ </span>shasum -a 256 salt.bin
+<span class="c"># ${L('2. Rules, salt and public manifest: compare with commitment.json', '2. Reglas, sal y manifest público: compara con commitment.json')}</span>
+<span class="p">$ </span>npx konttabench commit --salt-file salt.bin --beacon-round ${c.beacon.round} --public-manifest manifests/v1.0/public.json
+<span class="c"># ${L('3. The modality manifest is sealed and matches the public set', '3. El manifest de modalidades está sellado y casa con el conjunto público')}</span>
+<span class="p">$ </span>npx konttabench modalities --check manifests/v1.0/public.modalities.json --manifest manifests/v1.0/public.json
+<span class="c"># ${L('4. The beacon round, from drand itself', '4. La ronda de la baliza, del propio drand')}</span>
+<span class="p">$ </span>curl -s ${esc(c.beacon.url)}
+<span class="c"># ${L(`5. Draw the ${fmt(c.hidden_set.instances, 'en')} hidden instances again`, `5. Vuelve a sortear las ${fmt(c.hidden_set.instances, 'es')} instancias ocultas`)}</span>
+<span class="p">$ </span>npx konttabench generate --split hidden --beacon-round ${c.beacon.round} --fetch-beacon --salt-file salt.bin --salt-sha256 ${c.salt_sha256} --out hidden-1.0</pre></div>
+<p class="fine mt1">${L('Step 5 refuses a salt that does not match the commitment and prints the manifest_sha256 of the set it draws: it must equal the hidden manifest published with the results. Modalities are assigned after the draw with the same seeded function as the public set.', 'El paso 5 rechaza una sal que no case con el compromiso e imprime el manifest_sha256 del conjunto que sortea: debe ser igual al del manifest oculto publicado con los resultados. Las modalidades se asignan después del sorteo con la misma función con semilla que el conjunto público.')}</p>
 ${more(L, `<p>${L('Hashed before each edition: scoring rules, code, company generator version, public set and preregistration, plus the number of the drand round that will draw the hidden companies. Hidden tasks retire after four editions or as soon as one leaks; retired tasks become public, and a block of anchor tasks stays to compare editions.', 'Se sellan antes de cada edición: reglas de puntuación, código, versión del generador de empresas, conjunto público y preregistro, más el número de la ronda de drand que sorteará las empresas ocultas. Las tareas ocultas se retiran tras cuatro ediciones o en cuanto una se filtra; las retiradas pasan a públicas, y un bloque de tareas ancla se queda para comparar ediciones.')}</p>`)}`,
       },
       {
@@ -157,5 +197,21 @@ ${more(L, `<p>${L('Hashed before each edition: scoring rules, code, company gene
         'Todo lo que hace creíble un resultado, escrito antes de que exista ninguno: qué es una tarea, quién calcula la respuesta correcta, cómo se puntúa cada intento, cómo se comparan los sistemas y cómo resiste la prueba a que se la aprendan.'),
     })}
 ${docPage({ sections, indexLabel: L('On this page', 'En esta página') })}`;
+  },
+  scripts({ L }) {
+    return `<script>
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById(b.getAttribute('data-copy')).textContent.trim()).then(function () {
+        b.textContent = ${JSON.stringify(L('Copied', 'Copiado'))};
+        setTimeout(function () { b.textContent = ${JSON.stringify(L('Copy', 'Copiar'))}; }, 1800);
+      });
+    });
+  });
+})();
+</script>`;
   },
 };

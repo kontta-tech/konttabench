@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/igic_special
-    version: 14
+    version: 15
   seed: "13136651828120355028"
   seed_origin: public:v1.0:igic_special:ES-CN:2
 licence: CC-BY-4.0

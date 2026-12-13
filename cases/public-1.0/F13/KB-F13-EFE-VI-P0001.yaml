@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cash_flow_statement
-    version: 14
+    version: 15
   seed: "4164625000484580213"
   seed_origin: public:v1.0:cash_flow_statement:ES-VI:1
 licence: CC-BY-4.0

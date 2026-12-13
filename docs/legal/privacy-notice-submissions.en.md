@@ -22,6 +22,7 @@ No data protection officer has been appointed: it is not mandatory for this proc
 | Bounty claims: name, payment and tax data | Confirm and pay bounties | Performance of the bounty rules (6.1.b); legal obligation for tax records (6.1.c) | As required by tax law |
 | Name you choose for public credit | Credit in leaderboards and changelogs | Performance of the terms (6.1.b) or consent where credit is optional | As long as the credit is published |
 | E-mails sent through the site's forms | Answer you and route your request | Legitimate interest (6.1.f) or steps before a contract (6.1.b) | 90 days, unless they become part of a submission |
+| Expert-review programme reviewers: name, email, institution, conflict-of-interest declaration and case assessments | Run the review, measure agreement between reviewers, correct cases and credit publicly those who agree | Legitimate interest in the quality of the benchmark (6.1.f); consent for public credit by name (6.1.a) | While the reviewed version is published, plus 5 years (art. 1964.2 of the Spanish Civil Code); public credit until you withdraw consent |
 
 We do not expect personal data inside outputs and logs: all KonttaBench companies are synthetic. Please do not put personal data in your submission.
 

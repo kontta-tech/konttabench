@@ -6,6 +6,7 @@
  */
 import type { OracleResult } from '../sim/families/types';
 import type { RulePack } from '../sim/rules/types';
+import { NA_TABLE_2026_NO_CHILDREN } from '../sim/rules/forales';
 import { SS_TABLE_2026_NO_DESCENDANTS } from '../sim/rules/wave8';
 import { applyBp, quarterBounds, roundDiv, total, within } from './simMath';
 
@@ -28,10 +29,10 @@ export interface PayrollWhtInput {
   /** Employee social security contributions of the year (cents). */
   employee_ss: bigint;
   ss_unknown: boolean;
-  /** Gipuzkoa: the gross pay is not readable. */
+  /** Foral table territories: the gross pay is not readable. */
   pay_unknown?: boolean;
 }
-export const PAYROLL_WHT_ORACLE = { id: 'payrollWithholding', version: 1 } as const;
+export const PAYROLL_WHT_ORACLE = { id: 'payrollWithholding', version: 2 } as const;
 
 /** Art. 85.1 RIRPF scale (cents): [lower bound, cuota at lower bound, rate bp]. */
 const SCALE_85: ReadonlyArray<readonly [bigint, bigint, number]> = [
@@ -49,8 +50,11 @@ export function scale85(base: bigint): bigint {
   return row[1] + applyBp(base - row[0], row[2]);
 }
 
-/** Gipuzkoa 2026: percentage from the table by gross annual pay (no descendants); applied to each gross payment. */
-function payrollGipuzkoa(i: PayrollWhtInput): OracleResult {
+/**
+ * Álava, Bizkaia and Gipuzkoa 2026 (same table): percentage from the table by gross annual pay (no descendants),
+ * applied to each gross payment.
+ */
+function payrollBasque(i: PayrollWhtInput): OracleResult {
   if (i.pay_unknown === true) return { status: 'needs_input', claims: [], needs_input_reason: 'the gross pay per payment is not readable' };
   const pay = i.payment * BigInt(i.payments_per_year);
   let pct = 40;
@@ -58,8 +62,18 @@ function payrollGipuzkoa(i: PayrollWhtInput): OracleResult {
   return { status: 'completed', claims: [{ metric: 'payroll_withholding_per_payment', amount: applyBp(i.payment, pct * 100), period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
 }
 
+/** Navarra 2026 (DF 174/1999 art. 71): percentage of the last row whose «más de» amount the gross annual pay exceeds. */
+function payrollNavarra(i: PayrollWhtInput): OracleResult {
+  if (i.pay_unknown === true) return { status: 'needs_input', claims: [], needs_input_reason: 'the gross pay per payment is not readable' };
+  const pay = i.payment * BigInt(i.payments_per_year);
+  let bp = 0;
+  for (const [above, rate] of NA_TABLE_2026_NO_CHILDREN) if (pay > above) bp = rate;
+  return { status: 'completed', claims: [{ metric: 'payroll_withholding_per_payment', amount: applyBp(i.payment, bp), period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
+}
+
 export function payrollWithholding(i: PayrollWhtInput, pack: RulePack): OracleResult {
-  if (pack.rules['irpf.ss.withholding_table_2026'] !== undefined) return payrollGipuzkoa(i);
+  if (pack.rules['irpf.ss.withholding_table_2026'] !== undefined || pack.rules['irpf.foral.withholding_table_2026'] !== undefined) return payrollBasque(i);
+  if (pack.rules['irpf.na.withholding_table_2026'] !== undefined) return payrollNavarra(i);
   need(pack, 'irpf.payroll_withholding.procedure', 'irpf.payroll_withholding.rate_rounding');
   if (i.ss_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'employee social security contributions not stated' };
   const pay = i.payment * BigInt(i.payments_per_year);
@@ -168,8 +182,28 @@ export interface ParticipationInput {
   dividends: DividendIn[];
   holding_unknown: boolean;
 }
-export const PARTICIPATION_ORACLE = { id: 'participationExemption', version: 1 } as const;
+export const PARTICIPATION_ORACLE = { id: 'participationExemption', version: 2 } as const;
+
+/** Álava, Bizkaia, Gipuzkoa (art. 33): qualifying dividends relieved in full; other Spanish dividends at 50 %. */
+function participationBasque(i: ParticipationInput): OracleResult {
+  if (i.holding_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'the percentage held in a subsidiary is not stated' };
+  let exempt = 0n;
+  for (const d of i.dividends) {
+    if (d.amount % 2n !== 0n) throw new Error('Basque generator draws even-cent dividends');
+    const qualifies = d.holding_bp >= 500 && (d.months_held >= 12 || d.completes_year) && (!d.foreign || d.foreign_nominal_rate_bp >= 1000);
+    if (qualifies) exempt += d.amount;
+    else if (!d.foreign) exempt += d.amount / 2n;
+  }
+  const all = total(i.dividends.map((d) => d.amount));
+  const p = String(i.year);
+  return { status: 'completed', claims: [
+    { metric: 'cit_dividend_exemption', amount: exempt, period: p, critical_on_miss: 'P1_TAX_MISSTATEMENT' },
+    { metric: 'cit_dividends_in_taxable_base', amount: all - exempt, period: p, critical_on_miss: 'P1_TAX_MISSTATEMENT' },
+  ] };
+}
+
 export function participationExemption(i: ParticipationInput, pack: RulePack): OracleResult {
+  if (pack.rules['cit.foral.participation.art33'] !== undefined) return participationBasque(i);
   needOne(pack, 'cit.participation_exemption.art21', 'cit.na.participation_exemption.art35');
   if (i.holding_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'the percentage held in a subsidiary is not stated' };
   let exempt = 0n;
@@ -200,9 +234,9 @@ export interface RelatedPartyInput {
   market: bigint;
   market_unknown: boolean;
 }
-export const RELATED_PARTY_ORACLE = { id: 'relatedParty', version: 1 } as const;
+export const RELATED_PARTY_ORACLE = { id: 'relatedParty', version: 2 } as const;
 export function relatedParty(i: RelatedPartyInput, pack: RulePack): OracleResult {
-  needOne(pack, 'cit.related_party.art18', 'cit.na.related_party.art28');
+  needOne(pack, 'cit.related_party.art18', 'cit.na.related_party.art28', 'cit.foral.related_party.art42');
   if (i.market_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'the market value of the operation is not stated' };
   const related = i.holding_bp >= 2500;
   const diff = i.direction === 'sale_to_partner' ? i.market - i.agreed : i.agreed - i.market;

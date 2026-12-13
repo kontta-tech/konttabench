@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/fixed_asset_disposal
-    version: 14
+    version: 15
   seed: "5420005592768424634"
   seed_origin: public:v1.0:fixed_asset_disposal:ES-COMUN:1
 licence: CC-BY-4.0

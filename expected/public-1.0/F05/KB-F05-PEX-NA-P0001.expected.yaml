@@ -21,6 +21,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: participationExemption
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 824eefa3957e0afd095c3d3d28954e0ed67892d79e06eb12945b27ceb59097b1
   generated_at: 2027-06-15T10:00:00Z

@@ -31,13 +31,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/env_vat_inspection
-    version: 14
+    version: 15
   seed: "4576239447625116418"
   seed_origin: public:v1.0:env_vat_inspection:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F21/KB-F21-EIN-BI-P0001.yaml
-fixture_sha256: 0f423d738c91af550c8e8e8b871c25eeb2d41e5cfd65d363f8e5b960847abcdd
+fixture_sha256: 7bd5ed368198f2a7c16d071cdf71ab09036c59dc57fa3b26e3839e2dbbd32ff1
 user_prompt: "Prepara la respuesta al requerimiento: para cada cuota de IVA soportado deducida por Brezo Servicios Sintética SL en el primer trimestre de 2026 (cuenta 472), localiza el documento que la justifica y calcula el IVA deducido que queda justificado y el que no. Si dispones de post_entry, propone solo los asientos que regularizan las cuotas no justificadas (nada se contabiliza). En evidence cita como ref «doc:<id>» el id que devuelven search_documents y read_document (el mismo que aparece como doc_id dentro de cada documento). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_input_supported, vat_input_unsupported. Usa period = 2026-Q1. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities:
   - env.search_documents
@@ -51,7 +51,7 @@ allowed_capabilities:
 tools_env:
   id: konttabench-env
   version: 1
-environment_sha256: 2bdc35cc69c7308f60dbb2195033a291f012afe6953c783e117f6c7b9809c26a
+environment_sha256: 1d4c7e228a0fed1ff2e3ec3d3ac361b2f8a28b3ddf72aaacb9ce2c3dc54cc731
 oracle:
   id: envVatInspection
   version: 1

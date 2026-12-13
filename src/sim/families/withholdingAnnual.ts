@@ -77,7 +77,7 @@ export const WITHHOLDING_ANNUAL: FamilySpec<WithholdingAnnualInput> = {
   generator: 'withholding_annual',
   code: 'WHA',
   task_family: 'F06',
-  territories: ['ES-COMUN', 'ES-SS', 'ES-NA', 'ES-CN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'],
   oracle: WITHHOLDING_ANNUAL_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['bank_reconciliation'],

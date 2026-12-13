@@ -46,7 +46,7 @@ describe('round-3 audit fixes', () => {
 
   it('N2: bank_unbooked_movements is asked in absolute value and either sign scores as correct', () => {
     const eqc = PUBLIC.filter((g) => g.case_id.includes('-EQC-'));
-    expect(eqc.length).toBe(16);
+    expect(eqc.length).toBe(6); // 1 per territory × 6 territories (foral wave plan)
     for (const g of eqc) {
       expect(g.case.user_prompt).toMatch(/en valor absoluto \(bank_unbooked_movements\)/);
       expect(g.expected.claims.find((c) => c.metric === 'bank_unbooked_movements')!.sign_free).toBe(true);

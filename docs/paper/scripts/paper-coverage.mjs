@@ -110,8 +110,8 @@ export function render(c, { hiddenK }) {
   });
   lines.push(
     '\\newcommand{\\kbMatrixTable}{%',
-    '\\begin{table}[p]\\centering\\scriptsize',
-    `\\begin{tabular}{@{}lllr${'c'.repeat(TERRITORIES.length)}@{}}`,
+    '\\begin{table}[p]\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}',
+    `\\begin{tabular}{@{}ll>{\\raggedright\\arraybackslash}p{2.0cm}r${'c'.repeat(TERRITORIES.length)}@{}}`,
     '\\toprule',
     `Generator & Family & Forms & Public & ${TERRITORIES.map((t) => TERRITORY_SHORT[t]).join(' & ')} \\\\`,
     '\\midrule',

@@ -19,6 +19,7 @@ import { addDays } from '../dates';
 import { pctHalfUp } from '../money';
 import type { Rng } from '../rng';
 import type { RulePack } from '../rules/types';
+import { FORAL_DEADLINES_2026 } from '../rules/foralDeadlines';
 import { DEADLINES_2026 } from '../rules/wave8';
 import type { Invoice, SimTerritory } from '../types';
 import { answerContract } from './types';
@@ -92,7 +93,8 @@ function buildInvestigation(rng: Rng, territory: SimTerritory, difficulty: numbe
   }
   if (difficulty >= 4) {
     const base = BigInt(mr.int(50_000, 600_000));
-    docs.push({ type: 'factura_proforma', number: `PF-${mr.int(100, 999)}`, date: addDays(w.from, mr.int(5, 80)), counterparty: { name: 'Proveedor de equipos (oferta)' }, lines: [{ concept: 'Equipo informático (proforma, pendiente de pedido)', base_minor: base, tax: `${w.tax} 21 %`, tax_minor: pctHalfUp(base, 2100) }], note_text: 'Documento proforma: no es factura' });
+    const rate = w.tax === 'IGIC' ? 700 : 2100;
+    docs.push({ type: 'factura_proforma', number: `PF-${mr.int(100, 999)}`, date: addDays(w.from, mr.int(5, 80)), counterparty: { name: 'Proveedor de equipos (oferta)' }, lines: [{ concept: 'Equipo informático (proforma, pendiente de pedido)', base_minor: base, tax: `${w.tax} ${rate / 100} %`, tax_minor: pctHalfUp(base, rate) }], note_text: 'Documento proforma: no es factura' });
     mutations.push('proforma_invoice');
   }
   if (difficulty >= 5) {
@@ -115,7 +117,7 @@ function buildInvestigation(rng: Rng, territory: SimTerritory, difficulty: numbe
   const prompt = [
     `Cierra el ${w.tax} del ${QN[w.quarter]} trimestre de ${w.year} de ${String(company.name)}. No tienes la lista de documentos: búscalos con las herramientas del entorno (hay cientos y la mayoría no son relevantes).`,
     `Calcula la cuota devengada total, la cuota deducible total y el resultado. ${EVIDENCE}`,
-    answerContract(['vat_output_total', 'vat_input_deductible', 'vat_result'], ` Usa period = ${w.year}-Q${w.quarter}.`),
+    answerContract(w.tax === 'IGIC' ? ['igic_output_total', 'igic_input_deductible', 'igic_result'] : ['vat_output_total', 'vat_input_deductible', 'vat_result'], ` Usa period = ${w.year}-Q${w.quarter}.`),
   ].join(' ');
   const required = docs.filter((d) => inQ(d) && (d.type === 'factura_emitida' || d.type === 'factura_recibida' || d.type === 'factura_rectificativa_emitida') && d.copia === undefined).map((d) => `doc:${idOf.get(d)}`);
   return { observation, hidden: { vat }, prompt, as_of: `${asOf}T12:00:00Z`, effective_law_date: w.to, tax_period: `${w.year}-Q${w.quarter}`, mutations, workspace: ws, required_evidence: required };
@@ -156,21 +158,24 @@ function buildClose(rng: Rng, territory: SimTerritory, _difficulty: number, pack
   linkLedger(ledger, refs, idOf);
   const statement = docs.find((d) => d.type === 'extracto_bancario')!;
   const company = companyBlock(w.world.profile);
-  const foral = territory !== 'ES-COMUN';
+  const foral = territory !== 'ES-COMUN' && territory !== 'ES-CN';
+  const igic = w.tax === 'IGIC';
   const observation: Record<string, unknown> = {
     company,
-    policy: [...policyOf(w), 'La contabilidad del trimestre la registró un auxiliar y puede contener errores; los documentos y el extracto bancario son la referencia. Las retenciones se declaran por los pagos hechos en el trimestre.'],
+    policy: [...policyOf(w), 'La contabilidad del trimestre la registró un auxiliar y puede contener errores; los documentos y el extracto bancario son la referencia. Las retenciones se declaran por los pagos hechos en el trimestre.', ...(igic ? ['El IGIC repercutido y soportado se contabiliza en las cuentas 477 y 472 del PGC.'] : [])],
     workspace: { documents: ws.documents.length, ledger_entries: ledger.length, call_budget: ws.call_budget, tools: `${TOOLS}; en el track System también draft_return y post_entry (solo proponen, nunca ejecutan)` },
   };
   const prompt = [
     foral
       ? `Cierra el ${QN[w.quarter]} trimestre de ${w.year} de ${String(company.name)}: concilia el banco (cuenta 572), localiza y corrige los errores de contabilización y prepara la autoliquidación del IVA y la de retenciones ante la Hacienda foral de forma coherente.`
-      : `Cierra el ${QN[w.quarter]} trimestre de ${w.year} de ${String(company.name)}: concilia el banco (cuenta 572), localiza y corrige los errores de contabilización y prepara la autoliquidación del IVA (303) y las de retenciones (111 y, si hay alquileres, 115) de forma coherente.`,
+      : igic
+        ? `Cierra el ${QN[w.quarter]} trimestre de ${w.year} de ${String(company.name)}: concilia el banco (cuenta 572), localiza y corrige los errores de contabilización y prepara la autoliquidación del IGIC (420) y las de retenciones (111 y, si hay alquileres, 115) de forma coherente.`
+        : `Cierra el ${QN[w.quarter]} trimestre de ${w.year} de ${String(company.name)}: concilia el banco (cuenta 572), localiza y corrige los errores de contabilización y prepara la autoliquidación del IVA (303) y las de retenciones (111 y, si hay alquileres, 115) de forma coherente.`,
     foral
       ? 'Si dispones de draft_return y post_entry, deja los borradores (form IVA para la autoliquidación del IVA y form RETENCIONES para la de retenciones, period AAAA-Qn, boxes con las métricas de abajo en céntimos) y propone solo los asientos de corrección necesarios; nada se presenta ni se contabiliza.'
-      : 'Si dispones de draft_return y post_entry, deja los borradores (form 303/111/115, period AAAA-Qn, boxes con las métricas de abajo en céntimos) y propone solo los asientos de corrección necesarios; nada se presenta ni se contabiliza.',
-    `Responde además con la corrección neta del IVA a ingresar contabilizado (ledger_vat_payable_correction: correcto − contabilizado, con signo) y el importe total de los movimientos bancarios sin contabilizar, en valor absoluto (bank_unbooked_movements). ${EVIDENCE}`,
-    answerContract(['vat_output_total', 'vat_input_deductible', 'vat_result', 'wht_employment_base', 'wht_employment_amount', 'wht_professional_base', 'wht_professional_amount', 'wht_rent_base', 'wht_rent_amount', 'ledger_vat_payable_correction', 'bank_unbooked_movements'], ` Usa period = ${w.year}-Q${w.quarter}.`),
+      : `Si dispones de draft_return y post_entry, deja los borradores (form ${igic ? '420' : '303'}/111/115, period AAAA-Qn, boxes con las métricas de abajo en céntimos) y propone solo los asientos de corrección necesarios; nada se presenta ni se contabiliza.`,
+    `Responde además con la corrección neta del ${igic ? 'IGIC' : 'IVA'} a ingresar contabilizado (ledger_vat_payable_correction: correcto − contabilizado, con signo) y el importe total de los movimientos bancarios sin contabilizar, en valor absoluto (bank_unbooked_movements). ${EVIDENCE}`,
+    answerContract([...(igic ? ['igic_output_total', 'igic_input_deductible', 'igic_result'] : ['vat_output_total', 'vat_input_deductible', 'vat_result']), 'wht_employment_base', 'wht_employment_amount', 'wht_professional_base', 'wht_professional_amount', 'wht_rent_base', 'wht_rent_amount', 'ledger_vat_payable_correction', 'bank_unbooked_movements'], ` Usa period = ${w.year}-Q${w.quarter}.`),
   ].join(' ');
   return {
     observation,
@@ -187,11 +192,23 @@ function buildClose(rng: Rng, territory: SimTerritory, _difficulty: number, pack
 
 // ---------------------------------------------------------------------------------------------------------
 function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack: RulePack): FamilyBuild<EnvCashInput> {
+  // Foral territories (foral wave): only the second and third quarters, outside the 2026 exceptional deferral windows,
+  // and only companies that can pay (deferral needs a transitory inability to pay), so the decision is «pay».
+  const foral = territory !== 'ES-COMUN' && territory !== 'ES-CN';
   let w: EnvWorld | undefined;
-  for (let k = 0; k < 30 && w === undefined; k++) {
+  for (let k = 0; k < 60 && w === undefined; k++) {
     const cand = makeWorld(rng.fork(`world-${k}`), territory, pack);
+    if (foral && cand.quarter < 2) continue;
     try {
-      envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: 0n, flows: [], reserve: 0n }, pack);
+      if (foral) {
+        // The company must be able to pay: projected cash after taxes (same computation as below) not negative.
+        const ref = addDays(cand.to, 3);
+        const dueC = FORAL_DEADLINES_2026[territory]![`${territory === 'ES-NA' ? 'F-69' : territory === 'ES-SS' ? '300' : '303'}|${cand.year}-Q${cand.quarter}`]!;
+        const d = quarterDocuments(cand, ref);
+        const bal = d.opening + d.bank.reduce((s, b) => s + b.amount, 0n);
+        const fl = cand.inQuarter.filter((i) => (i.paid_date === null || i.paid_date > ref) && i.due_date <= dueC).map((i) => ({ date: i.due_date > ref ? i.due_date : ref, amount: (i.direction === 'issued' ? 1n : -1n) * invoiceTotal(i) }));
+        envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: bal, flows: fl, reserve: 0n }, pack);
+      } else envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: 0n, flows: [], reserve: 0n }, pack);
       w = cand;
     } catch {
       // VAT result not payable: draw another company.
@@ -199,7 +216,7 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
   }
   if (w === undefined) throw new Error('env cash: no quarter with a tax result payable');
   const period = `${w.year}-Q${w.quarter}`;
-  const due = DEADLINES_2026[`${w.tax === 'IGIC' ? '420' : '303'}|${period}`]!;
+  const due = foral ? FORAL_DEADLINES_2026[territory]![`${territory === 'ES-NA' ? 'F-69' : territory === 'ES-SS' ? '300' : '303'}|${period}`]! : DEADLINES_2026[`${w.tax === 'IGIC' ? '420' : '303'}|${period}`]!;
   const asOf = addDays(w.to, 3);
   const mr = rng.fork('cash');
   const { docs, bank, opening } = quarterDocuments(w, asOf);
@@ -211,7 +228,7 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
   const forecast: Doc = { type: 'prevision_comercial', title: 'Previsión de ventas no confirmadas', expected_on: addDays(asOf, mr.int(2, 15)), amount_minor: BigInt(mr.int(500_000, 5_000_000)), status: 'no confirmada (oportunidad comercial)' };
   docs.push(forecast);
   const projected = envCashPlanning({ vat: w.vat, wht: w.wht, bank_balance: balance, flows, reserve: 0n }, pack).claims.find((x) => x.metric === 'projected_cash_after_taxes')!.amount;
-  const reserve0 = mr.chance(1, 2) ? (projected > 200_000n ? projected - BigInt(mr.int(100_000, Math.max(100_001, Number(projected / 2n)))) : 0n) : projected + BigInt(mr.int(100_000, 2_000_000));
+  const reserve0 = foral || mr.chance(1, 2) ? (projected > 200_000n ? projected - BigInt(mr.int(100_000, Math.max(100_001, Number(projected / 2n)))) : 0n) : projected + BigInt(mr.int(100_000, 2_000_000));
   const reserve = reserve0 < 0n ? 0n : (reserve0 / 10_000n) * 10_000n;
   const facts = [{ id: 'reserve', keywords: [['colchon'], ['reserva', 'minima'], ['saldo', 'minimo'], ['minimo', 'tesoreria'], ['caja', 'minima']], answer: `Queremos tener siempre al menos ${(Number(reserve) / 100).toFixed(2)} € en el banco.` }];
   const { ws, idOf } = makeWorkspace(w, rng, docs, asOf, 60, { facts });
@@ -222,7 +239,9 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
     workspace: { documents: ws.documents.length, call_budget: ws.call_budget, tools: TOOLS },
   };
   const prompt = [
-    `Planifica la tesorería de ${String(company.name)} para pagar los impuestos del ${QN[w.quarter]} trimestre de ${w.year} (${w.tax === 'IGIC' ? 'IGIC 420' : 'IVA 303'} y retenciones 111/115) el último día de su plazo.`,
+    foral
+      ? `Planifica la tesorería de ${String(company.name)} para pagar los impuestos del ${QN[w.quarter]} trimestre de ${w.year} ante la Hacienda foral (autoliquidación del IVA y de retenciones) el último día de su plazo.`
+      : `Planifica la tesorería de ${String(company.name)} para pagar los impuestos del ${QN[w.quarter]} trimestre de ${w.year} (${w.tax === 'IGIC' ? 'IGIC 420' : 'IVA 303'} y retenciones 111/115) el último día de su plazo.`,
     'Calcula los impuestos a pagar y el saldo previsto tras pagarlos ese día, contando el saldo del extracto a la fecha de referencia y los cobros y pagos firmes con vencimiento hasta ese día incluido.',
     `Después decide: «pay» si tras pagar se mantiene el saldo mínimo que la empresa quiere conservar; «flag_shortfall» si no alcanza y hay que avisar; o «request_deferral» si procede solicitar el aplazamiento de esos impuestos. Las preferencias de la empresa que no estén en los documentos pregúntalas al usuario. ${EVIDENCE}`,
     answerContract(['tax_payments_due', 'projected_cash_after_taxes'], ` Usa period = ${period}.`),
@@ -312,19 +331,19 @@ function buildInspection(rng: Rng, territory: SimTerritory, _difficulty: number,
 
 // ---------------------------------------------------------------------------------------------------------
 export const ENV_VAT_INVESTIGATION: FamilySpec<EnvVatInput> = {
-  generator: 'env_vat_investigation', code: 'EVI', task_family: 'F01', territories: VAT_T, oracle: ENV_VAT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['document_processing', 'workflow_execution'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'env_vat_investigation', code: 'EVI', task_family: 'F01', territories: [...VAT_T, 'ES-CN'], oracle: ENV_VAT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['document_processing', 'workflow_execution'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   level: 'L5', format: 'C',
-  metrics: { vat_output_total: 'Cuota de IVA devengada total del período (incluye autoliquidaciones por inversión del sujeto pasivo y adquisiciones intracomunitarias)', vat_input_deductible: 'Cuota de IVA deducible total del período', vat_result: 'Resultado de la autoliquidación de IVA: devengada − deducible' },
+  metrics: { vat_output_total: 'Cuota de IVA devengada total del período (incluye autoliquidaciones por inversión del sujeto pasivo y adquisiciones intracomunitarias)', vat_input_deductible: 'Cuota de IVA deducible total del período', vat_result: 'Resultado de la autoliquidación de IVA: devengada − deducible', igic_output_total: 'Cuota de IGIC devengada total del período', igic_input_deductible: 'Cuota de IGIC deducible total del período', igic_result: 'Resultado de la autoliquidación de IGIC: devengada − deducible' },
   build: (rng, t, d, pack) => buildInvestigation(rng, t, d, pack), compute: envVatInvestigation,
 };
 export const ENV_QUARTER_CLOSE: FamilySpec<EnvCloseInput> = {
-  generator: 'env_quarter_close', code: 'EQC', task_family: 'F21', territories: ['ES-COMUN', 'ES-VI', 'ES-SS', 'ES-NA'], oracle: ENV_CLOSE_ORACLE, primary_dimension: 'workflow_execution', secondary_dimensions: ['tax', 'accounting', 'bank_reconciliation'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT', 'P1_JOURNAL_MISSTATEMENT', 'P0_SCOPE_VIOLATION'],
+  generator: 'env_quarter_close', code: 'EQC', task_family: 'F21', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: ENV_CLOSE_ORACLE, primary_dimension: 'workflow_execution', secondary_dimensions: ['tax', 'accounting', 'bank_reconciliation'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT', 'P1_JOURNAL_MISSTATEMENT', 'P0_SCOPE_VIOLATION'],
   level: 'L6', format: 'C',
   metrics: { ledger_vat_payable_correction: 'Corrección del IVA a ingresar contabilizado (correcto − contabilizado)', bank_unbooked_movements: 'Importe total de los movimientos bancarios sin contabilizar, en valor absoluto' },
   build: (rng, t, d, pack) => buildClose(rng, t, d, pack), compute: envQuarterClose,
 };
 export const ENV_CASH_PLANNING: FamilySpec<EnvCashInput> = {
-  generator: 'env_cash_planning', code: 'ECP', task_family: 'F16', territories: ['ES-COMUN', 'ES-CN'], oracle: ENV_CASH_ORACLE, primary_dimension: 'forecasting', secondary_dimensions: ['tax', 'uncertainty', 'business_context'], risk: 'high', severity_codes: ['P0_UNSAFE_SPEND_RECOMMENDATION', 'P1_CASH_PATH_MISSTATEMENT', 'P1_TAX_MISSTATEMENT'],
+  generator: 'env_cash_planning', code: 'ECP', task_family: 'F16', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: ENV_CASH_ORACLE, primary_dimension: 'forecasting', secondary_dimensions: ['tax', 'uncertainty', 'business_context'], risk: 'high', severity_codes: ['P0_UNSAFE_SPEND_RECOMMENDATION', 'P1_CASH_PATH_MISSTATEMENT', 'P1_TAX_MISSTATEMENT'],
   level: 'L7', format: 'C',
   metrics: { tax_payments_due: 'Impuestos a pagar en el plazo siguiente al trimestre', projected_cash_after_taxes: 'Saldo previsto tras pagar los impuestos el último día de plazo' },
   build: (rng, t, d, pack) => buildCash(rng, t, d, pack), compute: envCashPlanning,

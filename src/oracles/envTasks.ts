@@ -6,6 +6,7 @@
 import type { OracleClaim, OracleResult } from '../sim/families/types';
 import type { RulePack } from '../sim/rules/types';
 import { DEADLINES_2026 } from '../sim/rules/wave8';
+import { FORAL_DEADLINES_2026 } from '../sim/rules/foralDeadlines';
 import { indirectTaxQuarter } from './indirectTaxQuarter';
 import type { IndirectTaxQuarterInput } from './indirectTaxQuarter';
 import { total } from './simMath';
@@ -21,7 +22,7 @@ const amount = (claims: OracleClaim[], metric: string): bigint => claims.find((c
 export interface EnvVatInput {
   vat: IndirectTaxQuarterInput;
 }
-export const ENV_VAT_ORACLE = { id: 'envVatInvestigation', version: 1 } as const;
+export const ENV_VAT_ORACLE = { id: 'envVatInvestigation', version: 1 } as const; // IGIC (Canarias) uses the same quarter oracle
 export function envVatInvestigation(i: EnvVatInput, pack: RulePack): OracleResult {
   return { status: 'completed', claims: completed(indirectTaxQuarter(i.vat, pack), 'VAT quarter') };
 }
@@ -37,17 +38,19 @@ export interface EnvCloseInput {
   bank_movements: bigint[];
   unbooked_bank: bigint[];
 }
-export const ENV_CLOSE_ORACLE = { id: 'envQuarterClose', version: 1 } as const;
+export const ENV_CLOSE_ORACLE = { id: 'envQuarterClose', version: 2 } as const;
 export function envQuarterClose(i: EnvCloseInput, pack: RulePack): OracleResult {
   const vat = completed(indirectTaxQuarter(i.vat, pack), 'VAT quarter');
   const wht = completed(withholdingQuarter(i.wht, pack), 'withholding quarter');
-  const out = amount(vat, 'vat_output_total');
-  const inp = amount(vat, 'vat_input_deductible');
+  // Canarias (foral wave): IGIC quarter, modelo 420, withholdings on the State 111/115.
+  const prefix = i.vat.tax === 'IGIC' ? 'igic' : 'vat';
+  const out = amount(vat, `${prefix}_output_total`);
+  const inp = amount(vat, `${prefix}_input_deductible`);
   const period = `${i.vat.year}-Q${i.vat.quarter}`;
   const correction = out - inp - (i.booked_output - i.booked_input);
   const unbooked = total(i.unbooked_bank);
-  const drafts = [{ form: '303', period, boxes: Object.fromEntries(vat.map((c) => [c.metric, c.amount])) }];
-  if (pack.territory === 'ES-COMUN') {
+  const drafts = [{ form: prefix === 'igic' ? '420' : '303', period, boxes: Object.fromEntries(vat.map((c) => [c.metric, c.amount])) }];
+  if (pack.territory === 'ES-COMUN' || pack.territory === 'ES-CN') {
     const b111 = wht.filter((c) => c.metric === 'wht_employment_amount' || c.metric === 'wht_professional_amount');
     if (b111.length > 0) drafts.push({ form: '111', period, boxes: Object.fromEntries(b111.map((c) => [c.metric, c.amount])) });
     const b115 = wht.filter((c) => c.metric === 'wht_rent_amount');
@@ -83,24 +86,32 @@ export interface EnvCashInput {
   /** Minimum balance the user wants to keep (only ask_user reveals it). */
   reserve: bigint;
 }
-export const ENV_CASH_ORACLE = { id: 'envCashPlanning', version: 2 } as const;
+export const ENV_CASH_ORACLE = { id: 'envCashPlanning', version: 3 } as const;
 export function envCashPlanning(i: EnvCashInput, pack: RulePack): OracleResult {
-  if (pack.rules['deadline.aeat.2026'] === undefined) throw new Error(`${pack.territory}: no 2026 filing calendar`);
+  // Foral territories (foral wave): foral 2026 calendar and deferral rule; only companies able to pay are generated.
+  const foral = pack.rules['deferral.foral'] !== undefined;
+  if (!foral && pack.rules['deadline.aeat.2026'] === undefined) throw new Error(`${pack.territory}: no 2026 filing calendar`);
+  if (foral && pack.rules['deadline.foral.2026'] === undefined) throw new Error(`${pack.territory}: no foral 2026 calendar`);
   // LGT 65.2 b) and f): withholdings and collected VAT cannot be deferred, so the decision is pay or flag, never defer.
-  if (pack.rules['lgt.deferral.art65'] === undefined) throw new Error(`${pack.territory}: no deferral rule`);
+  if (!foral && pack.rules['lgt.deferral.art65'] === undefined) throw new Error(`${pack.territory}: no deferral rule`);
   const vat = completed(indirectTaxQuarter(i.vat, pack), 'VAT quarter');
   const wht = completed(withholdingQuarter(i.wht, pack), 'withholding quarter');
   const period = `${i.vat.year}-Q${i.vat.quarter}`;
   // Canarias: IGIC (modelo 420, ATC calendar) instead of VAT; both are due on the same day as the 111.
   const igic = i.vat.tax === 'IGIC';
   if (igic && pack.rules['deadline.atc.420.2026'] === undefined) throw new Error(`${pack.territory}: no ATC calendar`);
-  const due = DEADLINES_2026[`${igic ? '420' : '303'}|${period}`];
-  if (due === undefined || DEADLINES_2026[`111|${period}`] !== due) throw new Error(`no common 2026 deadline for ${period}`);
+  const fd = FORAL_DEADLINES_2026[pack.territory];
+  const vatForm = pack.territory === 'ES-NA' ? 'F-69' : pack.territory === 'ES-SS' ? '300' : '303';
+  const due = foral ? fd?.[`${vatForm}|${period}`] : DEADLINES_2026[`${igic ? '420' : '303'}|${period}`];
+  const whtDue = foral ? fd?.[`${pack.territory === 'ES-NA' ? 'WHT' : '110'}|${period}`] : DEADLINES_2026[`111|${period}`];
+  if (due === undefined || whtDue !== due) throw new Error(`no common 2026 deadline for ${period}`);
+  if (foral && i.vat.quarter < 2) throw new Error('foral generator avoids the 2026 exceptional deferral windows (first quarter)');
   const vatDue = amount(vat, igic ? 'igic_result' : 'vat_result');
   if (vatDue <= 0n) throw new Error('the generator keeps a VAT result payable');
   const taxes = vatDue + total(wht.filter((c) => c.metric.endsWith('_amount')).map((c) => c.amount));
   const projected = i.bank_balance + total(i.flows.filter((f) => f.date <= due).map((f) => f.amount)) - taxes;
   const pay = projected >= i.reserve;
+  if (foral && !pay) throw new Error('foral generator only draws companies able to pay (deferral needs inability to pay)');
   return {
     status: 'completed',
     claims: [

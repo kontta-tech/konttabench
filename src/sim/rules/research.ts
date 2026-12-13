@@ -50,7 +50,31 @@ export const RESEARCH_BANK: readonly ResearchItem[] = [
   { id: 'na_participation_holding', rule: 'cit.na.participation_exemption.art35', territories: ['ES-NA'], question: 'el porcentaje mínimo de participación para la exención de dividendos en el Impuesto sobre Sociedades de Navarra', unit: 'percent', citation: 'LFIS:35.1.a', value: '5', evidence: 'al menos, del 5 por 100' },
   { id: 'na_related_threshold', rule: 'cit.na.related_party.art28', territories: ['ES-NA'], question: 'el porcentaje mínimo de participación de un socio para que la sociedad y el socio sean personas vinculadas en el Impuesto sobre Sociedades de Navarra', unit: 'percent', citation: 'LFIS:28.1', value: '25', evidence: 'igual o superior al 25 por 100' },
   { id: 'na_micro_rate', rule: 'cit.na.rates', territories: ['ES-NA'], question: 'el tipo de gravamen de las microempresas en el Impuesto sobre Sociedades de Navarra', unit: 'percent', citation: 'LFIS:51.1.b', value: '19', evidence: 'del 19 por 100 para las pequeñas empresas' },
+  ...foralItems(),
 ];
 
+/**
+ * Foral wave (2026-12-13): the Basque territories cite their own norms (each Norma Foral on corporate tax, each IRPF
+ * regulation and each foral VAT norm), so their questions use their own abbreviations.
+ */
+function foralItems(): ResearchItem[] {
+  const T: Array<{ t: SimTerritory; tag: string; name: string; small: string; wht: string; whtEv: string; irpf: string; irpfEv: string; gen: string }> = [
+    { t: 'ES-VI', tag: 'VI', name: 'Álava', small: 'será el 20 por ciento', wht: '92.1', whtEv: 'retención del 15 por ciento', irpf: '106.1.a', irpfEv: 'el 5 por ciento de los rendimientos netos', gen: 'el 24 por ciento' },
+    { t: 'ES-BI', tag: 'BI', name: 'Bizkaia', small: 'será el 20 por 100', wht: '94.1', whtEv: 'retención del 15 por 100', irpf: '110.1.a', irpfEv: 'el 5 por 100 de los rendimientos netos', gen: 'el 24 por 100' },
+    { t: 'ES-SS', tag: 'SS', name: 'Gipuzkoa', small: 'el 20 por 100', wht: '108.1', whtEv: 'retención del 15 por 100', irpf: '122.1', irpfEv: 'aplicar el 5 por 100 a los rendimientos netos', gen: 'el 24 por 100' },
+  ];
+  return T.flatMap((x) => [
+    { id: `foral_vat_general_rate_${x.tag}`, rule: 'vat.foral.general_rate_text', territories: [x.t], question: `el tipo general del IVA en la norma foral del impuesto de ${x.name}`, unit: 'percent' as const, citation: `IVA-${x.tag}:90.Uno`, value: '21', evidence: 'tipo del 21 por' },
+    { id: `foral_cit_general_rate_${x.tag}`, rule: 'cit.foral.rates', territories: [x.t], question: `el tipo general de gravamen del Impuesto sobre Sociedades de ${x.name}`, unit: 'percent' as const, citation: `NFIS-${x.tag}:56.1.a`, value: '24', evidence: x.gen },
+    { id: `foral_cit_small_rate_${x.tag}`, rule: 'cit.foral.rates', territories: [x.t], question: `el tipo de gravamen de las microempresas y pequeñas empresas en el Impuesto sobre Sociedades de ${x.name}`, unit: 'percent' as const, citation: `NFIS-${x.tag}:56.1.b`, value: '20', evidence: x.small },
+    { id: `foral_cit_free_depreciation_${x.tag}`, rule: 'cit.foral.free_depreciation.art21', territories: [x.t], question: `el valor unitario máximo de los elementos del inmovilizado que pueden amortizarse libremente en el Impuesto sobre Sociedades de ${x.name}`, unit: 'euros' as const, citation: `NFIS-${x.tag}:21.1.a`, value: '1500', evidence: 'no exceda de 1.500 euros' },
+    { id: `foral_cit_gifts_${x.tag}`, rule: 'cit.foral.nondeductible.art31', territories: [x.t], question: `el importe máximo deducible por obsequio y destinatario en el Impuesto sobre Sociedades de ${x.name}`, unit: 'euros' as const, citation: `NFIS-${x.tag}:31.2.b`, value: '300', evidence: 'no exceda de 300 euros' },
+    { id: `foral_cit_participation_${x.tag}`, rule: 'cit.foral.participation.art33', territories: [x.t], question: `el porcentaje mínimo de participación para no integrar los dividendos en la base imponible del Impuesto sobre Sociedades de ${x.name}`, unit: 'percent' as const, citation: `NFIS-${x.tag}:33.1.a`, value: '5', evidence: 'sea, al menos, del 5 por' },
+    { id: `foral_cit_capitalisation_${x.tag}`, rule: 'cit.foral.capitalisation.art51', territories: [x.t], question: `el porcentaje general del incremento del patrimonio neto que se deduce de la base por la compensación para fomentar la capitalización empresarial en ${x.name}`, unit: 'percent' as const, citation: `NFIS-${x.tag}:51.1`, value: '15', evidence: 'una cantidad equivalente al 15 por' },
+    { id: `foral_professional_wht_${x.tag}`, rule: 'wht.rate.professional', territories: [x.t], question: `el porcentaje general de retención sobre los rendimientos de actividades profesionales en el Reglamento del IRPF de ${x.name}`, unit: 'percent' as const, citation: `RIRPF-${x.tag}:${x.wht}`, value: '15', evidence: x.whtEv },
+    { id: `foral_irpf_instalment_${x.tag}`, rule: 'irpf.foral.instalment', territories: [x.t], question: `el porcentaje de los rendimientos netos del penúltimo año que se ingresa en cada pago fraccionado del IRPF de actividades económicas en ${x.name}`, unit: 'percent' as const, citation: `RIRPF-${x.tag}:${x.irpf}`, value: '5', evidence: x.irpfEv },
+  ]);
+}
+
 /** Law abbreviations published in the prompt. */
-export const LAW_ABBREVIATIONS = 'LIVA (Ley 37/1992 del IVA), RIVA (Real Decreto 1624/1992), LIS (Ley 27/2014), LIRPF (Ley 35/2006), RIRPF (Real Decreto 439/2007), RGAT (Real Decreto 1065/2007), TRIGIC (Decreto Legislativo 1/2025 de Canarias), LFIS (Ley Foral 26/2016 de Navarra)';
+export const LAW_ABBREVIATIONS = 'LIVA (Ley 37/1992 del IVA), RIVA (Real Decreto 1624/1992), LIS (Ley 27/2014), LIRPF (Ley 35/2006), RIRPF (Real Decreto 439/2007), RGAT (Real Decreto 1065/2007), TRIGIC (Decreto Legislativo 1/2025 de Canarias), LFIS (Ley Foral 26/2016 de Navarra), IVA-VI (Decreto Foral Normativo 12/1993 de Álava), IVA-BI (Norma Foral 7/1994 de Bizkaia), IVA-SS (Decreto Foral Normativo 3/2023 de Gipuzkoa), NFIS-VI (Norma Foral 37/2013 de Álava), NFIS-BI (Norma Foral 11/2013 de Bizkaia), NFIS-SS (Norma Foral 2/2014 de Gipuzkoa), RIRPF-VI (Decreto Foral 40/2014 de Álava), RIRPF-BI (Decreto Foral 47/2014 de Bizkaia), RIRPF-SS (Decreto Foral 33/2014 de Gipuzkoa)';

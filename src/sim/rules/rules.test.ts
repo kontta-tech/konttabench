@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FAMILIES } from '../families/index';
-import { VERIFIED_ON } from './common';
+import { VERIFIED_ON, VERIFIED_ON_FORAL } from './common';
 import { RULE_PACKS } from './territories';
 import { OFFICIAL_DOMAINS } from './types';
 
@@ -25,7 +25,7 @@ describe('rule packs: every rule rests on an official text read on a known date'
       expect(official(c.url), c.url).toBe(true);
     }
     expect(rule.verified_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(rule.verified_on).toBe(VERIFIED_ON);
+    expect([VERIFIED_ON, VERIFIED_ON_FORAL]).toContain(rule.verified_on);
     expect(['official_text', 'official_guidance', 'convention']).toContain(rule.basis);
     expect(rule.reasoning.trim().length).toBeGreaterThan(10);
     expect(rule.reasoning.includes('\n')).toBe(false);
@@ -71,12 +71,11 @@ describe('rule packs: every rule rests on an official text read on a known date'
     expect(v('ES-COMUN', 'cit.instalment.art40_2')).toBe(1800);
     expect(v('ES-COMUN', 'ops347.threshold')).toBe(300_506);
     expect(v('ES-COMUN', 'ops349.quarterly')).toBe(5_000_000);
-    for (const t of ['ES-COMUN', 'ES-CN', 'ES-VI', 'ES-SS', 'ES-NA'] as const) {
+    for (const t of ['ES-COMUN', 'ES-CN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'] as const) {
       expect(v(t, 'wht.rate.professional')).toBe(1500);
       expect(v(t, 'wht.rate.rent')).toBe(1900);
       expect(RULE_PACKS[t].rules['wht.timing.payment']).toBeDefined();
     }
-    expect(RULE_PACKS['ES-BI'].rules['wht.timing.payment']).toBeUndefined();
     for (const t of ['ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'] as const) expect(RULE_PACKS[t].rules['vat.foral.exaccion']!.statement).toMatch(/12 M €/);
   });
 });

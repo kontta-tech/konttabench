@@ -32,7 +32,7 @@ describe('simulator families', () => {
         }
       }
     }
-  });
+  }, 60_000); // 284 built cells × 5 difficulties × 2 runs: above the 5 s default under a parallel full run
 
   it('needs_input only where a needed fact was removed (d5) or documents contradict (d4)', () => {
     let needs = 0;
@@ -109,12 +109,12 @@ describe('simulator families', () => {
     }
   });
 
-  it('ambiguity cases come from seven distinct official sources', () => {
+  it('ambiguity cases come from ten distinct official sources (the foral wave adds art. 21.1 a of the three Basque norms)', () => {
     const sources = new Set<string>();
     for (const spec of FAMILIES) for (const t of spec.territories) for (let d = 3; d <= 4; d++) for (let s = 0; s < 6; s++) {
       const g = gen(spec.generator, t, BigInt(91_000 + s * 7 + d), d);
       for (const it of g.expected.ambiguity?.interpretations ?? []) for (const c of it.citations) sources.add(c.source);
     }
-    expect([...sources].sort()).toEqual(['Ley 27/2014, art. 12.3.e)', 'Ley 37/1992, art. 114.Dos.1º', 'Ley 37/1992, art. 80.Cuatro', 'Ley 37/1992, art. 89.Cinco', 'Ley 37/1992, art. 99.Tres', 'Ley Foral 26/2016, art. 18.1.e)', 'Real Decreto 1514/2007, PGC, NRV 10ª.1.3']);
+    expect([...sources].sort()).toEqual(['Ley 27/2014, art. 12.3.e)', 'Ley 37/1992, art. 114.Dos.1º', 'Ley 37/1992, art. 80.Cuatro', 'Ley 37/1992, art. 89.Cinco', 'Ley 37/1992, art. 99.Tres', 'Ley Foral 26/2016, art. 18.1.e)', 'Norma Foral 11/2013, del Impuesto sobre Sociedades de Bizkaia, art. 21.1 a)', 'Norma Foral 2/2014, del Impuesto sobre Sociedades de Gipuzkoa, art. 21.1 a)', 'Norma Foral 37/2013, del Impuesto sobre Sociedades de Álava, art. 21.1 a)', 'Real Decreto 1514/2007, PGC, NRV 10ª.1.3']);
   });
 });

@@ -3,7 +3,7 @@
 fixture_id: public-1.0/KB-F12-JRN-BI-P0001
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
-as_of: 2026-10-08T10:00:00Z
+as_of: 2026-10-11T10:00:00Z
 company:
   name: Cierzo Distribuciones Sintética SL
   tax_id: B48659213
@@ -17,154 +17,94 @@ policy:
 documents:
   - doc_id: DOC-001
     type: factura_recibida
-    number: 010-2026/017
-    date: 2026-09-06
+    number: 010-2026/020
+    date: 2026-09-27
     counterparty:
       name: Alisio Distribuciones Sintética SA
       tax_id: A95626586
       country: ES
     lines:
       - concept: Compra de mercaderías
-        base_minor: 183300
+        base_minor: 42943
         tax: IVA 21 %
-        tax_minor: 38493
-    total_minor: 221793
-    due_date: 2026-10-06
+        tax_minor: 9018
+    total_minor: 51961
+    due_date: 2026-10-27
   - doc_id: DOC-002
-    type: factura_recibida
-    number: 012-2026/021
-    date: 2026-10-04
+    type: factura_emitida
+    number: F2026-0006
+    date: 2026-10-10
     counterparty:
-      name: Erreka Soluciones Sintética SL
-      tax_id: B48840698
+      name: Teide Proyectos Sintética SL
+      tax_id: B95685426
+      country: ES
+    lines:
+      - concept: Venta de mercaderías
+        base_minor: 117763
+        tax: IVA 21 %
+        tax_minor: 24730
+    total_minor: 142493
+    due_date: 2026-11-09
+  - doc_id: DOC-003
+    type: factura_recibida
+    number: 014-2026/018
+    date: 2026-09-11
+    counterparty:
+      name: Itsaso Servicios Sintética SL
+      tax_id: B95128575
       country: ES
     lines:
       - concept: Publicidad
-        base_minor: 46800
-        tax: IVA 21 %
-        tax_minor: 9828
-    total_minor: 56628
-    due_date: 2026-11-03
-  - doc_id: DOC-003
-    type: factura_recibida
-    number: 011-2026/020
-    date: 2026-09-28
-    counterparty:
-      name: Erreka Proyectos Sintética SL
-      tax_id: B48703912
-      country: ES
-    lines:
-      - concept: Compra de mercaderías
-        base_minor: 457876
-        tax: IVA 21 %
-        tax_minor: 96154
-    total_minor: 554030
-    due_date: 2026-10-28
+        base_minor: ¿?
+        tax: IVA ¿?
+        tax_minor: ¿?
+    total_minor: ¿?
+    due_date: 2026-10-11
+    note: "Revisión: importes de 014-2026/018 ilegibles en el PDF recibido (detectado al importar)."
   - doc_id: DOC-004
     type: factura_recibida
-    number: 014-2026/015
-    date: 2026-09-26
+    number: 019-2026/017
+    date: 2026-09-04
     counterparty:
-      name: Itsaso Servicios Sintética SL
-      tax_id: B95128575
-      country: ES
+      name: Itsaso Distribuciones Synthetic DE
+      tax_id: DE281085292
+      country: DE
     lines:
-      - concept: Suministros
-        base_minor: 97382
-        tax: IVA 21 %
-        tax_minor: 20450
-    total_minor: 117832
-    due_date: 2026-10-26
+      - concept: Compra intracomunitaria de papel y material de oficina
+        base_minor: 64075
+        tax_note: Intra-Community supply of goods, exempt (Art. 138 Directive 2006/112/EC)
+    total_minor: 64075
+    due_date: 2026-10-04
   - doc_id: DOC-005
     type: factura_recibida
-    number: 014-2026/012
-    date: 2026-08-22
+    number: 013-2026/020
+    date: 2026-09-02
     counterparty:
-      name: Itsaso Servicios Sintética SL
-      tax_id: B95128575
+      name: Cierzo Ediciones Sintética SL
+      tax_id: B48249338
       country: ES
     lines:
-      - concept: Transporte
-        base_minor: 54004
+      - concept: Mantenimiento
+        base_minor: 33981
         tax: IVA 21 %
-        tax_minor: 11341
-    total_minor: 65345
-    due_date: 2026-09-21
+        tax_minor: 7136
+    total_minor: 41117
+    due_date: 2026-10-02
   - doc_id: DOC-006
-    type: factura_emitida
-    number: F2026-0004
-    date: 2026-09-26
-    counterparty:
-      name: Belar Gestión Sintética SL
-      tax_id: B95173217
-      country: ES
-    lines:
-      - concept: Venta de mercaderías
-        base_minor: 172232
-        tax: IVA 21 %
-        tax_minor: 36169
-    total_minor: 208401
-    due_date: 2026-10-26
-  - doc_id: DOC-007
-    type: factura_emitida
-    number: F2026-0003
-    date: 2026-09-06
-    counterparty:
-      name: Vega Gestión Synthetic IE
-      tax_id: IE145569296
-      country: IE
-    lines:
-      - concept: Venta de mercaderías
-        base_minor: 261257
-        tax_note: Entrega intracomunitaria exenta (art. 25 Ley 37/1992)
-    total_minor: 261257
-    due_date: 2026-10-06
-  - doc_id: DOC-008
     type: factura_recibida
-    number: 016-2026/012
-    date: 2026-09-06
+    number: 018-2026/013
+    date: 2026-09-22
     counterparty:
-      name: Atlántida Gestión Synthetic PT
-      tax_id: PT673741319
-      country: PT
+      name: Itsaso Comercial Synthetic DE
+      tax_id: DE261238305
+      country: DE
     lines:
       - concept: Licencias de software (servicio)
-        base_minor: ¿?
+        base_minor: 83116
         tax_note: "Reverse charge: VAT to be accounted for by the recipient (Art. 196 Directive 2006/112/EC)"
-    total_minor: ¿?
-    due_date: 2026-10-06
-    note: "Revisión: importes de 016-2026/012 ilegibles en el PDF recibido (detectado al importar)."
-  - doc_id: DOC-009
-    type: factura_recibida
-    number: 012-2026/015
-    date: 2026-09-17
-    counterparty:
-      name: Erreka Soluciones Sintética SL
-      tax_id: B48840698
-      country: ES
-    lines:
-      - concept: Transporte
-        base_minor: 87932
-        tax: IVA 21 %
-        tax_minor: 18466
-    total_minor: 106398
-    due_date: 2026-10-17
-  - doc_id: DOC-010
-    type: factura_emitida
-    number: F2026-0006
-    date: 2026-10-07
-    counterparty:
-      name: Belar Gestión Sintética SL
-      tax_id: B95173217
-      country: ES
-    lines:
-      - concept: Venta de mercaderías
-        base_minor: 492508
-        tax: IVA 21 %
-        tax_minor: 103427
-    total_minor: 595935
-    due_date: 2026-11-06
-  - doc_id: DOC-011
+    total_minor: 83116
+    due_date: 2026-10-22
+  - doc_id: DOC-007
     type: factura_emitida
     number: F2026-0002
     date: 2026-08-31
@@ -179,36 +119,7 @@ documents:
         tax_minor: 47602
     total_minor: 274277
     due_date: 2026-09-30
-  - doc_id: DOC-012
-    type: factura_recibida
-    number: 017-2026/018
-    date: 2026-09-19
-    counterparty:
-      name: Itsaso Servicios Synthetic PT
-      tax_id: PT295962667
-      country: PT
-    lines:
-      - concept: Compra intracomunitaria de papel y material de oficina
-        base_minor: 594312
-        tax_note: Intra-Community supply of goods, exempt (Art. 138 Directive 2006/112/EC)
-    total_minor: 594312
-    due_date: 2026-10-19
-  - doc_id: DOC-013
-    type: factura_recibida
-    number: 011-2026/020
-    date: 2026-09-28
-    counterparty:
-      name: Erreka Proyectos Sintética SL
-      tax_id: B48703912
-      country: ES
-    lines:
-      - concept: Compra de mercaderías
-        base_minor: 457876
-        tax: IVA 21 %
-        tax_minor: 96154
-    total_minor: 554030
-    due_date: 2026-10-28
-  - doc_id: DOC-014
+  - doc_id: DOC-008
     type: factura_recibida
     number: 011-2026/009
     date: 2026-08-27
@@ -223,3 +134,171 @@ documents:
         tax_minor: 20906
     total_minor: 120458
     due_date: 2026-09-26
+  - doc_id: DOC-009
+    type: factura_recibida
+    number: 017-2026/007
+    date: 2026-09-26
+    counterparty:
+      name: Itsaso Servicios Sintética SL
+      tax_id: B95256509
+      country: ES
+    lines:
+      - concept: Prima de seguro anual
+        base_minor: 131405
+        tax_note: Operación exenta de IVA (art. 20.Uno.16º Ley 37/1992)
+    total_minor: 131405
+    due_date: 2026-10-26
+  - doc_id: DOC-010
+    type: factura_recibida
+    number: 014-2026/012
+    date: 2026-08-22
+    counterparty:
+      name: Itsaso Servicios Sintética SL
+      tax_id: B95128575
+      country: ES
+    lines:
+      - concept: Transporte
+        base_minor: 54004
+        tax: IVA 21 %
+        tax_minor: 11341
+    total_minor: 65345
+    due_date: 2026-09-21
+  - doc_id: DOC-011
+    type: factura_recibida
+    number: 009-2026/010
+    date: 2026-10-09
+    counterparty:
+      name: Roble Soluciones Sintética SL
+      tax_id: B48107098
+      country: ES
+    lines:
+      - concept: Compra de mercaderías
+        base_minor: 296172
+        tax: IVA 21 %
+        tax_minor: 62196
+    total_minor: 358368
+    due_date: 2026-11-08
+  - doc_id: DOC-012
+    type: factura_recibida
+    number: 017-2026/007
+    date: 2026-09-26
+    counterparty:
+      name: Itsaso Servicios Sintética SL
+      tax_id: B95256509
+      country: ES
+    lines:
+      - concept: Prima de seguro anual
+        base_minor: 131405
+        tax_note: Operación exenta de IVA (art. 20.Uno.16º Ley 37/1992)
+    total_minor: 131405
+    due_date: 2026-10-26
+  - doc_id: DOC-013
+    type: factura_recibida
+    number: 016-2026/027
+    date: 2026-10-01
+    counterparty:
+      name: Pablo Garmendia Herrera (persona física sintética)
+      tax_id: 40953229G
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 130000
+        tax: IVA 21 %
+        tax_minor: 27300
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 24700
+    total_minor: 132600
+    due_date: 2026-10-05
+  - doc_id: DOC-014
+    type: factura_emitida
+    number: F2026-0004
+    date: 2026-09-19
+    counterparty:
+      name: Teide Digital Sintética SL
+      tax_id: B48149900
+      country: ES
+    lines:
+      - concept: Venta de mercaderías
+        base_minor: 541809
+        tax: IVA 21 %
+        tax_minor: 113780
+    total_minor: 655589
+    due_date: 2026-10-19
+  - doc_id: DOC-015
+    type: factura_emitida
+    number: F2026-0003
+    date: 2026-09-26
+    counterparty:
+      name: Belar Gestión Sintética SL
+      tax_id: B95173217
+      country: ES
+    lines:
+      - concept: Venta de mercaderías
+        base_minor: 172232
+        tax: IVA 21 %
+        tax_minor: 36169
+    total_minor: 208401
+    due_date: 2026-10-26
+  - doc_id: DOC-016
+    type: factura_recibida
+    number: 012-2026/014
+    date: 2026-09-24
+    counterparty:
+      name: Erreka Soluciones Sintética SL
+      tax_id: B48840698
+      country: ES
+    lines:
+      - concept: Mantenimiento
+        base_minor: 88005
+        tax: IVA 21 %
+        tax_minor: 18481
+    total_minor: 106486
+    due_date: 2026-10-24
+  - doc_id: DOC-017
+    type: factura_emitida
+    number: F2026-0005
+    date: 2026-09-24
+    counterparty:
+      name: Sabina Logística Synthetic NL
+      tax_id: NL925422676
+      country: NL
+    lines:
+      - concept: Venta de mercaderías
+        base_minor: 607939
+        tax_note: Entrega intracomunitaria exenta (art. 25 Ley 37/1992)
+    total_minor: 607939
+    due_date: 2026-10-24
+  - doc_id: DOC-018
+    type: factura_emitida
+    number: F2026-0007
+    date: 2026-10-10
+    counterparty:
+      name: Teide Proyectos Sintética SL
+      tax_id: B95685426
+      country: ES
+    lines:
+      - concept: Venta de mercaderías
+        base_minor: 248196
+        tax: IVA 21 %
+        tax_minor: 52121
+    total_minor: 300317
+    due_date: 2026-11-09
+  - doc_id: DOC-019
+    type: factura_recibida
+    number: 016-2026/019
+    date: 2026-09-01
+    counterparty:
+      name: Pablo Garmendia Herrera (persona física sintética)
+      tax_id: 40953229G
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 130000
+        tax: IVA 21 %
+        tax_minor: 27300
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 24700
+    total_minor: 132600
+    due_date: 2026-09-05

@@ -19,6 +19,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: filingDeadline
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 77291022aee3f036cae65cf69aedd53c151c0fca6e0b34226f8b9f14c309865e
   generated_at: 2026-04-02T09:00:00Z

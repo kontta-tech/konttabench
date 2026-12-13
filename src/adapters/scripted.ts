@@ -21,6 +21,8 @@ export function scripted(script: Script, opts: { id?: string; onRun?: (c: Public
   return {
     id: opts.id ?? 'scripted',
     track: 'reference',
+    // A replay does not read its input: it can stand in for any modality.
+    modalities: ['text', 'pdf', 'image', 'xlsx'],
     free: true,
     describe: () => card,
     async run(c, env) {

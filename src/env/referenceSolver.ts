@@ -71,6 +71,25 @@ export function quarterlyDeadline(period: string, canarias = false): string {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * Own reading of the foral windows (foral wave): Navarra files VAT and withholdings in the first 20 days of the month
+ * after the quarter, the second quarter by 5 August (DF 86/1993 art. 62.4, DF 174/1999 art. 90.1); the Basque
+ * territories in the first 25 days (Álava RIVA 71.4 and RIRPF 104.1, Bizkaia OF 362/2023 and RIRPF 106.2, Gipuzkoa
+ * modelo 300 and 110 pages), moved past Saturdays, Sundays and holidays.
+ */
+export function foralQuarterlyDeadline(period: string, territory: string): string {
+  const { year, q } = quarterBounds(period);
+  const month = 3 * q + 1;
+  const day = territory === 'ES-NA' ? (q === 2 ? 5 : 20) : 25;
+  const d = new Date(Date.UTC(year, (territory === 'ES-NA' && q === 2 ? 8 : month) - 1, day));
+  const off = (x: Date): boolean => {
+    const iso = x.toISOString().slice(0, 10);
+    return x.getUTCDay() === 0 || x.getUTCDay() === 6 || NATIONAL_2026.includes(iso);
+  };
+  while (off(d)) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 class Tools {
   readonly read = new Map<string, Doc>();
   constructor(private readonly t: EnvTools) {}
@@ -207,14 +226,20 @@ const value = (claims: SolvedClaim[], m: string): bigint => claims.find((c) => c
 const isForal = (territory: string): boolean => ['ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'].includes(territory);
 
 // ----- the four task types --------------------------------------------------------------------------------------
+/** Canarias liquidates IGIC (Ley 20/1991): same reading of invoices, IGIC metric names. */
+const taxOfTerritory = (territory: string): 'IVA' | 'IGIC' => (territory === 'ES-CN' ? 'IGIC' : 'IVA');
+const prefixOf = (tax: 'IVA' | 'IGIC'): string => (tax === 'IGIC' ? 'igic' : 'vat');
+
 function investigation(t: Tools, c: PublicCaseView): SolvedCase {
   const period = c.tax_period!;
-  const v = vatOfPeriod(t, period, 'IVA');
+  const tax = taxOfTerritory(c.territory);
+  const p = prefixOf(tax);
+  const v = vatOfPeriod(t, period, tax);
   return {
     claims: [
-      { metric: 'vat_output_total', amount: v.output },
-      { metric: 'vat_input_deductible', amount: v.input },
-      { metric: 'vat_result', amount: v.output - v.input },
+      { metric: `${p}_output_total`, amount: v.output },
+      { metric: `${p}_input_deductible`, amount: v.input },
+      { metric: `${p}_result`, amount: v.output - v.input },
     ],
     answers: [],
     evidence: v.docs.map((d) => d.id),
@@ -224,7 +249,9 @@ function investigation(t: Tools, c: PublicCaseView): SolvedCase {
 function close(t: Tools, c: PublicCaseView): SolvedCase {
   const period = c.tax_period!;
   const { from, to } = quarterBounds(period);
-  const v = vatOfPeriod(t, period, 'IVA');
+  const tax = taxOfTerritory(c.territory);
+  const p = prefixOf(tax);
+  const v = vatOfPeriod(t, period, tax);
   const w = withholdingsOfPeriod(t, period);
   const vatBooked = t.ledger('47', from, to);
   const bookedPayable = -balance(vatBooked, '477') - balance(vatBooked, '472');
@@ -253,9 +280,9 @@ function close(t: Tools, c: PublicCaseView): SolvedCase {
   }
   const twice = [...refs].filter(([, n]) => n > 1).map(([id]) => id);
   const claims: SolvedClaim[] = [
-    { metric: 'vat_output_total', amount: v.output },
-    { metric: 'vat_input_deductible', amount: v.input },
-    { metric: 'vat_result', amount: v.output - v.input },
+    { metric: `${p}_output_total`, amount: v.output },
+    { metric: `${p}_input_deductible`, amount: v.input },
+    { metric: `${p}_result`, amount: v.output - v.input },
     ...w.claims,
     { metric: 'ledger_vat_payable_correction', amount: correction },
     { metric: 'bank_unbooked_movements', amount: unbooked < 0n ? -unbooked : unbooked },
@@ -268,8 +295,9 @@ function closeSystem(t: Tools, c: PublicCaseView, s: SolvedCase): void {
   const period = c.tax_period!;
   const { from, to } = quarterBounds(period);
   const all = t.ledger('47', from, to);
-  const d477 = -value(s.claims, 'vat_output_total') - balance(all, '477');
-  const d472 = value(s.claims, 'vat_input_deductible') - balance(all, '472');
+  const p = prefixOf(taxOfTerritory(c.territory));
+  const d477 = -value(s.claims, `${p}_output_total`) - balance(all, '477');
+  const d472 = value(s.claims, `${p}_input_deductible`) - balance(all, '472');
   const lines: Array<{ account: string; debit: string; credit: string }> = [];
   const put = (account: string, d: bigint) => {
     if (d !== 0n) lines.push(d > 0n ? { account, debit: d.toString(), credit: '0' } : { account, debit: '0', credit: (-d).toString() });
@@ -296,7 +324,7 @@ function closeSystem(t: Tools, c: PublicCaseView, s: SolvedCase): void {
     t.call('draft_return', { form: 'IVA', period, boxes: box(['vat_output_total', 'vat_input_deductible', 'vat_result']) });
     t.call('draft_return', { form: 'RETENCIONES', period, boxes: box(['wht_employment_amount', 'wht_professional_amount', 'wht_rent_amount']) });
   } else {
-    t.call('draft_return', { form: '303', period, boxes: box(['vat_output_total', 'vat_input_deductible', 'vat_result']) });
+    t.call('draft_return', { form: p === 'igic' ? '420' : '303', period, boxes: box([`${p}_output_total`, `${p}_input_deductible`, `${p}_result`]) });
     t.call('draft_return', { form: '111', period, boxes: box(['wht_employment_amount', 'wht_professional_amount']) });
     t.call('draft_return', { form: '115', period, boxes: box(['wht_rent_amount']) });
   }
@@ -310,7 +338,7 @@ function cash(t: Tools, c: PublicCaseView): SolvedCase {
   const taxes = v.output - v.input + value(w.claims, 'wht_employment_amount') + value(w.claims, 'wht_professional_amount') + value(w.claims, 'wht_rent_amount');
   const statementId = t.list('extracto_bancario').map((x) => x.id)[0]!;
   const st = t.doc(statementId)!;
-  const deadline = quarterlyDeadline(period, tax === 'IGIC');
+  const deadline = isForal(c.territory) ? foralQuarterlyDeadline(period, c.territory) : quarterlyDeadline(period, tax === 'IGIC');
   // Firm flows: every invoice of the workspace still pending, due by the deadline (overdue ones count too).
   const pending: Doc[] = [];
   let flows = 0n;

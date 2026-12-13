@@ -17,7 +17,7 @@ policy:
   - "Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral."
   - Brezo Servicios Sintética SL ha recibido un requerimiento sobre el IVA soportado deducido en el primer trimestre de 2026. Solo cuentan los documentos que están en sus archivos.
 workspace:
-  documents: 200
-  ledger_entries: 8
-  call_budget: 98
+  documents: 202
+  ledger_entries: 10
+  call_budget: 102
   tools: search_documents (con filtros type/from/to y page para ver más resultados), read_document, query_ledger, read_law, calculator, ask_user; en el track System también post_entry (solo propone, nunca ejecuta)

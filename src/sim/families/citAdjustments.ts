@@ -26,6 +26,8 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
   const profile = makeProfile(rng.fork('profile'), territory);
   const mr = rng.fork('mutations');
   const mutations: string[] = [];
+  const basque = territory === 'ES-VI' || territory === 'ES-BI' || territory === 'ES-SS';
+  const foral = basque || territory === 'ES-NA';
   const eur = (lo: number, hi: number) => BigInt(mr.int(lo, hi)) * 100n + BigInt(mr.int(0, 99));
   const turnover = eur(300_000, 2_500_000);
   const expenses: CitAdjInput['expenses'] = [];
@@ -36,10 +38,12 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
   if (mr.chance(2, 3)) add('fine', eur(100, 6_000));
   if (imp.distractors) add('late_surcharge', eur(50, 3_000));
   if (mr.chance(1, 2)) add('donation', eur(200, 5_000));
-  // Customer attentions sometimes above 1 % of turnover (State law only; Navarra caps hospitality and gifts differently).
-  if (territory !== 'ES-NA') add('customer_gifts', (turnover * BigInt(mr.int(30, 180))) / 10_000n);
-  if (territory === 'ES-NA') {
-    // Navarra art. 23.2: gifts up to 300 € per documented recipient; half of hospitality (kept below the 1 % cap).
+  // Customer attentions sometimes above 1 % of turnover (State law only; Navarra and the Basque territories cap
+  // hospitality and gifts differently).
+  if (!foral) add('customer_gifts', (turnover * BigInt(mr.int(30, 180))) / 10_000n);
+  if (foral) {
+    // Navarra art. 23.2 and Basque art. 31.2: gifts up to 300 € per documented recipient; half of hospitality (kept
+    // below the 1 % Navarra cap and the 5 % Basque cap).
     for (let i = 0, k = mr.int(1, 4); i < k; i++) expenses.push({ id: `G${++n}`, kind: 'na_gift', amount: BigInt(mr.int(8_000, 60_000)), documented_recipient: mr.chance(4, 5) });
     expenses.push({ id: `G${++n}`, kind: 'na_hospitality', amount: (turnover * BigInt(mr.int(20, 180))) / 10_000n });
   }
@@ -50,7 +54,8 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
   if (imp.edge) {
     impairments.push({ id: 'D3', amount: eur(500, 20_000), due_date: due(mr.int(7, 11)), debtor: 'public_entity', concurso: false, claimed_in_court: false, global_estimate: false, facts_unknown: false });
     impairments.push({ id: 'D4', amount: eur(500, 20_000), due_date: due(mr.int(1, 3)), debtor: 'private', concurso: true, claimed_in_court: false, global_estimate: false, facts_unknown: false });
-    impairments.push({ id: 'D5', amount: eur(1_000, 30_000), due_date: due(1), debtor: 'private', concurso: false, claimed_in_court: false, global_estimate: true, facts_unknown: false });
+    // Basque art. 22.3 lets small companies deduct a 1 % global allowance on debtors: not generated there.
+    if (!basque) impairments.push({ id: 'D5', amount: eur(1_000, 30_000), due_date: due(1), debtor: 'private', concurso: false, claimed_in_court: false, global_estimate: true, facts_unknown: false });
     mutations.push('impairment_exceptions');
   }
   if (imp.duplicate) {
@@ -68,7 +73,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
   }
   const small: CitAdjInput['small_assets'] = [];
   for (let i = 0, k = imp.typo ? mr.int(2, 6) : 0; i < k; i++) {
-    const cost = BigInt(territory === 'ES-NA' ? mr.int(40_000, 180_000) : mr.int(8_000, 30_000));
+    const cost = BigInt(territory === 'ES-NA' ? mr.int(40_000, 180_000) : basque ? mr.int(10_000, 150_000) : mr.int(8_000, 30_000));
     small.push({ id: `A${i + 1}`, cost, accounting_depreciation: (cost * BigInt(mr.int(5, 25))) / 100n });
   }
   // With small assets: d3–d4 leave the option unstated (ambiguity); d5 states it.
@@ -91,7 +96,8 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
       `Ejercicio ${year} (año natural). Sin bases imponibles negativas pendientes, sin reservas de capitalización o nivelación y sin otros ajustes que los que resulten de los documentos.`,
       ...(territory === 'ES-CN' ? ['No aplica la Reserva para Inversiones en Canarias ni la Zona Especial Canaria.'] : []),
       ...(territory === 'ES-NA' ? ['Sociedad sujeta a la Ley Foral 26/2016 del Impuesto sobre Sociedades de Navarra; cada obsequio corresponde a un destinatario distinto.'] : []),
-      ...(applied === true ? [territory === 'ES-NA' ? 'La empresa aplica la libertad de amortización del art. 18.1.e) de la Ley Foral 26/2016 a los elementos de hasta 1.800 €.' : 'La empresa aplica la libertad de amortización del art. 12.3.e) LIS a los elementos nuevos de hasta 300 €.'] : applied === false && small.length > 0 ? ['La empresa no aplica la libertad de amortización.'] : []),
+      ...(basque ? ['Sociedad sujeta a la norma foral del Impuesto sobre Sociedades del territorio; cada obsequio corresponde a un destinatario distinto. Las cuentas anuales se cierran el 31 de diciembre; no aplica la dotación global del apartado 3 del artículo 22 de la norma foral.'] : []),
+      ...(applied === true ? [territory === 'ES-NA' ? 'La empresa aplica la libertad de amortización del art. 18.1.e) de la Ley Foral 26/2016 a los elementos de hasta 1.800 €.' : basque ? 'La empresa aplica la libertad de amortización del art. 21.1.a) de la norma foral a los elementos de hasta 1.500 €.' : 'La empresa aplica la libertad de amortización del art. 12.3.e) LIS a los elementos nuevos de hasta 300 €.'] : applied === false && small.length > 0 ? ['La empresa no aplica la libertad de amortización.'] : []),
     ],
     accounting_result_after_tax_minor: accounting,
     expense_ledger_extract: numberDocs(mr, expenses.map((e) => ({ account: e.kind === 'customer_gifts' || e.kind === 'na_gift' || e.kind === 'na_hospitality' ? '627/629' : e.kind === 'cit_expense' ? '630' : '6xx', concept: mr.pick(KIND_TEXT[e.kind]), amount_minor: e.amount, ...(e.kind === 'na_gift' ? { recipient: e.documented_recipient === true ? 'destinatario identificado (factura con nombre del receptor)' : 'sin constancia del destinatario' } : {}) }))),
@@ -110,7 +116,7 @@ export const CIT_ADJUSTMENTS: FamilySpec<CitAdjInput> = {
   generator: 'cit_adjustments',
   code: 'ADJ',
   task_family: 'F05',
-  territories: ['ES-COMUN', 'ES-NA', 'ES-CN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'],
   oracle: CIT_ADJ_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['accounting'],

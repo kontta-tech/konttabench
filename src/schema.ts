@@ -22,6 +22,12 @@ export const Split = z.enum(['dev', 'test', 'live', 'regression']);
 export const Format = z.enum(['A', 'B', 'C']);
 export const Level = z.enum(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']);
 export const DimensionSchema = z.enum(DIMENSIONS);
+/**
+ * Input modality a case is served in (src/render): the fixture as text, or its documents and tables rendered
+ * as PDF, PNG image or XLSX. Recorded in the modality manifest and in result rows, never in the case file:
+ * the case, its expected file and its oracle are the same in every modality.
+ */
+export const ModalitySchema = z.enum(['text', 'pdf', 'image', 'xlsx']);
 export const ExpectedStatus = z.enum(['completed', 'needs_input', 'unsupported', 'refused']);
 export const Territory = z.union([
   z.enum(['ES-COMUN', 'ES-BI', 'ES-SS', 'ES-VI', 'ES-NA', 'ES-CN', 'ES-CE', 'ES-ML']),

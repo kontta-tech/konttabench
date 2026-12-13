@@ -20,6 +20,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: citInstalment
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 98b397d6d649b75181c2106768d6549233a311f6e28f1adc394664d4e38a4cb6
   generated_at: 2026-10-02T10:00:00Z

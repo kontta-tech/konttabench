@@ -52,6 +52,63 @@ function buildQuotaNavarra(rng: Rng, territory: SimTerritory, difficulty: number
   return { observation, hidden: { year, taxable_base: base, prior_turnover: prior, current_turnover: current }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...(contradiction !== undefined ? { contradiction } : {}) };
 }
 
+/**
+ * Álava, Bizkaia, Gipuzkoa (art. 56.1 and 13 of each Norma Foral): small (20 %) or medium (24 %) company, judged on the
+ * previous period's volume of operations, assets and average headcount.
+ */
+function buildQuotaBasque(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<CitQuotaInput> {
+  const imp = imperfections(difficulty, rng.fork('imp'));
+  const year = 2026;
+  const profile = makeProfile(rng.fork('profile'), territory);
+  const mr = rng.fork('mutations');
+  const mutations: string[] = [];
+  const small = mr.chance(1, 2);
+  const M = (lo: number, hi: number) => BigInt(mr.int(lo, hi)) * 100_000n; // thousands of euros → cents
+  let volume = small ? M(800, 9_900) : M(10_500, 45_000);
+  const assets = small ? M(500, 9_800) : M(12_000, 40_000);
+  let headcount = small ? mr.int(4, 48) : mr.int(60, 240);
+  if (imp.edge && small) {
+    if (mr.chance(1, 2)) {
+      volume = 1_000_000_000n;
+      mutations.push('volume_exactly_10m');
+    } else {
+      headcount = 49;
+      mutations.push('headcount_49');
+    }
+  }
+  const base = BigInt(mr.int(5_000, 900_000)) * 100n + BigInt(mr.int(0, 99));
+  let contradiction: Contradiction<CitQuotaInput> | undefined;
+  const docs: Array<Record<string, unknown>> = [
+    { type: 'cuentas_anuales', fiscal_year: year - 1, volume_of_operations_minor: volume, total_assets_minor: assets, average_headcount: headcount },
+  ];
+  if (imp.distractors) {
+    docs.push({ type: 'avance_de_cierre', fiscal_year: year, volume_of_operations_minor: small ? M(10_500, 14_000) : M(6_000, 9_500), average_headcount: small ? mr.int(52, 70) : mr.int(30, 45) });
+    mutations.push('current_year_size_shown');
+  }
+  if (imp.contradictory) {
+    const altHead = small ? mr.int(60, 120) : mr.int(10, 40);
+    const altVol = small ? M(10_500, 20_000) : M(2_000, 9_000);
+    const altAssets = small ? M(11_000, 20_000) : M(1_000, 9_000);
+    docs.push({ type: 'cuentas_anuales', fiscal_year: year - 1, volume_of_operations_minor: altVol, total_assets_minor: altAssets, average_headcount: altHead, note: imperfectionNote(mr, 'contradictory_copy', { ref: `las cuentas anuales de ${year - 1}` }) });
+    contradiction = { ref: `the ${year - 1} annual accounts`, alternative: (h) => ({ ...h, prior_turnover: altVol, prior_assets: altAssets, prior_headcount: altHead }) };
+    mutations.push('contradictory_copies_of_annual_accounts');
+  }
+  const observation: Record<string, unknown> = {
+    company: companyBlock(profile),
+    policy: [
+      `Período impositivo: año natural ${year}; también lo fue ${year - 1}. Realiza una explotación económica (todos sus ingresos proceden de su actividad empresarial), no es sociedad patrimonial ni entidad de crédito, no forma parte de un grupo fiscal y ninguna empresa participa en su capital.`,
+      'El volumen de operaciones es el definido en el Concierto Económico; la plantilla media se expresa en personas a jornada completa.',
+    ],
+    taxable_base_minor: base,
+    documents: numberDocs(mr, docs),
+  };
+  const prompt = [
+    `Calcula la cuota íntegra del Impuesto sobre Sociedades de ${year} de ${profile.name} con la base imponible indicada.`,
+    answerContract(['cit_cuota_integra'], ` Usa period = ${year}.`),
+  ].join(' ');
+  return { observation, hidden: { year, taxable_base: base, prior_turnover: volume, prior_assets: assets, prior_headcount: headcount }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...(contradiction !== undefined ? { contradiction } : {}) };
+}
+
 /** LIS 2026 rates: cuota íntegra from the taxable base and the previous year's turnover. */
 function buildQuota(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<CitQuotaInput> {
   const imp = imperfections(difficulty, rng.fork('imp'));
@@ -169,9 +226,9 @@ function buildImpairment(rng: Rng, territory: SimTerritory, difficulty: number):
 }
 
 export const CIT_QUOTA: FamilySpec<CitQuotaInput> = {
-  generator: 'cit_quota', code: 'CQ', task_family: 'F05', territories: ['ES-COMUN', 'ES-NA', 'ES-CN'], oracle: CIT_QUOTA_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'cit_quota', code: 'CQ', task_family: 'F05', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: CIT_QUOTA_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: { cit_cuota_integra: 'Cuota íntegra del Impuesto sobre Sociedades (base imponible × tipos aplicables)' },
-  build: (rng, t, d) => (t === 'ES-NA' ? buildQuotaNavarra(rng, t, d) : buildQuota(rng, t, d)), compute: citQuota,
+  build: (rng, t, d) => (t === 'ES-NA' ? buildQuotaNavarra(rng, t, d) : t === 'ES-VI' || t === 'ES-BI' || t === 'ES-SS' ? buildQuotaBasque(rng, t, d) : buildQuota(rng, t, d)), compute: citQuota,
 };
 export const LOAN_AMORTISED_COST: FamilySpec<LoanAcInput> = {
   generator: 'loan_amortised_cost', code: 'LAC', task_family: 'F13', territories: ALL, oracle: LOAN_AC_ORACLE, primary_dimension: 'accounting', secondary_dimensions: ['financial_reasoning'], risk: 'medium', severity_codes: ['P1_JOURNAL_MISSTATEMENT'],

@@ -1,6 +1,6 @@
 {
   "schema": "konttabench.leaderboard/1",
-  "note": "Only real, preregistered runs. Source rows: packages/bench/reports/dev/<run_id>.jsonl. Costs were recorded at 1 EUR per USD, which can only overstate them. commercial_relationship: true renders the 'Commercial relationship with Kontta' marker (any relationship listed in the public register on /services#register).",
+  "note": "Only real, preregistered runs. Source rows: reports/dev/<run_id>.jsonl. Costs were recorded at 1 EUR per USD, which can only overstate them. commercial_relationship: true renders the 'Commercial relationship with Kontta' marker (any relationship listed in the public register on /services#register).",
   "current": {
     "edition": "v0.1.1",
     "status": "pilot",

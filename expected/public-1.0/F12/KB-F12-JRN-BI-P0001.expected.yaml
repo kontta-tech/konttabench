@@ -22,5 +22,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: journalInvoices
   oracle_version: 1
-  inputs_sha256: 57774602ba58ec7d8498c37104736dcc2525e33d0e4154f8f53ee429610b8483
-  generated_at: 2026-10-08T10:00:00Z
+  inputs_sha256: cf01ab0a8b6f341fc0364352c3bd06386abd238ed1ffd6c19d8c61c396ef6eb4
+  generated_at: 2026-10-11T10:00:00Z

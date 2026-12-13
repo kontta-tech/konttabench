@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/withholding_annual
-    version: 14
+    version: 15
   seed: "1180880006835603628"
   seed_origin: public:v1.0:withholding_annual:ES-SS:1
 licence: CC-BY-4.0

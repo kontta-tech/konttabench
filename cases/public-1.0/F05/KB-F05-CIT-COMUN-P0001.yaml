@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_instalment
-    version: 14
+    version: 15
   seed: "9745108865979066601"
   seed_origin: public:v1.0:cit_instalment:ES-COMUN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Calcula el pago fraccionado del Impuesto sobre Sociedades de Tamar
 allowed_capabilities: []
 oracle:
   id: citInstalment
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

@@ -103,6 +103,6 @@ end_state:
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envQuarterClose
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 7780f258639cf7bd957eff78621317a3405d3eede1cb27dd4a0eaaf60de5de47
   generated_at: 2026-10-10T12:00:00Z

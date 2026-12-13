@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/fx_revaluation
-    version: 14
+    version: 15
   seed: "5762339483798880331"
   seed_origin: public:v1.0:fx_revaluation:ES-CN:1
 licence: CC-BY-4.0

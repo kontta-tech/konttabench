@@ -17,6 +17,8 @@ reports/internal/
 reports/dev/private/
 reports/dev/blocked/
 reports/dev/rehearsal/
+# Expert review kit output (scripts/review-kit.ts): generated per round, never committed.
+reports/review-kit/
 *.salt
 salt*.txt
 

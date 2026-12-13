@@ -51,6 +51,7 @@ const FOOT = [
   ]],
   ['Take part', 'Participar', [
     ['participate', 'Participate', 'Participar'],
+    ['review', 'Expert review', 'Revisión experta'],
     ['services', 'Services', 'Servicios'],
     ['faq', 'FAQ', 'Preguntas frecuentes'],
   ]],

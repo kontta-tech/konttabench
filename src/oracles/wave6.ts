@@ -13,8 +13,23 @@ export interface CitQuotaInput {
   prior_turnover: bigint;
   /** Net turnover of the period (Navarra: the small/micro rates need it to be at least 50 % of the base). */
   current_turnover?: bigint;
+  /** Basque territories: total assets and average headcount of the previous period (`prior_turnover` is then its volume of operations). */
+  prior_assets?: bigint;
+  prior_headcount?: number;
 }
-export const CIT_QUOTA_ORACLE = { id: 'citQuota', version: 1 } as const;
+export const CIT_QUOTA_ORACLE = { id: 'citQuota', version: 2 } as const;
+
+/** Álava, Bizkaia, Gipuzkoa (art. 56.1 and art. 13 of each Norma Foral): 20 % micro and small, 24 % otherwise. */
+function citQuotaBasque(i: CitQuotaInput, pack: RulePack): OracleResult {
+  if (i.prior_assets === undefined || i.prior_headcount === undefined) throw new Error('Basque generator states assets and headcount');
+  const ten = 1_000_000_000n;
+  if ((i.prior_turnover <= ten) !== (i.prior_assets <= ten)) throw new Error('Basque generator keeps assets and volume on the same side of 10 M €');
+  const small = i.prior_turnover <= ten && i.prior_headcount < 50;
+  if (!small && (i.prior_headcount >= 250 || i.prior_assets > 4_300_000_000n || i.prior_turnover > 5_000_000_000n)) throw new Error('Basque generator draws small and medium companies only');
+  const base = i.taxable_base > 0n ? i.taxable_base : 0n;
+  const quota = applyBp(base, small ? 2000 : pack.rules['cit.foral.rates']!.value!);
+  return { status: 'completed', claims: [{ metric: 'cit_cuota_integra', amount: quota, period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
+}
 /** Navarra (LF 26/2016 arts. 12 and 51.1.b): 19 % microenterprise, 23 % small company. */
 function citQuotaNavarra(i: CitQuotaInput): OracleResult {
   const base = i.taxable_base > 0n ? i.taxable_base : 0n;
@@ -26,6 +41,7 @@ function citQuotaNavarra(i: CitQuotaInput): OracleResult {
 
 export function citQuota(i: CitQuotaInput, pack: RulePack): OracleResult {
   if (pack.rules['cit.na.rates'] !== undefined) return citQuotaNavarra(i);
+  if (pack.rules['cit.foral.rates'] !== undefined) return citQuotaBasque(i, pack);
   if (pack.rules['cit.rates.2026'] === undefined) throw new Error(`${pack.territory}: no 2026 rates`);
   const base = i.taxable_base > 0n ? i.taxable_base : 0n;
   let quota: bigint;

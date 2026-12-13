@@ -27,7 +27,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_bad_debt
-    version: 14
+    version: 15
   seed: "17008412748828869619"
   seed_origin: public:v1.0:vat_bad_debt:ES-VI:1
 licence: CC-BY-4.0

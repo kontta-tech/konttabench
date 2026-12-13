@@ -22,6 +22,7 @@ No se ha nombrado delegado de protección de datos: no es obligatorio para este 
 | Reclamaciones de recompensa: nombre, datos de pago y fiscales | Confirmar y pagar recompensas | Ejecución de las reglas de recompensas (6.1.b); obligación legal de conservación fiscal (6.1.c) | Lo que exija la normativa tributaria |
 | Nombre que eliges para el reconocimiento público | Reconocimiento en clasificaciones y registro de cambios | Ejecución de las condiciones (6.1.b) o consentimiento cuando el reconocimiento es opcional | Mientras el reconocimiento esté publicado |
 | Correos enviados con los formularios de la web | Responderte y encauzar tu petición | Interés legítimo (6.1.f) o medidas precontractuales (6.1.b) | 90 días, salvo que pasen a formar parte de un envío |
+| Personas revisoras del programa de revisión experta: nombre, correo, institución, declaración de conflictos y valoraciones de casos | Organizar la revisión, medir el acuerdo entre revisores, corregir casos y reconocer públicamente a quien lo acepte | Interés legítimo en la calidad del benchmark (6.1.f); consentimiento para el reconocimiento público con nombre (6.1.a) | Mientras la versión revisada esté publicada y 5 años más (art. 1964.2 del Código Civil); el reconocimiento, hasta que retires el consentimiento |
 
 No esperamos datos personales dentro de las salidas y los registros: todas las empresas de KonttaBench son sintéticas. No incluyas datos personales en tu envío.
 

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_exempt_leases
-    version: 14
+    version: 15
   seed: "1494219083490400883"
   seed_origin: public:v1.0:vat_exempt_leases:ES-SS:1
 licence: CC-BY-4.0

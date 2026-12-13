@@ -1,5 +1,5 @@
 import { arrow, pageHead } from '../lib.mjs';
-import { funnel, icon, more } from '../visuals.mjs';
+import { funnel, icon, more, utcTime } from '../visuals.mjs';
 
 export default {
   slug: 'how-it-works',
@@ -8,7 +8,8 @@ export default {
     en: 'Three phases, Open, Verified and Certified; quotas that keep the queue fair; and who pays for what in a KonttaBench evaluation.',
     es: 'Tres fases, Abierta, Verificada y Certificada; cupos que mantienen la cola justa; y quién paga qué en una evaluación de KonttaBench.',
   },
-  render({ L, href }) {
+  render({ L, lang, href, data }) {
+    const cm = data.commitment;
     const step = (ic, t, s, d) => `<li><span class="tl-dot">${icon(ic)}</span><b>${t}</b><span>${s}</span>${d ? more(L, `<p>${d}</p>`) : ''}</li>`;
     return `${pageHead({
       eyebrow: L('Process', 'Proceso'),
@@ -34,6 +35,7 @@ export default {
     ${step('publish', L('Publish and reveal', 'Publicar y revelar'), L('Results, run ids and files.', 'Resultados, identificadores y ficheros.'))}
     ${step('calendar', L('Live, every quarter', 'Live, cada trimestre'), L('150 new tasks.', '150 tareas nuevas.'))}
   </ol>
+  <p class="fine mt1">${L(`Edition 1.0: the commitment is published and drand round ${cm.beacon.round} is expected on ${utcTime(cm.beacon.expected_time_utc, lang)}. <a href="${href('methodology')}#commit-reveal">The hashes and how to verify them</a>.`, `Edición 1.0: el compromiso está publicado y la ronda ${cm.beacon.round} de drand está prevista para el ${utcTime(cm.beacon.expected_time_utc, lang)}. <a href="${href('methodology')}#commit-reveal">Las huellas y cómo verificarlas</a>.`)}</p>
 </div></section>
 
 <section class="section" aria-labelledby="quotas"><div class="wrap twocol">

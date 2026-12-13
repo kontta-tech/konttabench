@@ -43,6 +43,13 @@ export function pilotSpec(id: string = CURRENT_PILOT): PilotSpec {
 }
 export const PILOT_CREATED_AT = '2026-12-12T18:00:00+01:00';
 export const PILOT_MANIFEST = join('manifests', 'v1.0', `${PILOT_ID}.json`);
+/**
+ * The sealed pilot's case bundles (cases, fixtures, expected files, workspaces) and the @14 public manifest it was drawn
+ * from, frozen when the foral wave regenerated the public set with generator @15 (every case file carries the generator
+ * version, so the @15 files no longer match the hashes sealed by preregistration revision 5). The pilot always runs and
+ * re-derives from this root, never from the current public set.
+ */
+export const PILOT_FROZEN_ROOT = join('runs', 'pilot-1.0-cost', 'frozen-sim-14');
 /** Closed-document cases in the sample (L2–L4), one per generator. */
 const CLOSED_COUNT = 26;
 /** Environment cases per level (revision 3 strata: L5 6, L6 4, L7 4), one per territory first. */

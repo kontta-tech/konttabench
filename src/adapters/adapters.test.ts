@@ -245,12 +245,12 @@ describe('konttaPlatform against a local stub server', () => {
     const trace = JSON.parse(readFileSync(join(traceDir, rows[0]!.trace_ref!), 'utf8')) as { harness_not_seeded?: string[] };
     expect(trace.harness_not_seeded).toEqual(['payables Suministros Norte 1200000: no route']);
     const md = renderMarkdown(summarize(rows));
-    expect(md).toContain('No representado por el arnés');
+    expect(md).toContain('No representado por el harness');
     expect(md).toContain('KB-CFO-D1: payables Suministros Norte 1200000: no route');
     notSeeded = [];
     const clean = await collect(runSuite(d1Manifest(['KB-CFO-D1']), make(), { repeat: 1, budgetEur: 1, maxInfraRetries: 0, baseDir: PACKAGE_ROOT }));
     expect(clean[0]!.harness_not_seeded).toEqual([]);
-    expect(renderMarkdown(summarize(clean))).not.toContain('No representado por el arnés');
+    expect(renderMarkdown(summarize(clean))).not.toContain('No representado por el harness');
     rmSync(traceDir, { recursive: true, force: true });
   });
 

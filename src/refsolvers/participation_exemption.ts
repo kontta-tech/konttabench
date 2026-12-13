@@ -12,6 +12,11 @@
  *   has wholly owned since, in the three periods following the year of incorporation.
  * - Interest income is not a dividend. A holding that cannot be read, or two records that disagree on it, leave the
  *   exemption undetermined (needs_input).
+ * Álava, Bizkaia and Gipuzkoa (art. 33 of each Norma Foral on corporate tax), own reading:
+ * - 33.1: the same holding and one-year tests (5 %, completed afterwards), foreign subsidiaries in treaty countries,
+ *   85 % business income (stated in the policy): the dividend is not integrated at all (no 5 % management reduction).
+ * - 33.2: a dividend of a Spanish-resident subsidiary that fails those tests is integrated at 50 %: half is relieved.
+ * - 33.3 a): nothing for subsidiaries taxed at a nominal rate below 10 %. Foreign dividends that fail stay taxed.
  */
 import { parse } from 'yaml';
 
@@ -50,9 +55,10 @@ export function solve(i: SolveInput): SolveOutput {
   const f = parse(i.fixtureText, { intAsBigInt: true }) as Obj;
   const year = Number(i.tax_period ?? /period = (\d{4})/.exec(i.prompt)?.[1]);
   const policy = ((f.policy as string[] | undefined) ?? []).join(' ');
+  const basque = i.territory === 'ES-VI' || i.territory === 'ES-BI' || i.territory === 'ES-SS';
   const t = /cifra de negocios de \d{4}: (\d+)(?:\.(\d{1,2}))? €/.exec(policy);
-  if (t === null) throw new Error('previous turnover not stated');
-  const turnover = BigInt(t[1]!) * 100n + BigInt((t[2] ?? '0').padEnd(2, '0'));
+  if (t === null && !basque) throw new Error('previous turnover not stated');
+  const turnover = t === null ? 0n : BigInt(t[1]!) * 100n + BigInt((t[2] ?? '0').padEnd(2, '0'));
   const docs = (f.documents as Obj[] | undefined) ?? [];
   const register = new Map<string, bigint | undefined>();
   for (const d of docs.filter((x) => x.type === 'libro_registro_de_socios')) register.set(String(d.subsidiary), percentBp(d.holding));
@@ -81,7 +87,13 @@ export function solve(i: SolveInput): SolveOutput {
     const yearDone = plusYear(sinceDate) <= payable || (sold === undefined ? true : plusYear(sinceDate) <= sold);
     const residence = String(d.residence ?? '');
     const foreignRate = /tipo nominal[^\d]*(\d+(?:[.,]\d+)?)\s*%/.exec(residence)?.[1];
-    const foreignOk = residence.trim() === 'España' || (foreignRate !== undefined && Number(foreignRate.replace(',', '.')) >= 10);
+    const spanish = residence.trim() === 'España';
+    const foreignOk = spanish || (foreignRate !== undefined && Number(foreignRate.replace(',', '.')) >= 10);
+    if (basque) {
+      if (holding >= 500n && yearDone && foreignOk) exempt += amount;
+      else if (spanish) exempt += amount - round(amount * 5000n, 10_000n);
+      continue;
+    }
     if (holding < 500n || !yearDone || !foreignOk) continue;
     const incorporatedOwn = /constituci[oó]n por la propia sociedad/i.test(since) && /100 %/.test(since);
     const incYear = Number(sinceDate.slice(0, 4));

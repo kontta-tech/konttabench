@@ -1,0 +1,25 @@
+{
+  "edition": "v1.0",
+  "generator": {
+    "id": "konttabench-sim",
+    "version": 15
+  },
+  "rules_sha256": "0e3be57efdb8172f578cba9d4e2e6d18ab8d458306a3c4bb020a10c8bcc87ca6",
+  "salt_sha256": "9e803c144444f549d96090ccd93eab742156b2172427caf14ab5826774c6d9e8",
+  "public_manifest_sha256": "a28290abccdf664f25d33d8da8a37d7b044baadfb55187a9e2853136892bcf4c",
+  "public_modalities_manifest_sha256": "662b6c5bb7eafda04e17bf4bc8fd8b0f91de3e86e78787e25035cc3b4289000e",
+  "beacon": {
+    "network": "drand mainnet (League of Entropy), beacon id 'default'",
+    "chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6819446,
+    "expected_time_utc": "2027-01-15T12:00:00Z",
+    "url": "https://api.drand.sh/public/6819446"
+  },
+  "hidden_set": {
+    "instances": 900,
+    "rule": "generate --split hidden --beacon-round 6819446 --salt-file <salt> --salt-sha256 <salt_sha256>; modalities assigned after the draw with the same seeded function as the public set"
+  },
+  "published_at_utc": "2026-12-13",
+  "publisher": "KonttaBench (Sustraiak Ventures, S.L.U.)",
+  "reveal": "The salt is revealed when edition 1.0 results are published; anyone can then re-derive the 900 hidden instances and check every manifest hash against this file."
+}

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/lease_accounting
-    version: 14
+    version: 15
   seed: "35122197680164971"
   seed_origin: public:v1.0:lease_accounting:ES-BI:1
 licence: CC-BY-4.0

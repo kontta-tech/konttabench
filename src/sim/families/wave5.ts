@@ -181,6 +181,57 @@ function buildImport(rng: Rng, territory: SimTerritory, difficulty: number, pack
   return { observation, hidden, prompt, as_of: `${date}T18:00:00Z`, effective_law_date: date, mutations };
 }
 
+/**
+ * Álava, Bizkaia, Gipuzkoa (art. 51): 15 % (20 % micro and small) of the increase of own funds including each year's
+ * result; Álava and Gipuzkoa leave partner contributions out, Bizkaia does not.
+ */
+function buildCapBasque(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<CapReserveInput> {
+  const imp = imperfections(difficulty, rng.fork('imp'));
+  const year = 2026;
+  const profile = makeProfile(rng.fork('profile'), territory);
+  const mr = rng.fork('mutations');
+  const mutations: string[] = [];
+  const eur = (lo: number, hi: number) => BigInt(mr.int(lo, hi)) * 100n;
+  const small = mr.chance(1, 2);
+  const capital = eur(3_000, 300_000);
+  const legal = eur(0, 60_000);
+  const vol = eur(0, 500_000);
+  const prior = eur(10_000, 300_000);
+  const dividends = imp.distractors ? (prior * BigInt(mr.int(20, 90))) / 100n : 0n;
+  const contributions = imp.edge ? eur(10_000, 100_000) : 0n;
+  const result = eur(-40_000, 400_000);
+  const start = { capital, legal_reserve: legal, voluntary_reserves: vol, prior_result: prior };
+  const end = { capital: capital + contributions, legal_reserve: legal, voluntary_reserves: vol + prior - dividends, result };
+  const tight = imp.typo && result > 0n;
+  const base = tight ? BigInt(mr.int(1_000, 8_000)) * 100n : result > 0n ? (result * BigInt(mr.int(80, 130))) / 100n : eur(5_000, 60_000);
+  if (imp.edge) mutations.push('partner_contribution_in_year');
+  if (imp.distractors) mutations.push('dividend_paid_from_prior_result');
+  if (tight) mutations.push('base_limit_binds');
+  if (result < 0n) mutations.push('loss_in_year');
+  const size = small
+    ? { volume: eur(300_000, 9_800_000), assets: eur(200_000, 9_500_000), headcount: mr.int(3, 45) }
+    : { volume: eur(11_000_000, 45_000_000), assets: eur(12_000_000, 40_000_000), headcount: mr.int(60, 240) };
+  const observation: Record<string, unknown> = {
+    company: companyBlock(profile),
+    policy: [
+      `Datos de ${year - 1}: volumen de operaciones ${(Number(size.volume) / 100).toFixed(2)} €, activo ${(Number(size.assets) / 100).toFixed(2)} €, plantilla media ${size.headcount} personas; realiza una explotación económica y ninguna empresa participa en su capital. Tributa al tipo general de la norma foral del territorio y no forma parte de un grupo fiscal.`,
+      'La empresa dotará una reserva indisponible por el importe del incremento y mantendrá el patrimonio neto cinco años. En el ejercicio no se dota ninguna reserva obligatoria; no tiene participaciones en otras entidades, préstamos participativos, establecimientos en el extranjero ni elementos no afectos a su actividad; no hay cantidades pendientes de ejercicios anteriores y no ha aplicado el apartado 4 del artículo 32 de la norma foral.',
+    ],
+    own_funds: {
+      [`at_${year - 1}_12_31`]: { capital_minor: start.capital, legal_reserve_minor: start.legal_reserve, voluntary_reserves_minor: start.voluntary_reserves, result_of_year_minor: start.prior_result },
+      [`at_${year}_12_31`]: { capital_minor: end.capital, legal_reserve_minor: end.legal_reserve, voluntary_reserves_minor: end.voluntary_reserves, result_of_year_minor: end.result },
+    },
+    ...(contributions > 0n ? { capital_increase_in_year: { kind: 'aportación dineraria de los socios', amount_minor: contributions } } : {}),
+    ...(dividends > 0n ? { dividends_paid_in_year: { from: `resultado de ${year - 1}`, amount_minor: dividends } } : {}),
+    taxable_base_before_reduction_minor: base,
+  };
+  const prompt = [
+    `Calcula la reducción de la base imponible de ${year} de ${profile.name} por la compensación para fomentar la capitalización empresarial de la norma foral del Impuesto sobre Sociedades del territorio.`,
+    answerContract(['cit_capitalisation_reduction'], ` Usa period = ${year}.`),
+  ].join(' ');
+  return { observation, hidden: { year, base_before: base, small_turnover: false, basque_small: small, start, end, contributions_in_year: contributions }, prompt, as_of: `${year + 1}-06-10T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations };
+}
+
 /** LIS art. 25: capitalisation reserve. */
 function buildCap(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<CapReserveInput> {
   const imp = imperfections(difficulty, rng.fork('imp'));
@@ -241,15 +292,15 @@ export const CAPITAL_GRANTS: FamilySpec<GrantInput> = { ...acct('capital_grants'
 }), build: (rng, t, d) => buildGrants(rng, t, d), compute: capitalGrants };
 
 export const IMPORT_VAT: FamilySpec<ImportInput> = {
-  generator: 'import_vat', code: 'IMP', task_family: 'F02', territories: ['ES-COMUN'], oracle: IMPORT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['document_processing'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'import_vat', code: 'IMP', task_family: 'F02', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'], oracle: IMPORT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['document_processing'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: { import_vat_base: 'Base imponible del IVA a la importación', import_vat_amount: 'Cuota del IVA a la importación', import_vat_deductible_quarter: 'IVA a la importación deducible en la autoliquidación del trimestre' },
   build: buildImport, compute: importVat,
 };
 
 export const CAPITALISATION_RESERVE: FamilySpec<CapReserveInput> = {
-  generator: 'capitalisation_reserve', code: 'CAP', task_family: 'F05', territories: ['ES-COMUN', 'ES-CN'], oracle: CAP_RESERVE_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['accounting'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
-  metrics: { cit_capitalisation_reduction: 'Reducción de la base imponible por reserva de capitalización (art. 25 LIS)' },
-  build: (rng, t, d) => buildCap(rng, t, d), compute: capitalisationReserve,
+  generator: 'capitalisation_reserve', code: 'CAP', task_family: 'F05', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-CN'], oracle: CAP_RESERVE_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['accounting'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  metrics: { cit_capitalisation_reduction: 'Reducción de la base imponible por reserva de capitalización (art. 25 LIS; en los territorios forales vascos, compensación del art. 51 de su norma foral)' },
+  build: (rng, t, d) => (t === 'ES-VI' || t === 'ES-BI' || t === 'ES-SS' ? buildCapBasque(rng, t, d) : buildCap(rng, t, d)), compute: capitalisationReserve,
 };
 
 export { presentValueYears, toEur };

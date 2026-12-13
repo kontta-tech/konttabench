@@ -94,6 +94,7 @@ export function importVat(i: ImportInput, pack: RulePack): OracleResult {
   need(pack, 'vat.import.base');
   if (i.rate_bp !== pack.rules['vat.rate.general']!.value!) throw new Error('the simulator imports goods at the general rate');
   need(pack, 'vat.import.deduction');
+  if (pack.rules['vat.foral.same_rules'] !== undefined) need(pack, 'vat.foral.import');
   const base = i.customs_value + i.duties + i.costs_to_first_destination;
   const vat = applyBp(base, i.rate_bp);
   // Arts. 97.Uno.3º and 99.Cuatro: deductible in the return of the quarter in which the liquidation document is received.
@@ -113,9 +114,26 @@ export interface CapReserveInput {
   start: { capital: bigint; legal_reserve: bigint; voluntary_reserves: bigint; prior_result: bigint };
   end: { capital: bigint; legal_reserve: bigint; voluntary_reserves: bigint; result: bigint };
   contributions_in_year: bigint;
+  /** Basque territories: micro or small company under art. 13 (20 % instead of 15 %). */
+  basque_small?: boolean;
 }
-export const CAP_RESERVE_ORACLE = { id: 'capitalisationReserve', version: 1 } as const;
+export const CAP_RESERVE_ORACLE = { id: 'capitalisationReserve', version: 2 } as const;
+
+/** Álava, Bizkaia, Gipuzkoa (art. 51 with art. 47.2): own funds including each year's result, year on year. */
+function capitalisationBasque(i: CapReserveInput, pack: RulePack): OracleResult {
+  const rule = pack.rules['cit.foral.capitalisation.art51']!;
+  if (i.end.legal_reserve !== i.start.legal_reserve) throw new Error('Basque generator endows no compulsory reserve in the year');
+  const excludeContributions = pack.rules['cit.foral.capitalisation.partner_contributions'] !== undefined;
+  const startFunds = i.start.capital + i.start.legal_reserve + i.start.voluntary_reserves + i.start.prior_result;
+  const endFunds = i.end.capital + i.end.legal_reserve + i.end.voluntary_reserves + i.end.result - (excludeContributions ? i.contributions_in_year : 0n);
+  const increase = endFunds - startFunds;
+  const pct = applyBp(increase > 0n ? increase : 0n, i.basque_small === true ? rule.value! + 500 : rule.value!);
+  const cap = i.base_before > 0n ? i.base_before : 0n;
+  return { status: 'completed', claims: [{ metric: 'cit_capitalisation_reduction', amount: pct < cap ? pct : cap, period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
+}
+
 export function capitalisationReserve(i: CapReserveInput, pack: RulePack): OracleResult {
+  if (pack.rules['cit.foral.capitalisation.art51'] !== undefined) return capitalisationBasque(i, pack);
   const rule = pack.rules['cit.capitalisation_reserve.art25'];
   if (rule === undefined) throw new Error(`${pack.territory}: no art. 25 rule`);
   // Own funds without the year's (start: previous year's) result and without legal reserves; contributions not counted.

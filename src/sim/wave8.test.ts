@@ -61,7 +61,7 @@ describe('normative research bank', () => {
         expect(rule!.verified, item.id).toContain(item.evidence);
         expect(rule!.verified + rule!.citations.map((c) => c.source).join(' '), item.id).toContain(item.citation.split(':')[1]!.split('.')[0]!);
       }
-      expect(/^[A-Z]+:[0-9]/.test(item.citation), item.id).toBe(true);
+      expect(/^[A-Z]+(-[A-Z]+)?:[0-9]/.test(item.citation), item.id).toBe(true);
     }
   });
   it('answers with the citation and the value', () => {
@@ -91,7 +91,8 @@ describe('foral extensions', () => {
     const d = { amount: 10_000_000n, holding_bp: 1000, months_held: 24, completes_year: true, foreign: false, foreign_nominal_rate_bp: 0, incorporated: 2000, wholly_owned_since_incorporation: false };
     expect(amounts(participationExemption({ year: 2026, prior_turnover: 1n, holding_unknown: false, dividends: [d] }, na)).cit_dividend_exemption).toBe(9_500_000n);
     expect(amounts(relatedParty({ year: 2026, holding_bp: 2500, direction: 'sale_to_partner', agreed: 100n, market: 200n, market_unknown: false }, na))).toEqual({ cit_related_party_adjustment: 100n, cit_related_party_deemed_dividend: 25n });
-    expect(() => relatedParty({ year: 2026, holding_bp: 2500, direction: 'sale_to_partner', agreed: 100n, market: 200n, market_unknown: false }, rulePack('ES-VI'))).toThrow();
+    // Álava follows its own arts. 42 and 45.2 a) since the foral wave (2026-12-13): same adjustment.
+    expect(relatedParty({ year: 2026, holding_bp: 2500, direction: 'sale_to_partner', agreed: 100n, market: 200n, market_unknown: false }, rulePack('ES-VI')).claims[0]!.amount).toBe(100n);
   });
 });
 

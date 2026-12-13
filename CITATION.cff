@@ -3,8 +3,8 @@ message: If you use KonttaBench, please cite it as below.
 title: 'KonttaBench: Measuring AI Systems on Accounting and Tax Work'
 authors:
   - name: KonttaBench contributors
-version: 1.0.1
-date-released: 2026-12-12
+version: 1.1.0
+date-released: 2026-12-13
 license: Apache-2.0
 url: https://konttabench.org
 repository-code: https://github.com/kontta-tech/konttabench

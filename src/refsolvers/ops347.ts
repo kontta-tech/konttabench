@@ -11,7 +11,7 @@
 import { cents, readFixture } from './common';
 import type { Obj, SolverInput, SolverOutput } from './common';
 
-const THRESHOLD = 300_506n; // 3.005,06 €, RD 1065/2007 art. 33.1
+const THRESHOLD = 300_506n; // 3.005,06 €, RD 1065/2007 art. 33.1 (Gipuzkoa DF 47/2013 art. 41.1, Navarra DF 69/2010 art. 3.1, Álava DF 21/2009 art. 3.1)
 
 /** Spanish CIF check digit (Orden EHA/451/2008 algorithm: sum of even digits + doubled odd digits). */
 function validCif(id: string): boolean {
@@ -57,7 +57,7 @@ function rows(list: unknown, year: number): Row[] {
 function keyer(all: Row[]): (r: Row) => string | undefined {
   const byName = new Map<string, string>();
   for (const r of all) if (validCif(r.taxId)) byName.set(r.name, r.taxId);
-  return (r) => (validCif(r.taxId) ? r.taxId : byName.get(r.name) ?? (r.name !== '' && r.total !== undefined && /[a-z]/i.test(r.name) && !/n\/d|ilegible|borros/i.test(r.name) ? `name:${r.name}` : undefined));
+  return (r) => (validCif(r.taxId) ? r.taxId : byName.get(r.name) ?? (r.name !== '' && r.total !== undefined && /[a-z]/i.test(r.name) && !/n\/d|legible|borros/i.test(r.name) ? `name:${r.name}` : undefined));
 }
 
 function declared(rs: Row[], key: (r: Row) => string | undefined, extra?: { row: Row; to: string }): bigint {

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/capitalisation_reserve
-    version: 14
+    version: 15
   seed: "15310976095030706376"
   seed_origin: public:v1.0:capitalisation_reserve:ES-COMUN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Calcula la reducción por reserva de capitalización (art. 25 LIS)
 allowed_capabilities: []
 oracle:
   id: capitalisationReserve
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

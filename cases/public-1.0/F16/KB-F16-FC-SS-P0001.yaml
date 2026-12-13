@@ -29,7 +29,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cash_forecast
-    version: 14
+    version: 15
   seed: "3940340698264234861"
   seed_origin: public:v1.0:cash_forecast:ES-SS:1
 licence: CC-BY-4.0

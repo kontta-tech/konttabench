@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/equity_changes
-    version: 14
+    version: 15
   seed: "4675054409084877198"
   seed_origin: public:v1.0:equity_changes:ES-COMUN:1
 licence: CC-BY-4.0

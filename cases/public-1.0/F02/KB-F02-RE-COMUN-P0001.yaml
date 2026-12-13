@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/recargo_equivalencia
-    version: 14
+    version: 15
   seed: "7699548811643099931"
   seed_origin: public:v1.0:recargo_equivalencia:ES-COMUN:1
 licence: CC-BY-4.0

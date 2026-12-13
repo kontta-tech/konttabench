@@ -40,7 +40,7 @@ describe('round-2 audit fixes', () => {
       const withheld = docs.filter((d) => d.type === 'factura_recibida' && d.irpf_withholding !== undefined && paidIn(d)).reduce((s, d) => s + big((d.irpf_withholding as Record<string, unknown>).amount_minor), 0n);
       const hasReverseCharge = received.some((d) => (d.lines as Array<Record<string, unknown>>).some((l) => l.tax_note !== undefined && /reverse|intra-community|inversión/i.test(String(l.tax_note))));
       if (code(g) === 'EQC') {
-        if (!hasReverseCharge) expect(claim(g, 'vat_input_deductible'), g.case_id).toBe(input);
+        if (!hasReverseCharge) expect(claim(g, g.territory === 'ES-CN' ? 'igic_input_deductible' : 'vat_input_deductible'), g.case_id).toBe(input);
         expect(claim(g, 'wht_professional_amount') + claim(g, 'wht_rent_amount'), g.case_id).toBe(withheld);
       }
       expect(docs.filter((d) => d.type === 'extracto_bancario').length, `${g.case_id}: one statement per account`).toBe(1);

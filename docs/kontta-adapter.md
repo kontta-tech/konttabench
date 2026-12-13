@@ -14,7 +14,7 @@ says how its product is connected to the bench.
   maps to `unsupported`; 5xx is the product failing and is scored as a fail, never retried; transport errors,
   401, 402, 429 and seeding errors are infrastructure errors.
 - **What could not be represented.** Any part of a fixture the harness could not seed is reported per row
-  (`harness_not_seeded`), in the trace and in the report section «No representado por el arnés».
+  (`harness_not_seeded`), in the trace and in the report section «No representado por el harness».
 
 The adapter's tests use a stub server, so `npm test` runs without the Kontta harness. Other product teams can follow
 the same pattern: write an adapter that speaks to your system over HTTP and submit it with the run.

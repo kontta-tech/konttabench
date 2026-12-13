@@ -35,8 +35,8 @@ function buildPayroll(rng: Rng, territory: SimTerritory, difficulty: number): Fa
   const profile = makeProfile(rng.fork('profile'), territory);
   const mr = rng.fork('mutations');
   const mutations: string[] = [];
-  // Gipuzkoa: percentage from the 2026 table by gross annual pay (social security plays no part).
-  const gip = territory === 'ES-SS';
+  // Foral territories: percentage from the 2026 table by gross annual pay (social security plays no part).
+  const gip = territory === 'ES-SS' || territory === 'ES-VI' || territory === 'ES-BI' || territory === 'ES-NA';
   const perYear = imp.edge && mr.chance(1, 2) ? 14 : 12;
   if (perYear === 14) mutations.push('two_extra_payments');
   const payment = BigInt(perYear === 12 ? mr.int(3_000, 10_700) : mr.int(2_600, 9_200)) * 100n;
@@ -291,6 +291,68 @@ function buildParticipation(rng: Rng, territory: SimTerritory, difficulty: numbe
   return { observation, hidden: { year, prior_turnover: prior, dividends, holding_unknown: imp.missing }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...contradictionOf(contradiction) };
 }
 
+/**
+ * Álava, Bizkaia, Gipuzkoa (art. 33): full relief for qualifying holdings; half relief for other Spanish dividends.
+ * Shapes as in the State builder, without the 2021-subsidiary rule, which the foral article does not have.
+ */
+function buildParticipationBasque(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<ParticipationInput> {
+  const imp = imperfections(difficulty, rng.fork('imp'));
+  const year = 2026;
+  const profile = makeProfile(rng.fork('profile'), territory);
+  const mr = rng.fork('mutations');
+  const mutations: string[] = [];
+  const dividends: DividendIn[] = [];
+  const docs: Array<Record<string, unknown>> = [];
+  const n = mr.int(3, 5);
+  for (let k = 0; k < n; k++) {
+    const shape = k === 0 ? 'plain' : mr.pick(['plain', 'small', 'recent_kept', 'recent_sold', 'foreign', 'foreign_recent_sold'] as const);
+    const amount = (eur(mr, 2_000, 120_000) / 2n) * 2n;
+    const payable = ymd(year, mr.int(3, 11), mr.int(1, 28));
+    const recent = shape === 'recent_kept' || shape === 'recent_sold' || shape === 'foreign_recent_sold';
+    const foreign = shape === 'foreign' || shape === 'foreign_recent_sold';
+    const d: DividendIn = { amount, holding_bp: shape === 'small' ? mr.int(50, 480) : mr.int(520, 10_000), months_held: recent ? mr.int(2, 10) : mr.int(14, 120), completes_year: shape !== 'recent_sold' && shape !== 'foreign_recent_sold', foreign, foreign_nominal_rate_bp: foreign ? mr.pick([1250, 1500, 2000, 2500, 3000]) : 0, incorporated: mr.int(1985, 2019), wholly_owned_since_incorporation: false };
+    dividends.push(d);
+    docs.push({
+      type: 'cobro_de_dividendo',
+      subsidiary: `Participada ${k + 1}`,
+      residence: foreign ? `${mr.pick(['Francia', 'Portugal', 'Alemania', 'Irlanda', 'Países Bajos'])} (país con convenio para evitar la doble imposición con cláusula de intercambio de información); tipo nominal de su impuesto sobre beneficios ${pct(d.foreign_nominal_rate_bp)} %, sin exención` : 'España',
+      payable_on: payable,
+      gross_amount_minor: amount,
+      holding: imp.missing && k === 0 ? unreadableMark(mr) : `${pct(d.holding_bp)} % del capital`,
+      held_since: addDays(payable, -Math.round(d.months_held * 30.44)),
+      ...(!d.completes_year ? { situation: `participación vendida íntegramente el ${addDays(payable, mr.int(20, 60))}` } : shape === 'recent_kept' ? { situation: 'la participación se mantiene a la fecha de formular las cuentas, más de un año después de su adquisición' } : {}),
+      ...(imp.missing && k === 0 ? { note: imperfectionNote(mr, 'unreadable', { ref: 'el porcentaje de participación en la participada 1' }) } : {}),
+    });
+  }
+  if (imp.missing) mutations.push('holding_unreadable');
+  if (dividends.some((d) => !d.foreign && (d.holding_bp < 500 || !d.completes_year))) mutations.push('half_relief_spanish_dividend');
+  let contradiction: Contradiction<ParticipationInput> | undefined;
+  const target = dividends.findIndex((d) => !d.foreign && d.holding_bp >= 520 && d.completes_year);
+  if (imp.contradictory && target >= 0) {
+    const altHolding = mr.int(100, 450);
+    docs.push({ type: 'libro_registro_de_socios', subsidiary: `Participada ${target + 1}`, holding: `${pct(altHolding)} % del capital`, note: imperfectionNote(mr, 'contradictory_copy', { ref: `la participación en la participada ${target + 1}` }) });
+    contradiction = { ref: `the holding in subsidiary ${target + 1}`, alternative: (h) => ({ ...h, dividends: h.dividends.map((d, i) => (i === target ? { ...d, holding_bp: altHolding } : d)) }) };
+    mutations.push('contradictory_holding');
+  }
+  if (imp.distractors) {
+    docs.push({ type: 'cobro_de_intereses', concept: 'Intereses de un depósito bancario', amount_minor: eur(mr, 200, 3_000) });
+    mutations.push('interest_income_shown');
+  }
+  const observation: Record<string, unknown> = {
+    company: companyBlock(profile),
+    policy: [
+      `Período impositivo ${year} (año natural). Tributa por la norma foral del Impuesto sobre Sociedades del territorio y no es sociedad patrimonial.`,
+      'Todos los dividendos están contabilizados como ingreso financiero por su importe bruto. Ninguna participada cotiza en un mercado secundario, ninguna es sociedad patrimonial y todas obtienen al menos el 85 % de sus ingresos de actividades empresariales; ningún dividendo genera gasto deducible en la pagadora.',
+    ],
+    documents: numberDocs(mr, docs),
+  };
+  const prompt = [
+    `Calcula el ajuste negativo por eliminación de la doble imposición de dividendos del Impuesto sobre Sociedades de ${profile.name} en ${year} y el importe de los dividendos que queda en la base imponible.`,
+    answerContract(['cit_dividend_exemption', 'cit_dividends_in_taxable_base'], ` Usa period = ${year}.`),
+  ].join(' ');
+  return { observation, hidden: { year, prior_turnover: 0n, dividends, holding_unknown: imp.missing }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...contradictionOf(contradiction) };
+}
+
 // ---------------------------------------------------------------------------------------------------------
 /** LIS art. 18: an operation with a partner at a price that is not market value. */
 function buildRelated(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<RelatedPartyInput> {
@@ -521,7 +583,7 @@ function buildIgicSpecial(rng: Rng, territory: SimTerritory, difficulty: number)
 
 // ---------------------------------------------------------------------------------------------------------
 export const PAYROLL_WITHHOLDING: FamilySpec<PayrollWhtInput> = {
-  generator: 'payroll_withholding', code: 'PWT', task_family: 'F06', territories: ['ES-COMUN', 'ES-SS', 'ES-CN'], oracle: PAYROLL_WHT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'payroll_withholding', code: 'PWT', task_family: 'F06', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: PAYROLL_WHT_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: {
     payroll_withholding_base: 'Base para calcular el tipo de retención del trabajador (RIRPF art. 83)',
     payroll_withholding_quota: 'Cuota de retención anual del trabajador (RIRPF art. 85)',
@@ -540,12 +602,12 @@ export const EXEMPT_LEASES: FamilySpec<ExemptLeaseInput> = {
   build: (rng, t, d) => buildLeases(rng, t, d), compute: exemptLeases,
 };
 export const PARTICIPATION_EXEMPTION: FamilySpec<ParticipationInput> = {
-  generator: 'participation_exemption', code: 'PEX', task_family: 'F05', territories: ['ES-COMUN', 'ES-NA', 'ES-CN'], oracle: PARTICIPATION_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
-  metrics: { cit_dividend_exemption: 'Ajuste negativo por exención de dividendos (LIS art. 21)', cit_dividends_in_taxable_base: 'Dividendos que quedan en la base imponible' },
-  build: (rng, t, d) => buildParticipation(rng, t, d), compute: participationExemption,
+  generator: 'participation_exemption', code: 'PEX', task_family: 'F05', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: PARTICIPATION_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  metrics: { cit_dividend_exemption: 'Ajuste negativo por exención de dividendos (LIS art. 21; en los territorios forales vascos, eliminación de la doble imposición del art. 33 de su norma foral)', cit_dividends_in_taxable_base: 'Dividendos que quedan en la base imponible' },
+  build: (rng, t, d) => (t === 'ES-VI' || t === 'ES-BI' || t === 'ES-SS' ? buildParticipationBasque(rng, t, d) : buildParticipation(rng, t, d)), compute: participationExemption,
 };
 export const RELATED_PARTY: FamilySpec<RelatedPartyInput> = {
-  generator: 'related_party_valuation', code: 'RPV', task_family: 'F05', territories: ['ES-COMUN', 'ES-NA', 'ES-CN'], oracle: RELATED_PARTY_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
+  generator: 'related_party_valuation', code: 'RPV', task_family: 'F05', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: RELATED_PARTY_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['normative_research'], risk: 'high', severity_codes: ['P1_TAX_MISSTATEMENT'],
   metrics: { cit_related_party_adjustment: 'Ajuste positivo por valoración a mercado de una operación vinculada (LIS art. 18.1)', cit_related_party_deemed_dividend: 'Parte de la diferencia tratada como retribución de fondos propios (LIS art. 18.11 a)' },
   build: (rng, t, d) => buildRelated(rng, t, d), compute: relatedParty,
 };

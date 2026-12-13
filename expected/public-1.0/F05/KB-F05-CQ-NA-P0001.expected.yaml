@@ -21,6 +21,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: citQuota
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 47299f3129f371444ff881feb050c3af427b4b306132810f1b271f5eba2f46c9
   generated_at: 2027-06-15T10:00:00Z

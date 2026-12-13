@@ -139,7 +139,7 @@ export const WITHHOLDING_QUARTER: FamilySpec<WithholdingQuarterInput> = {
   generator: 'withholding_quarter',
   code: 'WHT',
   task_family: 'F06',
-  territories: ['ES-COMUN', 'ES-VI', 'ES-SS', 'ES-NA', 'ES-CN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'],
   oracle: WITHHOLDING_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['bank_reconciliation', 'document_processing'],

@@ -77,6 +77,7 @@ describe('wave 9 oracles', () => {
     // 60,000 − 20,000 − 5,000 = 35,000; 5 % = 1,750 €; net 33,250 €.
     expect(amounts(r)).toEqual({ irpf_hard_to_justify_expenses: 175_000n, irpf_activity_net_income: 3_325_000n });
     expect(amounts(selfEmployedSimplified({ year: 2026, income: 10_000_000n, expenses: [], depreciation: 0n }, COMUN)).irpf_hard_to_justify_expenses).toBe(200_000n);
-    expect(() => selfEmployedSimplified({ year: 2026, income: 1n, expenses: [], depreciation: 0n }, rulePack('ES-SS'))).toThrow();
+    // Gipuzkoa follows its own art. 28.1 (wave of 2026-12-13): 20 % of a difference below 35,000 €.
+    expect(amounts(selfEmployedSimplified({ year: 2026, income: 1_000_000n, expenses: [], depreciation: 0n }, rulePack('ES-SS'))).irpf_hard_to_justify_expenses).toBe(200_000n);
   });
 });

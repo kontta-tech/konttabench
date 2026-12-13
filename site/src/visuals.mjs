@@ -405,3 +405,42 @@ export function toolEnv(L) {
   <figcaption id="tenv-cap" class="sr-only">${L('The tool environment: a sealed workspace reached through search, ledger, law, calculator and ask-user tools; on the System track, draft tools that only propose; every call logged into a trace that is scored.', 'El entorno de herramientas: un espacio de trabajo sellado al que se llega con herramientas de búsqueda, libro, norma, calculadora y pregunta al usuario; en la clasificación Sistema, herramientas de borrador que solo proponen; cada llamada se registra en una traza que se puntúa.')}</figcaption>
 </figure>`;
 }
+
+// ---------- Edition commitment (from manifests/v1.0/commitment.json) ----------
+export function utcTime(iso, lang) {
+  const d = new Date(iso);
+  const day = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+  return `${day}, ${d.toISOString().slice(11, 16)} UTC`;
+}
+export function commitmentCard(L, lang, c) {
+  const b = c.beacon;
+  const row = (id, k, v, note) => `<div><dt>${k}</dt><dd><div class="cite hashv"><pre id="${id}">${esc(v)}</pre><button class="copy" type="button" data-copy="${id}" hidden>${L('Copy', 'Copiar')}</button></div>${note ? `<p class="fine">${note}</p>` : ''}</dd></div>`;
+  return `<figure class="commit mt2" aria-labelledby="commit-cap">
+  <h3 id="commit-cap">${L('Edition 1.0 commitment', 'Compromiso de la edición 1.0')}</h3>
+  <p class="muted">${L(`Published on ${utcTime(`${c.published_at_utc}T00:00:00Z`, lang).replace(/, 00:00 UTC$/, '')}, before the hidden set exists. Generator <code>${esc(c.generator.id)}@${c.generator.version}</code>.`, `Publicado el ${utcTime(`${c.published_at_utc}T00:00:00Z`, lang).replace(/, 00:00 UTC$/, '')}, antes de que exista el conjunto oculto. Generador <code>${esc(c.generator.id)}@${c.generator.version}</code>.`)}</p>
+  <dl class="rows hashes">
+    ${row('c-salt', L('Salt (sha256)', 'Sal (sha256)'), c.salt_sha256, L('The salt itself stays secret until the results are published.', 'La sal en sí sigue en secreto hasta que se publiquen los resultados.'))}
+    ${row('c-rules', L('Rules (sha256)', 'Reglas (sha256)'), c.rules_sha256, L('Canonical JSON of every territory’s rule pack.', 'JSON canónico de los paquetes de reglas de todos los territorios.'))}
+    ${row('c-public', L('Public manifest (sha256)', 'Manifest público (sha256)'), c.public_manifest_sha256)}
+    ${row('c-modal', L('Modality manifest (sha256)', 'Manifest de modalidades (sha256)'), c.public_modalities_manifest_sha256)}
+    ${row('c-chain', L('drand chain hash', 'Hash de la cadena drand'), b.chain_hash, esc(b.network))}
+    <div><dt>${L('drand round', 'Ronda de drand')}</dt><dd><p><a href="${esc(b.url)}" rel="noopener"><code>${b.round}</code></a> · ${L('expected', 'prevista')} <time datetime="${esc(b.expected_time_utc)}">${utcTime(b.expected_time_utc, lang)}</time></p><p class="fine">${L('Nobody, Kontta included, can know its randomness before then.', 'Nadie, tampoco Kontta, puede conocer su aleatoriedad antes de esa hora.')}</p></dd></div>
+    <div><dt>${L('Hidden set', 'Conjunto oculto')}</dt><dd>${L(`${fmt(c.hidden_set.instances, lang)} instances, drawn from that round and the salt.`, `${fmt(c.hidden_set.instances, lang)} instancias, sorteadas con esa ronda y la sal.`)}</dd></div>
+  </dl>
+  <figcaption class="fine">${L('Read by the site build from the bench’s commitment file, unchanged.', 'Leído por la compilación de la web del fichero de compromiso del bench, sin cambios.')} <a href="/data/commitment.json">commitment.json</a></figcaption>
+</figure>`;
+}
+
+// ---------- Input modalities (from manifests/v1.0/public.modalities.json) ----------
+export const MODALITY_NAMES = {
+  text: ['Text', 'Texto'], pdf: ['Native PDF', 'PDF nativo'], image: ['Scanned or photographed image', 'Imagen escaneada o fotografiada'], xlsx: ['Messy spreadsheet (XLSX)', 'Hoja de cálculo desordenada (XLSX)'],
+};
+export function modalityMix(L, lang, m) {
+  const i = lang === 'es' ? 1 : 0;
+  const rows = Object.entries(m.counts);
+  return `<figure class="rob mt2">
+  <h3>${L('How the public 1.0 set is served', 'Cómo se sirve el conjunto público 1.0')}</h3>
+  <ul class="hbars">${rows.map(([k, v]) => `<li><span>${MODALITY_NAMES[k][i]}</span><span class="hb"><i style="width:${(v / m.total) * 100}%"></i></span><span class="num">${v}</span></li>`).join('')}</ul>
+  <figcaption class="fine">${L(`Public tasks per modality, out of ${m.total}; ${m.text_only} of the text tasks can only be text. Renderer ${esc(m.renderer)}, from the modality manifest.`, `Tareas públicas por modalidad, sobre ${m.total}; ${m.text_only} de las de texto solo pueden ser texto. Renderizador ${esc(m.renderer)}, del manifest de modalidades.`)}</figcaption>
+</figure>`;
+}

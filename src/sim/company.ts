@@ -6,7 +6,7 @@ import type { RulePack } from './rules/types';
 import type { Asset, CompanyProfile, CompanyYear, Invoice, InvoiceLine, Loan, LoanInstalment, Party, PartyRole, PayrollMonth, Prepayment, SimTerritory, TaxKey } from './types';
 
 /** Generator version: bump whenever any draw or rule changes (every instance changes with it). */
-export const SIM_GENERATOR = { id: 'konttabench-sim', version: 14 } as const;
+export const SIM_GENERATOR = { id: 'konttabench-sim', version: 15 } as const;
 
 export interface YearOptions {
   /** Intra-EU customers and suppliers (never in Canarias). */

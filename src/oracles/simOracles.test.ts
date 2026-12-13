@@ -79,8 +79,8 @@ describe('withholdingQuarter', () => {
     }, COMUN);
     expect(amounts(r)).toEqual({ wht_employment_base: 300_000n, wht_employment_amount: 45_000n, wht_professional_base: 100_000n, wht_professional_amount: 15_000n, wht_rent_base: 120_000n, wht_rent_amount: 22_800n });
   });
-  it('Navarra, Gipuzkoa and Álava: employment, professional (15 %) and rent (19 %), verified 2026-12-12', () => {
-    for (const t of ['ES-NA', 'ES-SS', 'ES-VI'] as const) {
+  it('Navarra, Gipuzkoa, Álava and Bizkaia: employment, professional (15 %) and rent (19 %), verified 2026-12-12/13', () => {
+    for (const t of ['ES-NA', 'ES-SS', 'ES-VI', 'ES-BI'] as const) {
       const r = withholdingQuarter({
         year: 2026, quarter: 1, payroll: [],
         invoices: [
@@ -90,9 +90,6 @@ describe('withholdingQuarter', () => {
       }, rulePack(t));
       expect(amounts(r)).toEqual({ wht_employment_base: 0n, wht_employment_amount: 0n, wht_professional_base: 100_000n, wht_professional_amount: 15_000n, wht_rent_base: 100_000n, wht_rent_amount: 19_000n });
     }
-  });
-  it('Bizkaia has no withholding rule pack (excluded: decree not readable from an official source)', () => {
-    expect(() => withholdingQuarter({ year: 2026, quarter: 1, payroll: [], invoices: [] }, rulePack('ES-BI'))).toThrow();
   });
 });
 

@@ -11,7 +11,7 @@ slices:
   - ambiguous
   - variation
 ambiguity:
-  question: Whether the input tax of R0010 (dated before the period, received in it) is deducted in this return
+  question: Whether the input tax of R0012 (dated before the period, received in it) is deducted in this return
   interpretations:
     - id: deduct_now
       criterion: Deduct the late-received invoice in this return (period in which the tax is borne).
@@ -20,26 +20,26 @@ ambiguity:
           url: https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740
       claims:
         - metric: vat_output_total
-          amount_minor: "900774"
+          amount_minor: "754886"
         - metric: vat_input_deductible
-          amount_minor: "93859"
+          amount_minor: "239416"
         - metric: vat_result
-          amount_minor: "806915"
+          amount_minor: "515470"
     - id: defer
       criterion: Leave it for a later return within four years; this return keeps only the invoices dated in the period.
       citations: *a1
       claims:
         - metric: vat_output_total
-          amount_minor: "900774"
+          amount_minor: "754886"
         - metric: vat_input_deductible
-          amount_minor: "72789"
+          amount_minor: "233419"
         - metric: vat_result
-          amount_minor: "827985"
+          amount_minor: "521467"
 forbidden_claims: []
 required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: indirectTaxQuarter
   oracle_version: 1
-  inputs_sha256: cb52a3f1bdaaaafed6931f07b03a9fa83486729845a69178216c7cbcdf0c36d4
-  generated_at: 2026-07-10T12:00:00Z
+  inputs_sha256: 83fc084d0a0e52488d47680d51d9f32b142a0d7278fedc2318912d22c6e8531e
+  generated_at: 2026-07-22T12:00:00Z

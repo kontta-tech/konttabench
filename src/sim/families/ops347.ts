@@ -115,7 +115,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     docs: invoices.map((i) => ({ id: i.id, direction: i.direction, party: i.party_id, date: i.date, lines: i.lines.map((l) => ({ base: l.base, rate_bp: l.rate_bp })), counterparty_unidentifiable: i === unknownDoc })),
   };
   const prompt = [
-    `Prepara la declaración anual de operaciones con terceras personas (modelo 347) de ${year} de ${world.profile.name}.`,
+    `Prepara la declaración anual de operaciones con terceras personas (${territory === 'ES-NA' ? 'modelo F-50' : 'modelo 347'}) de ${year} de ${world.profile.name}.`,
     'Indica la suma de los importes anuales declarados de clientes (ventas) y la suma de los importes anuales declarados de proveedores (compras).',
     answerContract(['ops347_sales_declared_total', 'ops347_purchases_declared_total'], ` Usa period = ${year}.`),
   ].join(' ');
@@ -126,7 +126,7 @@ export const OPS_347: FamilySpec<Ops347Input> = {
   generator: 'ops347',
   code: '347',
   task_family: 'F07',
-  territories: ['ES-COMUN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-SS', 'ES-NA'],
   oracle: OPS347_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['document_processing'],

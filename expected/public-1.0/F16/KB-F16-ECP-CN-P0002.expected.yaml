@@ -36,6 +36,6 @@ required_evidence:
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envCashPlanning
-  oracle_version: 2
+  oracle_version: 3
   inputs_sha256: 8095365246421737620d1faa0134a125d306475d191cd4737399b44d1ea38f1c
   generated_at: 2026-10-03T09:00:00Z

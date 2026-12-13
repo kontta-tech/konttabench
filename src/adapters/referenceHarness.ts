@@ -12,6 +12,8 @@ import type { Candidate, CandidateCard, CandidateOutput, PublicCaseView, Sandbox
 import { InfraError } from '../types';
 import { BASELINE_SYSTEM_PROMPT, wrapModelJson } from './baselineLlm';
 import type { FetchLike } from './openrouter';
+import type { ContentPart } from './multimodal';
+import { contentChars, userContent } from './multimodal';
 
 export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
@@ -56,14 +58,14 @@ export interface ReferenceOptions {
 
 interface Message {
   role: 'system' | 'user' | 'assistant' | 'tool';
-  content: string | null;
+  content: string | ContentPart[] | null;
   tool_calls?: Array<{ id: string; type: 'function'; function: { name: string; arguments: string } }>;
   tool_call_id?: string;
 }
 
 /** Rough token estimate (Spanish text, JSON): characters / 3.2. Used only for budget guards and projections. */
 export const estimateTokens = (chars: number): number => Math.ceil(chars / 3.2);
-const messagesChars = (m: readonly Message[]): number => m.reduce((s, x) => s + (x.content?.length ?? 0) + JSON.stringify(x.tool_calls ?? []).length, 0);
+const messagesChars = (m: readonly Message[]): number => m.reduce((s, x) => s + contentChars(x.content) + JSON.stringify(x.tool_calls ?? []).length, 0);
 
 export function referenceHarness(o: ReferenceOptions): Candidate {
   const model = o.model.replace(/^openrouter\//, '');
@@ -85,6 +87,7 @@ export function referenceHarness(o: ReferenceOptions): Candidate {
   return {
     id: `reference:${o.track}:${model}`,
     track: o.track,
+    modalities: ['text', 'pdf', 'image', 'xlsx'],
     describe: () => card,
     async run(c: PublicCaseView, env: SandboxEnv): Promise<CandidateOutput> {
       if (o.key === undefined || o.key === '') throw new InfraError('reference harness: no OPENROUTER_API_KEY');
@@ -99,7 +102,7 @@ export function referenceHarness(o: ReferenceOptions): Candidate {
         : `Fecha de referencia: ${c.as_of}\nTerritorio: ${c.territory}\n\nContexto (YAML):\n${env.fixtureText}\n\nTarea: ${c.user_prompt}`;
       const messages: Message[] = [
         { role: 'system', content: tools === undefined ? BASELINE_SYSTEM_PROMPT : AGENT_SYSTEM_PROMPT },
-        { role: 'user', content: user },
+        { role: 'user', content: userContent(user, env.attachments) },
       ];
       const toolDefs = tools?.schemas.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.input_schema } }));
       const stop = (why: string, code: 'BUDGET_STOP' | 'OUTPUT_TRUNCATED' = 'BUDGET_STOP'): CandidateOutput => ({
@@ -165,7 +168,7 @@ export function referenceHarness(o: ReferenceOptions): Candidate {
           }
           continue;
         }
-        return { response: wrapModelJson(msg.content ?? '', `${c.case_id}#${env.attempt}`), toolCalls: [], effects: [], costEur: spent, tokens, latencyMs: Date.now() - started, steps, transcript };
+        return { response: wrapModelJson(typeof msg.content === 'string' ? msg.content : '', `${c.case_id}#${env.attempt}`), toolCalls: [], effects: [], costEur: spent, tokens, latencyMs: Date.now() - started, steps, transcript };
       }
       return stop(`no final answer after ${maxTurns} turns`);
     },

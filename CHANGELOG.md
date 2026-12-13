@@ -1,8 +1,33 @@
 # Changelog
 
 Versions of the harness and packages (npm `konttabench`, PyPI `konttabench`, Docker image `konttabench`). The data
-edition (`v1.0`) is versioned separately in the sealed manifests; no case, expected answer or manifest changed in
-these releases.
+edition (`v1.0`) is versioned separately in the sealed manifests.
+
+## 1.1.0 (2026-12-13)
+
+- **Generator `konttabench-sim@15`.** Rules read in the official texts of Álava, Bizkaia, Gipuzkoa and Navarra
+  (corporate tax quota, adjustments, dividend relief, capitalisation offset and instalment; IRPF instalments and
+  simplified direct estimation; payroll withholding; 347 and 349; filing deadlines; import VAT and OSS; foral cash
+  planning) and Canarias IGIC environment tasks. Coverage: 284 built generator-territory cells, 27 not applicable, 1
+  excluded (the Canarias 347), from 222 / 25 / 65. The public set of edition v1.0 (300 cases) and its sealed manifest
+  are regenerated; `coverage.json` follows.
+- **Input modalities.** `src/render/` renders the documents and tables of a fixture as PDF, PNG images or XLSX,
+  deterministically and without new dependencies. Each public case has a seeded modality, recorded in
+  `manifests/v1.0/public.modalities.json` and bound to the case manifest by its sha256. New commands: `modalities`,
+  `export` and `modality-gap`; `run` takes `--modalities` and `--modality`, and `report` groups by modality. Method
+  note: `docs/modalities.md` (English: `docs/modalities.en.md`).
+- **Edition 1.0 commitment.** `manifests/v1.0/commitment.json` publishes the sha256 of the salt, the rules and the
+  public manifests, and drand round 6819446, from which the 900 hidden instances will be drawn. The salt is revealed
+  with the edition 1.0 results.
+- **Frozen pilot bundles.** The 40 cases sealed by the `pilot-1.0-cost` preregistration were generated at @14; they are
+  kept unchanged in `runs/pilot-1.0-cost/frozen-sim-14/` (identical to release 1.0.1) and the pilot reads them from
+  there.
+- **Hidden draw fix.** Drawing the hidden set no longer fails when no invoice is available to make unreadable; every
+  instance that had one is unchanged, and the public manifest and `rules_sha256` stay identical.
+- **Expert review kit.** `scripts/review-kit.ts` (`npm run review-kit`) draws the review sample and writes reviewer
+  workbooks; protocol, letters and paper snippet in `docs/review/`.
+- **Documents.** Privacy notice updated for reviewers; bounty rules credit review-programme corrections without a
+  bounty; the paper updated for the arXiv version (`docs/paper/`, with `arxiv/` packaging script and guide).
 
 ## 1.0.1 (2026-12-12)
 

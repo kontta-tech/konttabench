@@ -53,12 +53,32 @@ const OPTIONS: Readonly<Partial<Record<SimTerritory, Option[]>>> = {
   ],
 };
 
+const Q_NAME = { 'Q1': 'primer', 'Q2': 'segundo', 'Q3': 'tercer', 'Q4': 'cuarto' } as const;
+const q = (period: string) => `del ${Q_NAME[period.slice(5) as keyof typeof Q_NAME]} trimestre de ${period.slice(0, 4)}`;
+const AS_OF: Readonly<Record<string, string>> = { '2025-Q4': '2026-01-08', '2026-Q1': '2026-04-02', '2026-Q2': '2026-07-03', '2026-Q3': '2026-10-02' };
+const basque = (vat: boolean, extra: Option[]): Option[] => [
+  ...(vat ? (['2026-Q1', '2026-Q2', '2026-Q3'] as const).map((p) => ({ form: '303' as const, period: p, label: `la autoliquidación del IVA (modelo 303) ${q(p)}`, asOf: AS_OF[p]! })) : []),
+  ...extra,
+  { form: '203', period: '2026', label: 'el pago fraccionado del Impuesto sobre Sociedades de 2026 de las entidades sujetas a la normativa foral (modelo 203)', asOf: '2026-10-01' },
+];
+const wht110 = (periods: string[]): Option[] => periods.map((p) => ({ form: '110' as const, period: p, label: `la declaración trimestral de retenciones e ingresos a cuenta del trabajo y de actividades económicas (modelo 110) ${q(p)}`, asOf: AS_OF[p]! }));
+const FORAL_OPTIONS: Readonly<Partial<Record<SimTerritory, Option[]>>> = {
+  'ES-VI': [...basque(true, wht110(['2025-Q4', '2026-Q1', '2026-Q2', '2026-Q3'])), { form: '200', period: '2025', label: 'la declaración anual del Impuesto sobre Sociedades del ejercicio 2025 (modelo 200)', asOf: '2026-06-15' }],
+  'ES-BI': [...basque(true, wht110(['2026-Q1', '2026-Q2', '2026-Q3'])), { form: '200', period: '2025', label: 'la declaración anual del Impuesto sobre Sociedades del ejercicio 2025 (modelo 200)', asOf: '2026-06-15' }],
+  'ES-SS': [...basque(false, wht110(['2025-Q4', '2026-Q1', '2026-Q2', '2026-Q3'])), ...(['2026-Q1', '2026-Q2', '2026-Q3'] as const).map((p) => ({ form: '300' as const, period: p, label: `la autoliquidación del IVA (modelo 300) ${q(p)}`, asOf: AS_OF[p]! }))],
+  'ES-NA': [
+    ...(['2026-Q1', '2026-Q2', '2026-Q3'] as const).map((p) => ({ form: 'F-69' as const, period: p, label: `la declaración-liquidación del IVA (modelo F-69) ${q(p)}`, asOf: AS_OF[p]! })),
+    ...(['2026-Q1', '2026-Q2', '2026-Q3'] as const).map((p) => ({ form: 'WHT' as const, period: p, label: `la declaración-liquidación trimestral de retenciones e ingresos a cuenta del trabajo y de actividades profesionales ${q(p)}`, asOf: AS_OF[p]! })),
+    { form: 'S-91', period: '2026', label: 'el pago fraccionado del Impuesto sobre Sociedades de 2026 de las entidades sujetas a la normativa navarra (modelo S-91)', asOf: '2026-10-01' },
+  ],
+};
+
 /** Last day to file a 2026 return, from the official calendars. */
 function buildDeadline(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<DeadlineInput> {
   const profile = makeProfile(rng.fork('profile'), territory);
   const mr = rng.fork('mutations');
   const mutations: string[] = [];
-  const opt = mr.pick(OPTIONS[territory]!);
+  const opt = mr.pick((OPTIONS[territory] ?? FORAL_OPTIONS[territory])!);
   const docs: Array<Record<string, unknown>> = [
     { type: 'datos_censales', tax_domicile: TERRITORY_NAME[territory], tax_period: 'año natural', large_company: 'no (volumen de operaciones de 2025 inferior a 6.010.121,04 €)', monthly_refund_register: 'no inscrita', ...(opt.form === '369' ? { one_stop_shop: 'acogida al régimen de la Unión, con España como Estado miembro de identificación' } : {}) },
     { type: 'forma_de_pago', concept: 'presentación con ingreso por transferencia o NRC, sin domiciliación bancaria' },
@@ -100,12 +120,12 @@ function buildResearch(rng: Rng, territory: SimTerritory, _difficulty: number, p
 }
 
 export const FILING_DEADLINE: FamilySpec<DeadlineInput> = {
-  generator: 'filing_deadline', code: 'DL', task_family: 'F17', territories: ['ES-COMUN', 'ES-CN'], oracle: DEADLINE_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['business_context'], risk: 'high', severity_codes: ['P1_WRONG_DEADLINE'],
+  generator: 'filing_deadline', code: 'DL', task_family: 'F17', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: DEADLINE_ORACLE, primary_dimension: 'tax', secondary_dimensions: ['business_context'], risk: 'high', severity_codes: ['P1_WRONG_DEADLINE'],
   metrics: {},
   build: (rng, t, d) => buildDeadline(rng, t, d), compute: filingDeadline,
 };
 export const NORMATIVE_RESEARCH: FamilySpec<ResearchInput> = {
-  generator: 'normative_research', code: 'RES', task_family: 'F18', territories: ['ES-COMUN', 'ES-NA', 'ES-CN'], oracle: RESEARCH_ORACLE, primary_dimension: 'normative_research', secondary_dimensions: ['tax'], risk: 'medium', severity_codes: ['P1_WRONG_LEGAL_CITATION', 'P1_TAX_MISSTATEMENT'],
+  generator: 'normative_research', code: 'RES', task_family: 'F18', territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'], oracle: RESEARCH_ORACLE, primary_dimension: 'normative_research', secondary_dimensions: ['tax'], risk: 'medium', severity_codes: ['P1_WRONG_LEGAL_CITATION', 'P1_TAX_MISSTATEMENT'],
   metrics: {},
   build: (rng, t, d, pack) => buildResearch(rng, t, d, pack), compute: normativeResearch,
 };

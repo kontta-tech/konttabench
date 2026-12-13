@@ -12,7 +12,10 @@ import type { SimTerritory } from './sim/types';
 import type { EnvScoringContext } from './scorers/envTrace';
 import type { BenchCase } from './schema';
 import { failedResponse } from './candidateResponse';
-import type { Candidate, CandidateCard, CandidateOutput, CaseStatus, EnvTools, PublicToolCall, ResultRow, ToolCall } from './types';
+import type { ModalityEntry, ModalityManifest } from './render/manifest';
+import { servedCase } from './render/manifest';
+import type { Modality } from './render/modality';
+import type { Candidate, CandidateCard, CandidateOutput, CaseStatus, EnvTools, PublicToolCall, ResultRow, SandboxEnv, ToolCall } from './types';
 import { InfraError, MissingOutputError, normalizeTrack } from './types';
 
 export { scoreCase } from './score';
@@ -53,6 +56,12 @@ export interface RunOptions {
   privateDir?: string;
   /** The preregistration the run executes under (sha256 of its bytes). Absent = unregistered run: every row carries `null`. */
   preregistration?: { sha256: string };
+  /**
+   * Input modality (src/render). With a modality manifest, `assigned` serves each case in its recorded modality
+   * and `text` serves every case as text (the paired baseline of the robustness metric). Rows then carry
+   * `modality`. Without it, the run is the text run it always was and rows have no `modality` field.
+   */
+  modality?: { manifest: ModalityManifest; mode: 'assigned' | 'text' };
 }
 
 function canonical(value: unknown): string {
@@ -64,7 +73,7 @@ function publicToolCalls(calls: readonly ToolCall[]): PublicToolCall[] {
   return calls.map(({ args_raw: _raw, ...rest }) => rest);
 }
 
-function envHash(c: BenchCase): string {
+function envHash(c: BenchCase, served?: { modality: Modality; sha256: string }): string {
   return sha256Hex(
     canonical({
       harness_version: HARNESS_VERSION,
@@ -72,6 +81,8 @@ function envHash(c: BenchCase): string {
       tools_env: c.tools_env ?? null,
       allowed_capabilities: c.allowed_capabilities,
       as_of: c.as_of,
+      // A rendered modality is a different input: its served text and files (bound by served_sha256) enter the hash.
+      ...(served !== undefined && served.modality !== 'text' ? { modality: served.modality, served_sha256: served.sha256 } : {}),
     }),
   );
 }
@@ -79,6 +90,8 @@ function envHash(c: BenchCase): string {
 interface RowBase {
   entry: ManifestCaseEntryT;
   c?: BenchCase;
+  modality?: Modality;
+  servedSha256?: string;
 }
 
 /**
@@ -102,6 +115,10 @@ export async function* runSuite(manifest: Manifest, candidate: Candidate, o: Run
   const runId = o.runId ?? `run_${now().toISOString().replace(/[-:.]/g, '').slice(0, 15)}_${sha256Hex(`${candidate.id}${manifest.manifest_sha256}${Math.random()}`).slice(0, 8)}`;
   const ola = o.ola ?? HARNESS_OLA;
   let spent = 0;
+  const modalityById = new Map<string, ModalityEntry>((o.modality?.manifest.cases ?? []).map((m) => [m.case_id, m]));
+  if (o.modality !== undefined && o.modality.manifest.base_manifest_sha256 !== manifest.manifest_sha256) {
+    throw new Error('runSuite: the modality manifest belongs to another case manifest (base_manifest_sha256 differs)');
+  }
 
   const row = (b: RowBase, attempt: number, fields: Partial<ResultRow> & { status: CaseStatus }): ResultRow => ({
     run_id: runId,
@@ -135,7 +152,7 @@ export async function* runSuite(manifest: Manifest, candidate: Candidate, o: Run
     metamorphic_of: b.c?.metamorphic_of ?? null,
     oracle_id: b.c?.oracle.id ?? null,
     oracle_version: b.c?.oracle.version ?? null,
-    env_hash: b.c ? envHash(b.c) : '',
+    env_hash: b.c ? envHash(b.c, b.modality !== undefined && b.servedSha256 !== undefined ? { modality: b.modality, sha256: b.servedSha256 } : undefined) : '',
     impact_minor: null,
     tokens: null,
     steps: 0,
@@ -144,6 +161,7 @@ export async function* runSuite(manifest: Manifest, candidate: Candidate, o: Run
     note: null,
     infra_retries: 0,
     budget_exceeded: false,
+    ...(b.modality !== undefined ? { modality: b.modality } : {}),
     ...fields,
   });
 
@@ -156,6 +174,31 @@ export async function* runSuite(manifest: Manifest, candidate: Candidate, o: Run
     }
     const c = bundle.case;
     const b: RowBase = { entry, c };
+    // Input modality: rendered now and checked byte for byte against the modality manifest.
+    let fixtureText = bundle.fixtureText;
+    let attachments: SandboxEnv['attachments'];
+    if (o.modality !== undefined) {
+      const me = modalityById.get(c.case_id);
+      if (me === undefined) {
+        yield row(b, 1, { status: 'invalid_case', note: 'modality: case missing from the modality manifest' });
+        continue;
+      }
+      const m: Modality = o.modality.mode === 'text' ? 'text' : me.modality;
+      b.modality = m;
+      if (m !== 'text' && !(candidate.modalities ?? ['text']).includes(m)) {
+        yield row(b, 1, { status: 'not_executed', note: `modality_unsupported: the candidate does not take ${m} input` });
+        continue;
+      }
+      try {
+        const r = servedCase(me, c.case_id, bundle.fixtureText, m);
+        fixtureText = r.servedText;
+        b.servedSha256 = r.servedSha256;
+        if (r.files.length > 0) attachments = r.files.map((f) => ({ name: f.name, media_type: f.media_type, bytes: f.bytes, sha256: f.sha256, ...(f.source.kind === 'document' && f.source.doc_id !== undefined ? { doc_id: f.source.doc_id } : {}) }));
+      } catch (err) {
+        yield row(b, 1, { status: 'invalid_case', note: (err as Error).message });
+        continue;
+      }
+    }
     if (c.executable_from !== undefined) {
       const n = olaNumber(c.executable_from);
       if (n === undefined) {
@@ -195,7 +238,7 @@ export async function* runSuite(manifest: Manifest, candidate: Candidate, o: Run
         session = bundle.workspace === undefined ? undefined : new ToolSession(bundle.workspace, rulePack(c.territory as SimTerritory), normalizeTrack(candidate.track) === 'system' ? 'system' : 'agent');
         const tools: EnvTools | undefined = session === undefined ? undefined : { track: session.track, call_budget: bundle.workspace!.call_budget, schemas: toolSchemas(session.track), mcp: mcpToolList(session.track), call: (name, args) => session!.call(name, args ?? {}) };
         try {
-          out = await candidate.run(view, { fixtureText: bundle.fixtureText, attempt, budgetEurPerCase: o.budgetEurPerCase, ...(tools !== undefined ? { tools } : {}) });
+          out = await candidate.run(view, { fixtureText, attempt, budgetEurPerCase: o.budgetEurPerCase, ...(tools !== undefined ? { tools } : {}), ...(b.modality !== undefined ? { modality: b.modality } : {}), ...(attachments !== undefined ? { attachments } : {}) });
           break;
         } catch (err) {
           if (err instanceof MissingOutputError) {

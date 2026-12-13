@@ -6,10 +6,12 @@ import { readdirSync } from 'node:fs';
 import { PROJECTION_V1, PROJECTION_V2, projectCost } from './adapters/referenceHarness';
 import { loadCaseBundle } from './dataset';
 import { loadManifest, sealManifest } from './manifest';
-import { CURRENT_PILOT, PILOTS, PILOT_CASE_IDS, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSelection, runPilot } from './pilot';
+import { CURRENT_PILOT, PILOTS, PILOT_CASE_IDS, PILOT_FROZEN_ROOT, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSelection, runPilot } from './pilot';
 import type { PilotOptions } from './pilot';
 
 const PKG = join(import.meta.dirname, '..');
+/** The sealed @14 bundles the pilot runs on (the public set itself moved to generator @15). */
+const FROZEN = join(PKG, PILOT_FROZEN_ROOT);
 const manifest = loadManifest(join(PKG, PILOT_MANIFEST));
 const KEY = 'sk-or-v1-TEST-SECRET-DO-NOT-LOG';
 
@@ -18,7 +20,7 @@ function opts(over: Partial<PilotOptions> & { log?: string[]; factor?: number } 
   return {
     models: ['fake/model-a'],
     manifest,
-    baseDir: PKG,
+    baseDir: FROZEN,
     budgetEur: 50,
     perAttemptEur: 3,
     eurPerUsd: 1,
@@ -35,14 +37,14 @@ describe('pilot-1.0-cost', () => {
   it('the sealed pilot is pinned: manifest hash of preregistration revision 5, same 40 cases', () => {
     expect(manifest.manifest_sha256).toBe('b54453712c5ef7d6b7ce5c522da7d5a0014a8139f7f1aad1460eedc23f272691');
     // Same strata as revision 3 (L2 9, L3 9, L4 8, L5 6, L6 4, L7 4) and the same selection rule.
-    expect(pilotSelection(loadManifest(join(PKG, 'manifests', 'v1.0', 'public.json'))).map((c) => c.case_id)).toEqual([...PILOT_CASE_IDS]);
+    expect(pilotSelection(loadManifest(join(FROZEN, 'manifests', 'v1.0', 'public.json'))).map((c) => c.case_id)).toEqual([...PILOT_CASE_IDS]);
     expect(manifest.cases.map((c) => c.case_id)).toEqual([...PILOT_CASE_IDS]);
-    expect(pilotManifest(PKG).manifest_sha256).toBe(manifest.manifest_sha256);
+    expect(pilotManifest(FROZEN).manifest_sha256).toBe(manifest.manifest_sha256);
     expect(typeof pilotSelection).toBe('function');
   });
 
   it('the committed manifest is the published stratified sample: 40 cases, every level L2–L7', () => {
-    expect(readFileSync(join(PKG, PILOT_MANIFEST), 'utf8')).toBe(`${JSON.stringify(pilotManifest(PKG), null, 2)}\n`);
+    expect(readFileSync(join(PKG, PILOT_MANIFEST), 'utf8')).toBe(`${JSON.stringify(pilotManifest(FROZEN), null, 2)}\n`);
     expect(manifest.cases).toHaveLength(40);
     expect(new Set(manifest.cases.map((c) => c.level))).toEqual(new Set(['L2', 'L3', 'L4', 'L5', 'L6', 'L7']));
     expect(new Set(manifest.cases.map((c) => c.task_family)).size).toBeGreaterThanOrEqual(8);
@@ -134,7 +136,7 @@ describe('pilot-1.0-cost', () => {
   it('projection v1 reproduces the pilot-1.0-cost projection; v2 is calibrated on its traces', () => {
     const dir = join(PKG, 'runs', 'pilot-1.0-cost');
     const cases = manifest.cases.map((e) => {
-      const b = loadCaseBundle(PKG, e);
+      const b = loadCaseBundle(FROZEN, e);
       if (!b.ok) throw new Error(b.reason);
       return { id: e.case_id, level: e.level, promptChars: b.fixtureText.length + b.case.user_prompt.length };
     });

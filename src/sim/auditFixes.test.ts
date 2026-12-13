@@ -60,14 +60,16 @@ describe('audit fixes', () => {
   it('D3: VAT research questions only in the common territory; Navarra questions cite the Navarra law', () => {
     for (const item of RESEARCH_BANK) if (item.citation.startsWith('LIVA:')) expect(item.territories).toEqual(['ES-COMUN']);
     for (const g of PUBLIC.filter((x) => x.generator === 'normative_research')) {
-      expect(['ES-COMUN', 'ES-NA', 'ES-CN']).toContain(g.territory);
+      expect(['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN']).toContain(g.territory);
       if (g.territory === 'ES-NA') expect(g.expected.answers![0]!.value).toMatch(/^LFIS:/);
+      // Foral wave (2026-12-13): the Basque territories cite their own norms, never LIVA, LIS or the State RIRPF.
+      if (g.territory === 'ES-VI' || g.territory === 'ES-BI' || g.territory === 'ES-SS') expect(g.expected.answers![0]!.value).toMatch(new RegExp(`^(IVA|NFIS|RIRPF)-${g.territory.slice(3)}:`));
     }
   });
 
   it('D4, D6, D7: the 130 book figures, the lease proration and the minimum-day tie-break are stated', () => {
     for (const g of PUBLIC) {
-      if (g.generator === 'self_employed_130') expect(g.fixtureText, g.case_id).toContain('difícil justificación');
+      if (g.generator === 'self_employed_130' && (g.territory === 'ES-COMUN' || g.territory === 'ES-CN')) expect(g.fixtureText, g.case_id).toContain('difícil justificación');
       if (g.generator === 'lease_accounting') expect(g.fixtureText, g.case_id).toContain('sin prorrateo por días');
       if (g.generator === 'cash_forecast') expect(g.case.user_prompt, g.case_id).toContain('el primer día en que se alcanza');
     }

@@ -16,6 +16,8 @@ const FY_TO = '2026-12-31';
 
 /** Date on which every rule below was checked against the official text. */
 export const VERIFIED_ON = '2026-12-12';
+/** Date of the foral and Canarias wave: rules read on that day carry it as their `verified_on`. */
+export const VERIFIED_ON_FORAL = '2026-12-13';
 
 /** What was read for the State VAT rules (one consolidated version, plus its 2025–2026 modification list). */
 const LIVA_READ =
@@ -32,6 +34,7 @@ interface RuleSpec {
   effective_from?: string;
   effective_to?: string;
   note?: string;
+  verified_on?: string;
 }
 
 export function r(s: RuleSpec): Rule {

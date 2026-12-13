@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/capital_grants
-    version: 14
+    version: 15
   seed: "8923502792853162817"
   seed_origin: public:v1.0:capital_grants:ES-BI:1
 licence: CC-BY-4.0

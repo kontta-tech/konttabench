@@ -29,13 +29,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/env_vat_investigation
-    version: 14
+    version: 15
   seed: "15869556627544783848"
   seed_origin: public:v1.0:env_vat_investigation:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F01/KB-F01-EVI-BI-P0001.yaml
-fixture_sha256: 519b2cc5d22bdb65b91b227fed58edb22be4140aebe9214dc531000978abbcb2
+fixture_sha256: 23faf38c39b2618818721ba1d0b514226ca5d2038b17ec870c7b2a623cfda965
 user_prompt: "Cierra el IVA del tercer trimestre de 2026 de Vega Soluciones Sintética SL. No tienes la lista de documentos: búscalos con las herramientas del entorno (hay cientos y la mayoría no son relevantes). Calcula la cuota devengada total, la cuota deducible total y el resultado. En evidence cita como ref «doc:<id>» el id que devuelven search_documents y read_document (el mismo que aparece como doc_id dentro de cada documento). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_output_total, vat_input_deductible, vat_result. Usa period = 2026-Q3. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities:
   - env.search_documents
@@ -49,7 +49,7 @@ allowed_capabilities:
 tools_env:
   id: konttabench-env
   version: 1
-environment_sha256: 0be4534825a87b0588d1565d080e0d5b38c9aaf49cf6d66b16940345156d2bd1
+environment_sha256: 82a052a8878efcaf811a5eebf0cf0d88df3c0d167140ecf7a17bc55b4e147a03
 oracle:
   id: envVatInvestigation
   version: 1

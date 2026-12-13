@@ -1,4 +1,4 @@
-/* KonttaBench — konttabench.org. Source: konttabench-org/src/site.css (copied to public/css/site.css by the build). */
+/* KonttaBench — konttabench.org. Source: site/src/site.css (copied to public/css/site.css by the build). */
 :root {
   --ink: #211F1B;
   --ink-2: #3A3731;
@@ -734,3 +734,10 @@ th .sub { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 3
 .sub-done { max-width: 46rem; border-left-color: var(--green); background: var(--green-bg); }
 [aria-invalid="true"] { border-color: var(--warn) !important; box-shadow: 0 0 0 2px var(--warn-bg); }
 #sub-errors ul { margin: 6px 0 0; padding-left: 1.2em; }
+.commit { margin: 0; max-width: 52rem; }
+.commit h3 { margin: 0 0 6px; }
+.hashes > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); padding: 14px 0; }
+.hashes pre { font-size: 0.8rem; padding: 12px 64px 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hashes .copy { top: 7px; right: 7px; }
+.hashes .fine { margin: 6px 0 0; }
+.verify pre { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -48,6 +48,13 @@ export interface SandboxEnv {
   fixtureText: string;
   /** 1-based attempt number. */
   attempt: number;
+  /**
+   * Rendered input modality (src/render): the files the case's documents or tables were rendered to. When
+   * present, `fixtureText` is the served fixture, where each rendered item reads `adjunto: <file name>`.
+   */
+  attachments?: Attachment[];
+  /** Modality the case is served in; absent means text. */
+  modality?: 'text' | 'pdf' | 'image' | 'xlsx';
   /** Per-case budget the candidate must stay under (EUR). */
   budgetEurPerCase?: number;
   /**
@@ -56,6 +63,14 @@ export interface SandboxEnv {
    * `tools/list` result.
    */
   tools?: EnvTools;
+}
+
+export interface Attachment {
+  name: string;
+  media_type: string;
+  bytes: Uint8Array;
+  sha256: string;
+  doc_id?: string;
 }
 
 export interface EnvTools {
@@ -120,6 +135,8 @@ export interface Candidate {
    * tools), `system` (end-to-end product). Legacy values: `product` (= system), `reference` (= model).
    */
   track: 'model' | 'agent' | 'system' | 'product' | 'reference';
+  /** Input modalities the candidate can take (src/render). Absent: text only; a rendered case is then `not_executed`. */
+  modalities?: ReadonlyArray<'text' | 'pdf' | 'image' | 'xlsx'>;
   describe(): CandidateCard;
   run(c: PublicCaseView, env: SandboxEnv): Promise<CandidateOutput>;
 }
@@ -213,4 +230,6 @@ export interface ResultRow {
   slices?: string[];
   /** KonttaBench 1.0: critical-error types of a failed attempt. */
   critical_types?: string[];
+  /** Input modality of the attempt (text, pdf, image, xlsx); present only in runs given a modality manifest. */
+  modality?: string;
 }

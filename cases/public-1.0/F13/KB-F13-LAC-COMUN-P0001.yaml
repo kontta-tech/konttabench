@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/loan_amortised_cost
-    version: 14
+    version: 15
   seed: "10492640944351460619"
   seed_origin: public:v1.0:loan_amortised_cost:ES-COMUN:1
 licence: CC-BY-4.0

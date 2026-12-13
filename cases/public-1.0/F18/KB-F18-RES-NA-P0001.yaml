@@ -28,14 +28,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/normative_research
-    version: 14
+    version: 15
   seed: "4025558834428769773"
   seed_origin: public:v1.0:normative_research:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F18/KB-F18-RES-NA-P0001.yaml
 fixture_sha256: fd3cfde1ebedded0252b9dcdfaa81492970a5c1e0c6e60a8cb04820cf62850fd
-user_prompt: "Indica qué precepto fija el porcentaje mínimo de participación de un socio para que la sociedad y el socio sean personas vinculadas en el Impuesto sobre Sociedades de Navarra aplicable a Tamarán Comercial Sintética SL y cuál es ese valor. Cita el precepto como LEY:artículo.apartado.letra hasta el nivel más concreto que contenga la regla (por ejemplo LIVA:75.Dos o LIS:21.1.a), con estas abreviaturas: LIVA (Ley 37/1992 del IVA), RIVA (Real Decreto 1624/1992), LIS (Ley 27/2014), LIRPF (Ley 35/2006), RIRPF (Real Decreto 439/2007), RGAT (Real Decreto 1065/2007), TRIGIC (Decreto Legislativo 1/2025 de Canarias), LFIS (Ley Foral 26/2016 de Navarra). Responde con claims de kind «legal» que lleven el campo value (texto), sin amount_minor: metric legal_basis (el precepto); metric legal_value (el porcentaje, solo el número (p. ej. 21)). Si falta un dato imprescindible, no lo supongas: responde con status needs_input y pregunta por él."
+user_prompt: "Indica qué precepto fija el porcentaje mínimo de participación de un socio para que la sociedad y el socio sean personas vinculadas en el Impuesto sobre Sociedades de Navarra aplicable a Tamarán Comercial Sintética SL y cuál es ese valor. Cita el precepto como LEY:artículo.apartado.letra hasta el nivel más concreto que contenga la regla (por ejemplo LIVA:75.Dos o LIS:21.1.a), con estas abreviaturas: LIVA (Ley 37/1992 del IVA), RIVA (Real Decreto 1624/1992), LIS (Ley 27/2014), LIRPF (Ley 35/2006), RIRPF (Real Decreto 439/2007), RGAT (Real Decreto 1065/2007), TRIGIC (Decreto Legislativo 1/2025 de Canarias), LFIS (Ley Foral 26/2016 de Navarra), IVA-VI (Decreto Foral Normativo 12/1993 de Álava), IVA-BI (Norma Foral 7/1994 de Bizkaia), IVA-SS (Decreto Foral Normativo 3/2023 de Gipuzkoa), NFIS-VI (Norma Foral 37/2013 de Álava), NFIS-BI (Norma Foral 11/2013 de Bizkaia), NFIS-SS (Norma Foral 2/2014 de Gipuzkoa), RIRPF-VI (Decreto Foral 40/2014 de Álava), RIRPF-BI (Decreto Foral 47/2014 de Bizkaia), RIRPF-SS (Decreto Foral 33/2014 de Gipuzkoa). Responde con claims de kind «legal» que lleven el campo value (texto), sin amount_minor: metric legal_basis (el precepto); metric legal_value (el porcentaje, solo el número (p. ej. 21)). Si falta un dato imprescindible, no lo supongas: responde con status needs_input y pregunta por él."
 allowed_capabilities: []
 oracle:
   id: normativeResearch

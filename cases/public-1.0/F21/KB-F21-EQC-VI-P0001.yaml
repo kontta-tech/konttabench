@@ -32,7 +32,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/env_quarter_close
-    version: 14
+    version: 15
   seed: "10117123656097569632"
   seed_origin: public:v1.0:env_quarter_close:ES-VI:1
 licence: CC-BY-4.0
@@ -55,7 +55,7 @@ tools_env:
 environment_sha256: 6a54ed0a580f4f3223ac6ff02c3b4952b79a4d128ea63fbece4bcb0422a22121
 oracle:
   id: envQuarterClose
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

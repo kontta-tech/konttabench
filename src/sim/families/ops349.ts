@@ -83,7 +83,7 @@ export const OPS_349: FamilySpec<Ops349Input> = {
   generator: 'ops349',
   code: '349',
   task_family: 'F07',
-  territories: ['ES-COMUN'],
+  territories: ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA'],
   oracle: OPS349_ORACLE,
   primary_dimension: 'tax',
   secondary_dimensions: ['document_processing'],

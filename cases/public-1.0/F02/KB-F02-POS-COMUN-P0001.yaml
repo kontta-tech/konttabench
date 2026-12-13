@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/place_of_supply_services
-    version: 14
+    version: 15
   seed: "11650513173312825825"
   seed_origin: public:v1.0:place_of_supply_services:ES-COMUN:1
 licence: CC-BY-4.0

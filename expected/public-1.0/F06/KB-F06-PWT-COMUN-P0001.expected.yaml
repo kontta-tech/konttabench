@@ -32,6 +32,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: payrollWithholding
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 6f82980ae5ac5bc323af1932d00ffdd0651dace3500c21e6120b6a941c107ed5
   generated_at: 2026-01-15T10:00:00Z

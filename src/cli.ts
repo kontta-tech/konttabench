@@ -14,13 +14,17 @@ import { loadManifest, validateManifests } from './manifest';
 import type { Manifest } from './manifest';
 import { PreregistrationError, loadPreregistration, withSidecar, writePreregistrationSidecar } from './preregistration';
 import type { Preregistration } from './preregistration';
-import { compareRuns, gate, groupSummaries, rankRuns, renderMarkdown, summarize } from './report';
+import { compareRuns, gate, groupSummaries, modalityGap, rankRuns, renderMarkdown, summarize } from './report';
+import { buildModalityManifest, loadModalityManifest, readCaseFixture, servedCase, validateModalityManifest } from './render/manifest';
+import type { ModalityManifest } from './render/manifest';
+import { MODALITIES, RENDERED_MODALITIES, renderCase } from './render/modality';
+import type { Modality } from './render/modality';
 import type { GroupKey } from './report';
 import { HARNESS_OLA, runSuite } from './runner';
 import { fetchDrandRound } from './sim/drand';
 import { editionCommitment, sha256Bytes } from './sim/seeds';
 import { mcpToolList, toolSchemas } from './env/schemas';
-import { PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSpec, runPilot } from './pilot';
+import { PILOT_FROZEN_ROOT, PILOT_MANIFEST, PilotRefused, fakeModelFetch, pilotManifest, pilotSpec, runPilot } from './pilot';
 import type { FetchLike } from './adapters/openrouter';
 import { generateLiveSet, liveCommitment, liveSetDir } from './sim/live';
 import { EDITION, PUBLIC_SET_DIR, composition, generateHiddenSet, generatePublicSet, hiddenSetDir, writeSet } from './sim/sets';
@@ -50,6 +54,10 @@ const USAGE = `konttabench <command> [options]
                                         --ola 3: --suite dev --edition v0.1-parity --ola 3
                                         --channel: how kontta-platform asks (chat: /api/platform/ask, the default;
                                         api: /v1/intelligence/runs; mcp: /mcp tools/call preguntar)
+      [--modalities <file> [--modality assigned|text]]
+                                        input modality: with a modality manifest, assigned serves each case in its recorded
+                                        modality (PDF, image, XLSX or text), text serves all as text (the paired baseline);
+                                        rows carry modality. --pdf-input file|text: PDFs as file parts (default) or text layer
       [--preregistration <file> | --allow-unregistered]
                                         a paid run (budget > 0, candidate that can spend) needs one of the two:
                                         --preregistration hashes the file (and checks <file>.sha256 or <stem>.sha256 if present);
@@ -57,7 +65,17 @@ const USAGE = `konttabench <command> [options]
   score --stdin --manifest <p> [--preregistration <file>]
                                         one {"case_id","output"} JSON per line in, ResultRow JSONL out;
                                         every manifest case is scored (no output = fail, note missing_output)
-  report --run <file> --format json|md [--by task_family|territory|level|format|track|slice]
+  report --run <file> --format json|md [--by task_family|territory|level|format|track|slice|modality]
+  modalities --manifest <p> [--out <file>]
+                                        assigns each case its input modality (seeded) and renders it; writes the sealed modality
+                                        manifest with the sha256 of every rendered file (default <manifest stem>.modalities.json)
+  modalities --check <file> --manifest <p>
+                                        re-renders every case and checks the modality manifest byte for byte
+  export --manifest <p> --modalities <file> --out <dir> [--modality assigned|text|pdf|image|xlsx|all]
+                                        writes <dir>/<case_id>/<modality>/: served.yaml, the rendered files and files.json, so
+                                        Agent and System participants get the real documents
+  modality-gap --text <run> --rendered <run>
+                                        robustness to input modality: same cases and candidate, text vs rendered (paired)
   compare --baseline <file> --candidate <file>
   rank --run <file> --run <file> [...]  leaderboard of one track: runs whose 95 % intervals overlap share a rank
   gate --run <file> --policy <yaml>
@@ -234,7 +252,9 @@ function olaOf(a: Args): number {
 function buildCandidate(a: Args): Candidate {
   const model = one(a, 'model');
   if (model !== undefined) {
-    return baselineLlm({ model, keyFile: one(a, 'key-file'), eurPerUsd: num(a, 'eur-per-usd'), budgetEurPerCase: num(a, 'budget-eur-per-case') });
+    const pdfInput = one(a, 'pdf-input') ?? 'file';
+    if (pdfInput !== 'file' && pdfInput !== 'text') throw new UsageError('--pdf-input must be file or text');
+    return baselineLlm({ model, keyFile: one(a, 'key-file'), eurPerUsd: num(a, 'eur-per-usd'), budgetEurPerCase: num(a, 'budget-eur-per-case'), pdfInput });
   }
   const id = need(a, 'candidate');
   if (id === 'scripted') {
@@ -249,6 +269,20 @@ function buildCandidate(a: Args): Candidate {
     return konttaPlatform({ baseUrl: base, channel: channel as PlatformChannel, seedTransport: httpSeedTransport(base, hdr), observe: httpObserver(base, hdr), capabilityMap: KONTTA_CAPABILITY_MAP });
   }
   throw new UsageError(`unknown candidate ${id} (scripted | kontta-platform, or --model <provider/id>)`);
+}
+
+/** `--modalities <file> [--modality assigned|text]` of `run`, checked against the case manifest. */
+function modalityOption(a: Args, manifest: Manifest): { manifest: ModalityManifest; mode: 'assigned' | 'text' } | undefined {
+  const p = one(a, 'modalities');
+  const mode = one(a, 'modality');
+  if (p === undefined) {
+    if (mode !== undefined) throw new UsageError('--modality needs --modalities <file>');
+    return undefined;
+  }
+  if (mode !== undefined && mode !== 'assigned' && mode !== 'text') throw new UsageError('--modality must be assigned or text');
+  const mm = loadModalityManifest(p);
+  if (mm.base_manifest_sha256 !== manifest.manifest_sha256) throw new UsageError('the modality manifest belongs to another case manifest (base_manifest_sha256 differs)');
+  return { manifest: mm, mode: (mode ?? 'assigned') as 'assigned' | 'text' };
 }
 
 const json = (x: unknown) => JSON.stringify(x, (_k, v: unknown) => (typeof v === 'bigint' ? v.toString() : v), 2);
@@ -290,7 +324,8 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
         mkdirSync(outDir, { recursive: true });
         let file = '';
         const rows: ResultRow[] = [];
-        for await (const row of runSuite(manifest, candidate, { repeat, budgetEur, budgetEurPerCase: num(a, 'budget-eur-per-case'), maxInfraRetries: 2, baseDir, ola, gitSha: gitSha(), traceDir: join(outDir, 'traces'), privateDir: PRIVATE_ROOT, ...(prereg === undefined ? {} : { preregistration: prereg }) })) {
+        const modality = modalityOption(a, manifest);
+        for await (const row of runSuite(manifest, candidate, { repeat, budgetEur, budgetEurPerCase: num(a, 'budget-eur-per-case'), maxInfraRetries: 2, baseDir, ola, gitSha: gitSha(), traceDir: join(outDir, 'traces'), privateDir: PRIVATE_ROOT, ...(prereg === undefined ? {} : { preregistration: prereg }), ...(modality === undefined ? {} : { modality }) })) {
           if (file === '') {
             file = join(outDir, `${row.run_id}.jsonl`);
             writeFileSync(file, '');
@@ -331,7 +366,7 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
       case 'report': {
         const rows = readRows(need(a, 'run'));
         const by = one(a, 'by') as GroupKey | undefined;
-        if (by !== undefined && !['task_family', 'territory', 'level', 'format', 'track', 'slice'].includes(by)) throw new UsageError('--by must be task_family | territory | level | format | track | slice');
+        if (by !== undefined && !['task_family', 'territory', 'level', 'format', 'track', 'slice', 'modality'].includes(by)) throw new UsageError('--by must be task_family | territory | level | format | track | slice | modality');
         const runFile = need(a, 'run');
         const s = withSidecar(summarize(rows), runFile);
         const groups = by === undefined ? undefined : groupSummaries(rows, by);
@@ -339,6 +374,51 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
         if (format === 'md') io.out(renderMarkdown(s, groups, by));
         else if (format === 'json') io.out(`${json(groups === undefined ? s : { ...s, by, groups })}\n`);
         else throw new UsageError('--format must be json or md');
+        return 0;
+      }
+      case 'modalities': {
+        const { manifest, baseDir, path } = resolveManifest(a);
+        const check = one(a, 'check');
+        if (check !== undefined) {
+          const r = validateModalityManifest(loadModalityManifest(check), manifest, { baseDir, rerender: true });
+          io.out(`${json(r)}\n`);
+          return r.ok ? 0 : 1;
+        }
+        const mm = buildModalityManifest(manifest, baseDir);
+        const out = one(a, 'out') ?? path.replace(/\.json$/, '.modalities.json');
+        writeFileSync(out, `${JSON.stringify(mm, null, 2)}\n`);
+        io.out(`${json({ modality_manifest: out, manifest_sha256: mm.manifest_sha256, base_manifest_sha256: mm.base_manifest_sha256, counts: mm.counts, files: mm.cases.reduce((n, c) => n + c.files.length, 0) })}\n`);
+        return 0;
+      }
+      case 'export': {
+        const { manifest, baseDir } = resolveManifest(a);
+        const mm = loadModalityManifest(need(a, 'modalities'));
+        if (mm.base_manifest_sha256 !== manifest.manifest_sha256) throw new UsageError('the modality manifest belongs to another case manifest (base_manifest_sha256 differs)');
+        const which = one(a, 'modality') ?? 'assigned';
+        if (which !== 'assigned' && which !== 'all' && !(MODALITIES as readonly string[]).includes(which)) throw new UsageError('--modality must be assigned, all, text, pdf, image or xlsx');
+        const out = need(a, 'out');
+        const byId = new Map(mm.cases.map((c) => [c.case_id, c]));
+        let written = 0;
+        for (const e of manifest.cases) {
+          const me = byId.get(e.case_id);
+          if (me === undefined) throw new Error(`${e.case_id}: missing from the modality manifest`);
+          const { fixtureText } = readCaseFixture(baseDir, e);
+          const mods: Modality[] = which === 'assigned' ? [me.modality] : which === 'all' ? me.eligible : me.eligible.includes(which as Modality) ? [which as Modality] : [];
+          for (const m of mods) {
+            const r = m === me.modality ? servedCase(me, e.case_id, fixtureText) : renderCase(fixtureText, e.case_id, m);
+            const dir = join(out, e.case_id, m);
+            mkdirSync(dir, { recursive: true });
+            writeFileSync(join(dir, 'served.yaml'), r.servedText);
+            for (const f of r.files) writeFileSync(join(dir, f.name), f.bytes);
+            writeFileSync(join(dir, 'files.json'), `${JSON.stringify({ case_id: e.case_id, modality: m, served_sha256: r.servedSha256, files: r.files.map((f) => ({ name: f.name, media_type: f.media_type, sha256: f.sha256, ...(f.source.kind === 'document' && f.source.doc_id !== undefined ? { doc_id: f.source.doc_id } : {}) })) }, null, 2)}\n`);
+            written++;
+          }
+        }
+        io.out(`${json({ out, case_modalities_written: written, rendered_modalities: RENDERED_MODALITIES })}\n`);
+        return 0;
+      }
+      case 'modality-gap': {
+        io.out(`${json(modalityGap(readRows(need(a, 'text')), readRows(need(a, 'rendered'))))}\n`);
         return 0;
       }
       case 'compare': {
@@ -409,7 +489,7 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
       }
       case 'pilot': {
         if (a.bools.has('write-manifest')) {
-          const m = pilotManifest(PACKAGE_ROOT);
+          const m = pilotManifest(join(PACKAGE_ROOT, PILOT_FROZEN_ROOT));
           writeFileSync(join(PACKAGE_ROOT, PILOT_MANIFEST), `${JSON.stringify(m, null, 2)}\n`);
           io.out(`${json({ manifest: PILOT_MANIFEST, cases: m.cases.length, manifest_sha256: m.manifest_sha256 })}\n`);
           return 0;
@@ -436,7 +516,7 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
           const r = await runPilot({
             models,
             manifest,
-            baseDir: PACKAGE_ROOT,
+            baseDir: join(PACKAGE_ROOT, PILOT_FROZEN_ROOT),
             budgetEur: num(a, 'budget-eur') ?? 50,
             perAttemptEur: num(a, 'budget-eur-per-attempt') ?? 3,
             eurPerUsd: num(a, 'eur-per-usd') ?? 1,

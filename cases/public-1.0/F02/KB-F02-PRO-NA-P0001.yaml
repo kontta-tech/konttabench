@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/prorrata_regularization
-    version: 14
+    version: 15
   seed: "17101541847378373786"
   seed_origin: public:v1.0:prorrata_regularization:ES-NA:1
 licence: CC-BY-4.0

@@ -37,6 +37,7 @@ Claims on hidden tasks can only come from data the claimant legitimately saw (fo
 - Paid within 30 days of confirmation, by bank transfer. The claimant provides the data needed for payment and tax compliance; KonttaBench may withhold tax as the law requires.
 - Claimants are credited in the changelog by the name they choose, or anonymously.
 - People covered by Tier 3 of the conflict-of-interest policy with respect to the benchmark, and members of the benchmark team, are not eligible.
+- Corrections raised inside the expert-review programme (`../review/protocol.en.md`) are credited but do not earn a bounty, so that no one is paid by the number of findings. The same correction raised outside the programme by someone who is not a reviewer in that batch remains eligible.
 
 ## 5. What happens to the task
 

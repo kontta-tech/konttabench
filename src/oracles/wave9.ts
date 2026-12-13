@@ -48,6 +48,7 @@ export interface OssInput {
 export const OSS_ORACLE = { id: 'ossElectronic', version: 1 } as const;
 export function ossElectronic(i: OssInput, pack: RulePack): OracleResult {
   need(pack, 'vat.place.electronic_b2c.art70_73', 'vat.place.services.art69', 'vat.rate.general');
+  if (pack.rules['vat.foral.same_rules'] !== undefined) need(pack, 'vat.foral.oss');
   const destination = i.prior_year_eu_b2c > 1_000_000n;
   if (!destination && i.current_year_eu_b2c > 1_000_000n) throw new Error('generator never crosses the limit in the current year');
   const spain = i.sales.filter((s) => s.consumer_in === 'ES' || !destination);
@@ -197,9 +198,46 @@ export interface SimplifiedInput {
   income: bigint;
   expenses: Array<{ amount: bigint; deductible: boolean }>;
   depreciation: bigint;
+  /** Bizkaia: the previous year's difference between income and expenses (it chooses the percentage). */
+  previous_difference?: bigint;
 }
-export const SIMPLIFIED_ORACLE = { id: 'selfEmployedSimplified', version: 1 } as const;
+export const SIMPLIFIED_ORACLE = { id: 'selfEmployedSimplified', version: 2 } as const;
+
+/** Álava, Gipuzkoa (by parts), Bizkaia (one percentage by the previous year) and Navarra (5 % of the net yield). */
+function foralSimplified(i: SimplifiedInput, pack: RulePack): OracleResult {
+  const p = String(i.year);
+  const claims = (hard: bigint, net: bigint): OracleResult => ({ status: 'completed', claims: [
+    { metric: 'irpf_hard_to_justify_expenses', amount: hard, period: p, critical_on_miss: 'P1_TAX_MISSTATEMENT' },
+    { metric: 'irpf_activity_net_income', amount: net, period: p, critical_on_miss: 'P1_TAX_MISSTATEMENT' },
+  ] });
+  const deductible = total(i.expenses.filter((e) => e.deductible).map((e) => e.amount));
+  if (pack.rules['irpf.na.simplified'] !== undefined) {
+    const net = i.income - deductible - i.depreciation;
+    if (net <= 0n) throw new Error('generator keeps a positive net income');
+    const five = applyBp(net, pack.rules['irpf.na.simplified']!.value!);
+    return claims(five, net - five);
+  }
+  // Basque art. 28.1: depreciation is not an expense; the percentage reduction replaces it.
+  const diff = i.income - deductible;
+  if (diff <= 0n) throw new Error('generator keeps a positive difference');
+  let reduction: bigint;
+  if (pack.territory === 'ES-BI') {
+    const prev = i.previous_difference!;
+    reduction = applyBp(diff, prev <= 3_500_000n ? 2000 : prev <= 8_500_000n ? 1500 : 1000);
+  } else {
+    const a = diff < 3_500_000n ? diff : 3_500_000n;
+    const b = diff > 3_500_000n ? (diff < 8_500_000n ? diff : 8_500_000n) - 3_500_000n : 0n;
+    const c = diff > 8_500_000n ? diff - 8_500_000n : 0n;
+    reduction = applyBp(a, 2000) + applyBp(b, 1500) + applyBp(c, 1000);
+  }
+  return claims(reduction, diff - reduction);
+}
+
 export function selfEmployedSimplified(i: SimplifiedInput, pack: RulePack): OracleResult {
+  if (pack.rules['irpf.foral.simplified'] !== undefined || pack.rules['irpf.na.simplified'] !== undefined) {
+    if (pack.rules['cit.foral.nondeductible.art31'] === undefined && pack.rules['cit.nondeductible.lf26_23'] === undefined) throw new Error(`${pack.territory}: no corporate tax non-deductible rule`);
+    return foralSimplified(i, pack);
+  }
   need(pack, 'irpf.simplified.rirpf30', 'cit.nondeductible.art15');
   const before = i.income - total(i.expenses.filter((e) => e.deductible).map((e) => e.amount)) - i.depreciation;
   if (before <= 0n) throw new Error('generator keeps a positive net income');

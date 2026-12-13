@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/profit_distribution
-    version: 14
+    version: 15
   seed: "8166085174660737585"
   seed_origin: public:v1.0:profit_distribution:ES-CN:1
 licence: CC-BY-4.0

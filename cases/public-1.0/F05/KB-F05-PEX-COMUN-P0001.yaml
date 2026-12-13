@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/participation_exemption
-    version: 14
+    version: 15
   seed: "12513856991122229348"
   seed_origin: public:v1.0:participation_exemption:ES-COMUN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Calcula el ajuste negativo por exención de dividendos del Impuest
 allowed_capabilities: []
 oracle:
   id: participationExemption
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

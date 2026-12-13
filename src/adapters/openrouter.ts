@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { InfraError } from '../types';
+import type { ContentPart } from './multimodal';
 
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
@@ -29,9 +30,11 @@ export interface ChatResult {
   costUsd: number;
 }
 
-/** One chat completion. Any transport problem, 429 or 5xx is an `InfraError`; 4xx config errors too (the candidate never ran). */
+/**
+ * One chat completion. `user` is a string, or content parts for a rendered modality (images as `image_url`,
+ * PDFs as `file`; see multimodal.ts). Any transport problem, 429 or 5xx is an `InfraError`; 4xx config errors too (the candidate never ran). */
 export async function chat(
-  o: { key: string; model: string; system: string; user: string; temperature?: number; seed?: number; maxTokens?: number; jsonMode?: boolean; timeoutMs?: number },
+  o: { key: string; model: string; system: string; user: string | ContentPart[]; temperature?: number; seed?: number; maxTokens?: number; jsonMode?: boolean; timeoutMs?: number },
   fetchImpl: FetchLike = globalThis.fetch as unknown as FetchLike,
 ): Promise<ChatResult> {
   const body = {

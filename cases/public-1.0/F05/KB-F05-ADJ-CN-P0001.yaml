@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_adjustments
-    version: 14
+    version: 15
   seed: "8577239607139748139"
   seed_origin: public:v1.0:cit_adjustments:ES-CN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "A partir del resultado contable de 2026 de Montaña Servicios Sint
 allowed_capabilities: []
 oracle:
   id: citAdjustments
-  version: 2
+  version: 3
 scorers:
   - id: money_exact
     version: 1

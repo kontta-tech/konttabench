@@ -40,6 +40,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: citAdjustments
-  oracle_version: 2
+  oracle_version: 3
   inputs_sha256: 979dae9c4467a34945567c53fe4052de557732ba99525e165cae0897bb007f05
   generated_at: 2027-05-15T10:00:00Z

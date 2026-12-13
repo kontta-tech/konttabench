@@ -91,26 +91,28 @@ export function familyByGenerator(id: string): FamilySpec<any> {
 }
 
 /**
- * Public set of 1.0: 300 instances (per generator, instances per territory it covers). Wave 9 rebalances over
+ * Public set of 1.0: 300 instances (per generator, instances per territory it covers). The foral wave (generator @15)
+ * builds most foral cells, so every generator gets one instance per territory and the six IGIC and environment
+ * generators with few territories get the rest. Wave 9 rebalances over
  * 48 generators (wave 9 adds place of supply, OSS, cash accounting, advances, deferred tax, disposals, profit
  * distribution and the simplified IRPF estimation); wave 8 rebalanced over 40 generators (adding deadlines, normative research and the foral cells of wave 8); wave 7 gave giving the new high-money tax families (payroll withholding, participation exemption, VAT accrual,
  * exempt leases, related parties, IGIC special cases) their share before the accounting statements.
  */
 export const PUBLIC_PLAN: Readonly<Record<string, number>> = {
-  vat_quarter: 2,
-  igic_quarter: 2,
+  vat_quarter: 1,
+  igic_quarter: 3,
   withholding_quarter: 1,
   withholding_annual: 1,
   self_employed_130: 1,
-  cit_instalment: 3,
+  cit_instalment: 1,
   cit_adjustments: 1,
   prorrata_regularization: 1,
   recargo_equivalencia: 1,
   reverse_charge_construction: 1,
   vat_rectification: 1,
   vat_bad_debt: 1,
-  ops347: 2,
-  ops349: 2,
+  ops347: 1,
+  ops349: 1,
   journal_invoices: 1,
   payroll_accrual: 1,
   depreciation: 1,
@@ -122,33 +124,33 @@ export const PUBLIC_PLAN: Readonly<Record<string, number>> = {
   fx_revaluation: 1,
   provisions: 1,
   capital_grants: 1,
-  import_vat: 3,
+  import_vat: 1,
   capitalisation_reserve: 1,
-  cit_quota: 3,
+  cit_quota: 1,
   loan_amortised_cost: 1,
   receivable_impairment: 1,
   payroll_withholding: 1,
   igic_special: 3,
-  participation_exemption: 3,
+  participation_exemption: 1,
   related_party_valuation: 1,
   vat_accrual: 1,
   vat_exempt_leases: 1,
   cash_flow_statement: 1,
   equity_changes: 1,
-  filing_deadline: 3,
-  normative_research: 4,
+  filing_deadline: 1,
+  normative_research: 1,
   place_of_supply_services: 1,
-  oss_electronic_services: 3,
+  oss_electronic_services: 1,
   vat_cash_accounting: 1,
   vat_advance_payments: 1,
   deferred_tax: 1,
   fixed_asset_disposal: 1,
   profit_distribution: 1,
-  self_employed_simplified: 2,
-  env_vat_investigation: 3,
-  env_quarter_close: 4,
-  env_cash_planning: 4,
-  env_vat_inspection: 2,
+  self_employed_simplified: 1,
+  env_vat_investigation: 2,
+  env_quarter_close: 1,
+  env_cash_planning: 2,
+  env_vat_inspection: 1,
 };
 
 export interface Cell {

@@ -26,6 +26,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: selfEmployedSimplified
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 0e75c2babbf1ab4acf726961e73df21ca3fd4ed93cc1013ce4744308b9dc645d
   generated_at: 2027-04-10T10:00:00Z

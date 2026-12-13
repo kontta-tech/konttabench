@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_quarter
-    version: 14
+    version: 15
   seed: "2690303365491747935"
   seed_origin: public:v1.0:vat_quarter:ES-VI:1
 licence: CC-BY-4.0

@@ -1,12 +1,75 @@
-import { eur, fmt, pageHead, pct } from '../lib.mjs';
-import { more, pilotBars } from '../visuals.mjs';
+import { esc, eur, fmt, pageHead, pct } from '../lib.mjs';
+import { more, pilotBars, utcTime } from '../visuals.mjs';
+
+function costPilots(L, lang, pilots) {
+  const [p1, p2] = pilots;
+  const n = (v, d) => fmt(v, lang, d);
+  const table = (p, m) => `<div class="table-wrap" role="region" aria-label="${m.model}" tabindex="0"><table>
+    <caption>${m.model}<span>${L('Run by KonttaBench through the reference harness, one attempt per case.', 'Ejecutado por KonttaBench con el harness de referencia, un intento por caso.')}</span></caption>
+    <thead><tr><th scope="col">${L('Level', 'Nivel')}</th><th scope="col" class="n">${L('Cases', 'Casos')}</th><th scope="col" class="n">${L('Cost', 'Coste')}</th><th scope="col" class="n">${L('Mean latency', 'Latencia media')}</th><th scope="col" class="n">${L('Real / projected', 'Real / previsto')}</th></tr></thead>
+    <tbody>${m.levels.map((l) => `<tr><th scope="row">${l.level}</th><td class="n">${l.attempts}</td><td class="n">${eur(l.cost, lang, 3)}</td><td class="n">${n(l.latency_s, 1)} s</td><td class="n">${n(l.ratio, 2)}×</td></tr>`).join('')}</tbody>
+  </table></div>`;
+  const facts = (p) => `<ul class="chips big"><li class="chip">${p.cases} ${L('public cases', 'casos públicos')}</li><li class="chip">${p.models.length} ${L('public models', 'modelos públicos')}</li><li class="chip">${L('1 attempt', '1 intento')}</li><li class="chip">${L('output limit', 'límite de salida')} ${n(p.output_limit, 0)} ${L('tokens', 'tokens')}</li><li class="chip pay">${L('spent', 'gastado')} ${eur(p.total_eur, lang, 2)}</li><li class="chip">${L('projected', 'previsto')} ${eur(p.projected_eur, lang, 2)}</li></ul>`;
+  const links = (p) => `<p class="fine">${L('Preregistration and run files', 'Preregistro y ficheros de la ejecución')}: <a href="${p.url}" rel="noopener">${p.id}</a> · ${L('preregistration', 'preregistro')} <code>${p.preregistration_sha256.slice(0, 12)}…</code></p>`;
+  return `<li>
+      <time datetime="2026-12-12">${L('12 December 2026 · edition 1.0 · cost pilots', '12 de diciembre de 2026 · edición 1.0 · pilotos de coste')}</time>
+      <h2>${L('What a task costs, level by level', 'Lo que cuesta una tarea, nivel a nivel')}</h2>
+      <div class="prose">
+        <p>${L(`Before setting quotas we measured what the reference harness costs on the public set: ${p1.cases} public cases from L2 to L7, ${p1.models.length} public models run by KonttaBench, one attempt each, in two preregistered pilots.`, `Antes de fijar cupos medimos lo que cuesta el harness de referencia sobre el conjunto público: ${p1.cases} casos públicos de L2 a L7, ${p1.models.length} modelos públicos ejecutados por KonttaBench, un intento cada uno, en dos pilotos preregistrados.`)}</p>
+      </div>
+      <div class="notice" role="note"><p><strong>${L('Cost only.', 'Solo coste.')}</strong> ${L('Pass rates are not published and the models are not compared: both preregistrations forbid it. One attempt per case says nothing about reliability, and the costs differ because the models have different prices, not as a judgement of quality.', 'No se publican tasas de acierto ni se comparan los modelos: los dos preregistros lo prohíben. Un intento por caso no dice nada de la fiabilidad, y los costes difieren porque los modelos tienen precios distintos, no como juicio de calidad.')}</p></div>
+      <h3>${L('Pilot 1: the output limit was too short', 'Piloto 1: el límite de salida era demasiado corto')}</h3>
+      ${facts(p1)}
+      <div class="prose"><p>${L(`With a limit of ${n(p1.output_limit, 0)} output tokens per call, ${p1.truncated} of ${p1.attempts} attempts had their final answer cut mid-reply. Their cost is a lower bound, and the run measured the limit more than the work.`, `Con un límite de ${n(p1.output_limit, 0)} tokens de salida por llamada, ${p1.truncated} de ${p1.attempts} intentos tuvieron la respuesta final cortada a mitad. Su coste es una cota inferior, y la ejecución midió el límite más que el trabajo.`)}</p></div>
+      ${more(L, p1.models.map((m) => table(p1, m)).join(''), L('Cost per level, pilot 1', 'Coste por nivel, piloto 1'))}
+      ${links(p1)}
+      <h3 class="mt2">${L('Pilot 2: no truncation', 'Piloto 2: sin cortes')}</h3>
+      ${facts(p2)}
+      <div class="prose"><p>${L(`A new preregistration raised the limit to ${n(p2.output_limit, 0)} tokens. ${p2.truncated === 0 ? 'No answer was cut.' : `${p2.truncated} answers were cut.`} Closed-document levels (L2–L4) cost cents per case; the tool-environment levels (L5–L7) make up most of the bill. These figures set the quotas for paid runs.`, `Un preregistro nuevo subió el límite a ${n(p2.output_limit, 0)} tokens. ${p2.truncated === 0 ? 'No se cortó ninguna respuesta.' : `Se cortaron ${p2.truncated} respuestas.`} Los niveles de documentos cerrados (L2–L4) cuestan céntimos por caso; los del entorno de herramientas (L5–L7) son la mayor parte de la factura. Estas cifras fijan los cupos de las ejecuciones de pago.`)}</p></div>
+      ${p2.models.map((m) => table(p2, m)).join('')}
+      ${links(p2)}
+      <p class="fine">${L('Numbers read by the site build from the pilots’ results files. Costs recorded in euros from the provider’s prices on the run day.', 'Cifras leídas por la compilación de la web de los ficheros de resultados de los pilotos. Costes registrados en euros con los precios del proveedor el día de la ejecución.')} <a href="/data/pilots.json">pilots.json</a></p>
+    </li>`;
+}
+
+// 13 December 2026: coverage, modalities, commitment and review. Current figures come from the coverage export, the
+// modality manifest and the commitment; the earlier ones are the sim@14 export this site showed until that day.
+const BEFORE = { generator: 'konttabench-sim@14', built: 222, na: 25, excluded: 65 };
+const TERR = { 'ES-COMUN': ['common territory', 'territorio común'], 'ES-VI': ['Álava', 'Álava'], 'ES-BI': ['Bizkaia', 'Bizkaia'], 'ES-SS': ['Gipuzkoa', 'Gipuzkoa'], 'ES-NA': ['Navarra', 'Navarra'], 'ES-CN': ['Canary Islands', 'Canarias'] };
+
+function edition13(L, lang, href, data) {
+  const cov = data.coverage;
+  const n = cov.cells;
+  const cells = n.built + n.na + n.excluded;
+  const i = lang === 'es' ? 1 : 0;
+  const excl = cov.families.flatMap((f) => cov.territories.filter((t) => f.cells[t].status === 'excluded').map((t) => ({ f, t, c: f.cells[t] })));
+  const exclText = excl.map(({ f, t, c }) => `${esc(L(f.label_en, f.label_es))}, ${TERR[t][i]}: ${esc(L(c.reason_en, c.reason_es))}`).join('; ');
+  const m = data.modalities.counts;
+  const cm = data.commitment;
+  return `<li>
+      <time datetime="2026-12-13">${L('13 December 2026 · edition 1.0', '13 de diciembre de 2026 · edición 1.0')}</time>
+      <h2>${L('Foral rules and IGIC built, real-looking documents, and the hidden set committed', 'Normas forales e IGIC construidos, documentos con aspecto real y el conjunto oculto comprometido')}</h2>
+      <div class="prose">
+        <p>${L(`<strong>Coverage.</strong> With generator <code>${esc(cov.generator_version)}</code>, ${n.built} of the ${cells} cells (case type × territory) are built, up from ${BEFORE.built} with <code>${BEFORE.generator}</code>. All of the gain is in the four foral territories (Álava, Bizkaia, Gipuzkoa and Navarra) and in IGIC for the Canary Islands, whose rules were verified against the official texts. ${n.na} cells do not apply (${BEFORE.na} before) and ${n.excluded === 1 ? 'one remains excluded' : `${n.excluded} remain excluded`} (${BEFORE.excluded} before).`,
+          `<strong>Cobertura.</strong> Con el generador <code>${esc(cov.generator_version)}</code>, ${n.built} de las ${cells} celdas (tipo de caso × territorio) están construidas, frente a ${BEFORE.built} con <code>${BEFORE.generator}</code>. Todo el avance está en los cuatro territorios forales (Álava, Bizkaia, Gipuzkoa y Navarra) y en el IGIC de Canarias, cuyas reglas se verificaron con los textos oficiales. ${n.na} celdas no aplican (${BEFORE.na} antes) y ${n.excluded === 1 ? 'queda una excluida' : `quedan ${n.excluded} excluidas`} (${BEFORE.excluded} antes).`)}</p>
+        <p>${L(`<strong>What stays out, and why.</strong> ${exclText}. The official text does not settle it, so the cell is not scored rather than scored on a guess.`,
+          `<strong>Qué queda fuera, y por qué.</strong> ${exclText}. El texto oficial no lo resuelve, así que la celda no se puntúa en lugar de puntuarse con una suposición.`)}</p>
+        <p>${L(`<strong>Input modalities.</strong> Cases are now served as text, native PDF, scanned or photographed image or messy spreadsheet, rendered deterministically from the same data; the expected answers do not change. The public 1.0 set has ${m.text} text, ${m.pdf} PDF, ${m.image} image and ${m.xlsx} spreadsheet cases. A new robustness metric, the modality gap, compares the same case as text and rendered. <a href="${href('methodology')}#modalities">Methods</a>.`,
+          `<strong>Modalidades de entrada.</strong> Los casos se sirven ahora como texto, PDF nativo, imagen escaneada o fotografiada u hoja de cálculo desordenada, generados de forma determinista a partir de los mismos datos; las respuestas esperadas no cambian. El conjunto público 1.0 tiene ${m.text} casos de texto, ${m.pdf} de PDF, ${m.image} de imagen y ${m.xlsx} de hoja de cálculo. Una métrica de robustez nueva, la brecha de modalidad, compara el mismo caso como texto y renderizado. <a href="${href('methodology')}#modalities">Método</a>.`)}</p>
+        <p>${L(`<strong>The edition 1.0 commitment.</strong> We published the sha256 of the edition’s salt, of the rules and of the public and modality manifests, and fixed drand round ${cm.beacon.round}, expected on ${utcTime(cm.beacon.expected_time_utc, lang)}, to draw the ${fmt(cm.hidden_set.instances, lang)} hidden instances. The salt is revealed with the results. <a href="${href('methodology')}#commit-reveal">Hashes and how to verify them</a>.`,
+          `<strong>El compromiso de la edición 1.0.</strong> Publicamos el sha256 de la sal de la edición, de las reglas y de los manifests público y de modalidades, y fijamos la ronda ${cm.beacon.round} de drand, prevista para el ${utcTime(cm.beacon.expected_time_utc, lang)}, para sortear las ${fmt(cm.hidden_set.instances, lang)} instancias ocultas. La sal se revela con los resultados. <a href="${href('methodology')}#commit-reveal">Huellas y cómo verificarlas</a>.`)}</p>
+        <p>${L(`<strong>Expert review.</strong> No tax or accounting professional has reviewed the cases yet. We opened a programme for them to check a stratified sample of the public set, in batches of one to two hours, with a blind double review on a subset and public credit with consent. <a href="${href('review')}">How to take part</a>.`,
+          `<strong>Revisión experta.</strong> Ningún profesional de la fiscalidad o la contabilidad ha revisado aún los casos. Abrimos un programa para que comprueben una muestra estratificada del conjunto público, en lotes de una a dos horas, con doble revisión ciega en una parte y reconocimiento público con consentimiento. <a href="${href('review')}">Cómo participar</a>.`)}</p>
+      </div>
+    </li>`;
+}
 
 export default {
   slug: 'lab-notes',
   title: { en: 'Lab notes', es: 'Notas de laboratorio' },
   description: {
-    en: 'The v0.1 and v0.1.1 pilot runs, with real numbers: Kontta’s system went from 0 of 10 to 5 of 10 tasks at pass^3, with no P0 error, three P1 attempts and €0.052 per attempt.',
-    es: 'Las ejecuciones piloto v0.1 y v0.1.1, con cifras reales: el sistema de Kontta pasó de 0 de 10 a 5 de 10 tareas en pass^3, sin errores P0, con tres intentos P1 y 0,052 € por intento.',
+    en: 'The 1.0 cost pilots (cost and latency per level, no pass rates) and the v0.1 and v0.1.1 pilot runs, with real numbers: Kontta’s system went from 0 of 10 to 5 of 10 tasks at pass^3, with no P0 error, three P1 attempts and €0.052 per attempt.',
+    es: 'Los pilotos de coste de la 1.0 (coste y latencia por nivel, sin tasas de acierto) y las ejecuciones piloto v0.1 y v0.1.1, con cifras reales: el sistema de Kontta pasó de 0 de 10 a 5 de 10 tareas en pass^3, sin errores P0, con tres intentos P1 y 0,052 € por intento.',
   },
   render({ L, lang, href, data }) {
     const lb = data.leaderboard;
@@ -24,8 +87,10 @@ export default {
     })}
 <section class="section"><div class="wrap split">
   <aside class="side"><p class="badge pilot">${L('Pilot · not a ranking', 'Piloto · no es una clasificación')}</p>
-  <p class="fine mt1">${L('One family, 10 scored tasks, 3 attempts each. Nothing here supports a claim about other families or a public comparison between systems.', 'Una familia, 10 tareas puntuadas, 3 intentos cada una. Nada de esto permite afirmar algo sobre otras familias ni comparar sistemas en público.')}</p></aside>
+  <p class="fine mt1">${L('Pilots measure the pipeline and its cost. Nothing here supports a ranking or a public comparison between systems or models.', 'Los pilotos miden el proceso y su coste. Nada de esto permite una clasificación ni una comparación pública entre sistemas o modelos.')}</p></aside>
   <ol class="log">
+    ${edition13(L, lang, href, data)}
+    ${costPilots(L, lang, data.pilots)}
     <li>
       <time datetime="2026-12-10">${L('10 December 2026 · edition v0.1', '10 de diciembre de 2026 · edición v0.1')}</time>
       <h2>${L('The first preregistered run: zero out of ten', 'La primera ejecución preregistrada: cero de diez')}</h3>

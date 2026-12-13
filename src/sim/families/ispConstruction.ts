@@ -46,8 +46,11 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   }
   if (imp.distractors) mutations.push('adjacent_period_documents');
   let illegible: Invoice | undefined;
-  if (imp.missing) {
-    illegible = mr.pick(invoices.filter((i) => i.date >= q.from && i.date <= q.to && i.lines[0]!.tax_key === 'isp_construction_acquired'));
+  // With adjacent-period distractors every subcontractor invoice may fall outside the quarter: then there is nothing to
+  // make unreadable (hidden-draw fix; instances that had a candidate are unchanged).
+  const unreadablePool = invoices.filter((i) => i.date >= q.from && i.date <= q.to && i.lines[0]!.tax_key === 'isp_construction_acquired');
+  if (imp.missing && unreadablePool.length > 0) {
+    illegible = mr.pick(unreadablePool);
     mutations.push('subcontractor_invoice_amounts_unreadable');
   }
   const docs = invoices.map((i) => invoiceDoc('', i, parties, { illegible: i === illegible, noteRng: mr }));

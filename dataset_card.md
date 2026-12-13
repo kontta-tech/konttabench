@@ -7,7 +7,7 @@ rule used to derive the expected answer cites its legal source.
 
 - Website and method: <https://konttabench.org>
 - Code (harness, simulator, oracles, scorers; Apache-2.0): <https://github.com/kontta-tech/konttabench>
-- Run it: `npx konttabench@1.0.1 --help`, `pip install konttabench==1.0.1`, or the Docker image `konttabench:1.0.1`
+- Run it: `npx konttabench@1.1.0 --help`, `pip install konttabench==1.1.0`, or the Docker image `konttabench:1.1.0`
   built from the repository.
 
 ## Canary
@@ -48,7 +48,15 @@ errors. The response format a system must answer with is in `docs/response-contr
 ## The hidden set
 
 Three quarters of the edition's tasks are hidden. They are drawn at evaluation time from a public randomness beacon
-(drand) and a salt whose hash is committed before the draw. They are never distributed, here or anywhere else.
+(drand) and a salt whose hash is committed before the draw. They are never distributed, here or anywhere else. For
+edition 1.0 the commitment is `manifests/v1.0/commitment.json` in the code repository: 900 hidden instances, drawn
+from drand round 6819446.
+
+## Input modalities
+
+The cases here are the text form. Each public case also has an assigned input modality (100 text, 80 PDF, 78 image,
+42 spreadsheet), recorded in `manifests/v1.0/public.modalities.json` of the code repository; `konttabench export`
+writes the rendered files. Only the input changes: the expected answer is the same.
 
 ## Limits
 

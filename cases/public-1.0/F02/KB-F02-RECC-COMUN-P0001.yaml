@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_cash_accounting
-    version: 14
+    version: 15
   seed: "7614439114398877964"
   seed_origin: public:v1.0:vat_cash_accounting:ES-COMUN:1
 licence: CC-BY-4.0

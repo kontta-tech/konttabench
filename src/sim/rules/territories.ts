@@ -8,10 +8,15 @@ import { IRPF_WAVE9, LSC_WAVE9, PGC_WAVE9, VAT_WAVE9 } from './wave9';
 import { AEAT_DEADLINES, ATC_DEADLINES, NA_CIT_WAVE8, SS_PAYROLL_WAVE8 } from './wave8';
 import { CIT_WAVE7, IGIC_WAVE7, IRPF_WAVE7, PGC_WAVE7, VAT_WAVE7 } from './wave7';
 import { IRPF_WAVE3, NA_CIT_WAVE4, NA_WHT_ANNUAL, PGC_WAVE4, SS_WHT_ANNUAL, VAT_WAVE3 } from './wave3';
+import { BI_INFORMATIVE, BI_IRPF_INSTALMENT, BI_PAYROLL, BI_WITHHOLDING, CONCIERTO_VAT_EXTRA, CONVENIO_VAT_EXTRA, NA_INFORMATIVE, NA_IRPF_INSTALMENT, NA_PAYROLL, NA_SIMPLIFIED, SS_INFORMATIVE, SS_IRPF_INSTALMENT, SS_SIMPLIFIED, VI_349, VI_IRPF_INSTALMENT, VI_PAYROLL, VI_SIMPLIFIED, VI_WHT_ANNUAL, BI_SIMPLIFIED, BI_VAT_TEXT, SS_VAT_TEXT, VI_347, VI_VAT_TEXT, VI_DEFERRAL, BI_DEFERRAL, SS_DEFERRAL, NA_DEFERRAL, CN_IGIC_ENV } from './forales';
+import { BI_DEADLINES, NA_DEADLINES, SS_DEADLINES, VI_DEADLINES } from './foralDeadlines';
+import { BI_CIT, NA_CIT_INSTALMENT, NA_NO_CAPITALISATION_READ, SS_CIT, VI_CIT, basqueCapitalisation, basqueCitInstalment, basqueCitRates, basqueAdjustments, basqueParticipation, basqueRelatedParty } from './foralCit';
 import type { Exclusion, Rule, RulePack } from './types';
 import type { SimTerritory } from '../types';
 
 const byId = (rules: Rule[]): Record<string, Rule> => Object.fromEntries(rules.map((x) => [x.id, x]));
+/** Drops the exclusions of generators that are now built in the territory. */
+const except = (list: Exclusion[], ...built: string[]): Exclusion[] => list.filter((e) => !built.includes(e.generator));
 
 const CONCIERTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-9969';
 const CONVENIO = 'https://www.boe.es/buscar/act.php?id=BOE-A-1990-31117';
@@ -51,7 +56,6 @@ const convenioExaccion: Rule = r({
   reasoning: 'Art. 33 of the Convenio assigns small companies domiciled in Navarra to the Comunidad Foral: domicile in Navarra and turnover below 12 M €, so the whole quota is paid to Navarra.',
 });
 
-const BIZKAIA_BLOCKED = 'every bizkaia.eus page (Decreto Foral 47/2014 consolidated PDF, «Normativa vigente IRPF», FAQ pages, BOB) answered with a human-verification page to automated reads on 2026-12-12, so no Bizkaia text could be read';
 
 const IGIC_NA: Exclusion = { generator: 'igic_quarter', kind: 'na', reason: 'IGIC applies only in Canarias.', short_en: 'IGIC applies only in Canarias', short_es: 'El IGIC solo se aplica en Canarias' };
 const IGIC_SPECIAL_NA: Exclusion = { generator: 'igic_special', kind: 'na', reason: 'IGIC applies only in Canarias.', short_en: 'IGIC applies only in Canarias', short_es: 'El IGIC solo se aplica en Canarias' };
@@ -66,35 +70,19 @@ const WAVE7_FORAL = (who: string): Exclusion[] => [
 /** Wave 9 generators built only from state texts: foral IRPF and the foral side of the OSS were not read. */
 const WAVE9_FORAL = (who: string): Exclusion[] => [
   { generator: 'self_employed_simplified', kind: 'excluded', short_en: 'Foral personal income tax: its simplified estimation was not read', short_es: 'IRPF foral: su estimación simplificada no se leyó', reason: `${who}: the personal income tax of individuals is foral; its simplified direct estimation rules were not read in wave 9.` },
-  { generator: 'oss_electronic_services', kind: 'excluded', short_en: 'How the foral agreement handles OSS operations was not read', short_es: 'No se leyó cómo trata el régimen foral las operaciones de la ventanilla única', reason: `${who}: the OSS return (369) is filed with the AEAT; how the Concierto/Convenio assigns these operations to the foral treasury was not read in wave 9.` },
 ];
 /** Wave 10 environment tasks: built on the state VAT and withholding quarters. */
-const ENV_FORAL = (who: string, closeBuilt = true): Exclusion[] => [
-  ...(closeBuilt ? [] : [{ generator: 'env_quarter_close', kind: 'excluded' as const, short_en: 'The Bizkaia withholding text could not be read', short_es: 'No se pudo leer el texto de retenciones de Bizkaia', reason: `${who}: the L6 quarter close needs the withholding quarter, which is not built in Bizkaia (texts blocked by human verification).` }]),
-  { generator: 'env_cash_planning', kind: 'excluded', short_en: 'Environment task built on the state calendar only', short_es: 'Tarea de entorno construida solo sobre el calendario estatal', reason: `${who}: the L7 cash planning uses the state withholding return and the AEAT 2026 calendar; the foral ones were not combined in wave 10.` },
-];
-/** Audit D3: no foral VAT law was read, so VAT research questions are not asked in VI, BI and SS (Navarra keeps LFIS items). */
-const RESEARCH_FORAL = (who: string): Exclusion => ({ generator: 'normative_research', kind: 'excluded', short_en: 'The foral VAT and tax texts with their own numbering were not read', short_es: 'No se leyeron los textos forales con su propia numeración', reason: `${who}: research questions cite the precept itself; the foral VAT decree and the foral tax laws of this territory were not read, and a LIVA citation is not the foral legal basis.` });
 const ENV_CN: Exclusion[] = [
-  { generator: 'env_vat_investigation', kind: 'excluded', short_en: 'IGIC version of the environment task not built', short_es: 'No se construyó la versión IGIC de la tarea de entorno', reason: 'Canarias: the L5 investigation is built on the VAT quarter; an IGIC version was not built in wave 10.' },
-  { generator: 'env_quarter_close', kind: 'excluded', short_en: 'IGIC version of the environment task not built', short_es: 'No se construyó la versión IGIC de la tarea de entorno', reason: 'Canarias: the L6 quarter close is built on the VAT 303; an IGIC 420 version was not built in wave 10.' },
   { generator: 'env_vat_inspection', kind: 'na', short_en: 'Canarias is outside the VAT territory (IGIC applies)', short_es: 'Canarias está fuera del territorio del IVA (se aplica el IGIC)', reason: 'Canarias is outside the VAT territory; the L6 inspection response is built on the VAT deduction rule (LIVA art. 97); the IGIC equivalent was not read.' },
 ];
 const OUTSIDE_VAT_W9 = (generator: string, what: string): Exclusion => ({ generator, kind: 'na', short_en: 'Canarias is outside the VAT territory (IGIC applies)', short_es: 'Canarias está fuera del territorio del IVA (se aplica el IGIC)', reason: `Canarias is outside the VAT territory; ${what} were not read in wave 9.` });
 const OUTSIDE_VAT_W7 = (generator: string, what: string): Exclusion => ({ generator, kind: 'na', short_en: 'Canarias is outside the VAT territory (IGIC applies)', short_es: 'Canarias está fuera del territorio del IVA (se aplica el IGIC)', reason: `Canarias is outside the VAT territory; ${what} were not read in wave 7.` });
 
-/** `cit`: [full reason, short English reason, short Spanish reason]. `en`/`es`: short reasons for 347/349. */
-const NO_FORAL_INFORMATIVE = (who: string, cit: [string, string, string], en = 'The foral official text could not be verified', es = 'No se pudo verificar el texto oficial foral'): Exclusion[] => [
-  { generator: 'ops347', kind: 'excluded', short_en: en, short_es: es, reason: `${who}: the annual return of operations with third parties is a foral form; its 2026 threshold, amount (VAT included or not) and exclusions were not confirmed from an official foral text.` },
-  { generator: 'ops349', kind: 'excluded', short_en: en, short_es: es, reason: `${who}: the foral recapitulative statement of intra-EU operations (periodicity, keys) was not confirmed from an official foral text.` },
-  { generator: 'cit_instalment', kind: 'excluded', short_en: cit[1], short_es: cit[2], reason: cit[0] },
-];
 
 const NOT_READ_EN = 'The official text for this territory was not read in wave 2';
 const NOT_READ_ES = 'El texto oficial de este territorio no se leyó en la ola 2';
 const WAVE2_FORAL = (who: string, annualWithholdingBuilt = false, citAdjustmentsBuilt = false): Exclusion[] => [
   { generator: 'cit_quota', kind: 'excluded', short_en: 'Foral corporate tax: its rates were not read', short_es: 'Impuesto sobre Sociedades foral: sus tipos no se leyeron', reason: `${who}: corporate income tax is foral; its 2026 rates were not read.` },
-  { generator: 'import_vat', kind: 'excluded', short_en: 'Import VAT collection in this territory was not read', short_es: 'No se leyó cómo se exige aquí el IVA de importación', reason: `${who}: how the Concierto/Convenio assigns the collection of import VAT was not read.` },
   { generator: 'capitalisation_reserve', kind: 'excluded', short_en: 'Foral corporate tax: its capitalisation rule was not read', short_es: 'Impuesto sobre Sociedades foral: su norma no se leyó', reason: `${who}: corporate income tax is foral; its equivalent of the capitalisation reserve was not read.` },
   { generator: 'self_employed_130', kind: 'excluded', short_en: 'Foral personal income tax: its instalment rule was not read', short_es: 'IRPF foral: su norma de pagos fraccionados no se leyó', reason: `${who}: the personal income tax of individuals is foral; the foral instalment article was not read.` },
   ...(annualWithholdingBuilt ? [] : [{ generator: 'withholding_annual', kind: 'excluded', short_en: NOT_READ_EN, short_es: NOT_READ_ES, reason: `${who}: the foral annual withholding summary (regulation article and form) was not read in the foral text.` } as Exclusion]),
@@ -123,10 +111,9 @@ const BI: RulePack = {
   territory: 'ES-BI',
   fiscal_year: 2026,
   administration: 'Hacienda Foral de Bizkaia',
-  rules: byId([...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12, concierto, conciertoExaccion, ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9]),
-  excluded: [RESEARCH_FORAL('Bizkaia'), ...ENV_FORAL('Bizkaia', false), ...WAVE9_FORAL('Bizkaia'), ...WAVE2_FORAL('Bizkaia'), ...WAVE7_FORAL('Bizkaia'), 
-    ...NO_FORAL_INFORMATIVE('Bizkaia', [`Bizkaia: the foral corporate income tax regulates its own payments on account; ${BIZKAIA_BLOCKED}.`, 'The Bizkaia official text could not be read and verified', 'No se pudo leer ni verificar el texto oficial de Bizkaia'], 'The Bizkaia official text could not be read and verified', 'No se pudo leer ni verificar el texto oficial de Bizkaia'),
-    { generator: 'withholding_quarter', kind: 'excluded', short_en: 'The Bizkaia official text could not be read and verified', short_es: 'No se pudo leer ni verificar el texto oficial de Bizkaia', reason: `Bizkaia: the withholding timing rule and rates (Decreto Foral 47/2014) were only known from search summaries of official FAQ pages; ${BIZKAIA_BLOCKED}. Removed on 2026-12-12 until the decree can be read.` },
+  rules: byId([...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE5, ...VAT_WAVE6, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12, concierto, conciertoExaccion, ...CONCIERTO_VAT_EXTRA, ...BI_WITHHOLDING, ...BI_INFORMATIVE, BI_PAYROLL, BI_IRPF_INSTALMENT, BI_SIMPLIFIED, BI_DEADLINES, BI_VAT_TEXT, BI_DEFERRAL, basqueCitRates(BI_CIT), basqueCitInstalment(BI_CIT, 'autoliquidación'), ...basqueCapitalisation(BI_CIT, undefined), basqueParticipation(BI_CIT), basqueRelatedParty(BI_CIT, 'a) Una entidad y sus socios o partícipes.', '100'), ...basqueAdjustments(BI_CIT, { taxExpense: 'Los derivados de la contabilización del Impuesto sobre Sociedades', impairmentWhen: 'cuando, en la fecha de finalización del plazo máximo para formular cuentas anuales concurra alguna de las siguientes circunstancias', concurso: 'Que el deudor esté declarado en situación de concurso', formulationDate: true }), ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9]),
+  excluded: [...except(WAVE9_FORAL('Bizkaia'), 'self_employed_simplified'), ...except(WAVE2_FORAL('Bizkaia', true), 'cit_quota', 'capitalisation_reserve', 'cit_adjustments', 'self_employed_130'), ...except(WAVE7_FORAL('Bizkaia'), 'payroll_withholding', 'participation_exemption', 'related_party_valuation', 'filing_deadline'), 
+    { generator: 'ops347', kind: 'na', short_en: 'Companies keeping the Bizkaia LROE do not file the 347', short_es: 'Quien lleva el LROE de Bizkaia no presenta el 347', reason: 'Bizkaia: Decreto Foral 205/2008 art. 39 undecies.1 obliges every corporate tax payer to keep the libro registro de operaciones económicas (LROE), and art. 43 e) excludes those who must keep it from the annual return of operations with third parties (consolidated text «Última modificación normativa: 10/10/2026», read 2026-12-13).' },
     IGIC_NA,
   ],
 };
@@ -142,10 +129,23 @@ const SS: RulePack = {
   fiscal_year: 2026,
   administration: 'Hacienda Foral de Gipuzkoa',
   rules: byId([
-    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
+    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE5, ...VAT_WAVE6, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
     concierto,
     conciertoExaccion,
+    ...CONCIERTO_VAT_EXTRA,
+    ...SS_INFORMATIVE,
     SS_WHT_ANNUAL,
+    SS_IRPF_INSTALMENT,
+    SS_SIMPLIFIED,
+    SS_DEADLINES,
+    SS_VAT_TEXT,
+    SS_DEFERRAL,
+    basqueCitRates(SS_CIT),
+    basqueCitInstalment(SS_CIT, 'autoliquidación'),
+    ...basqueCapitalisation(SS_CIT, 'Las aportaciones de los socios.'),
+    basqueParticipation(SS_CIT),
+    basqueRelatedParty(SS_CIT, 'a) Una entidad y sus socios y socias o partícipes.', '100'),
+    ...basqueAdjustments(SS_CIT, { taxExpense: 'Los derivados de la contabilización del impuesto sobre sociedades', impairmentWhen: 'cuando en el momento del devengo del impuesto concurra alguna de las siguientes circunstancias', concurso: 'Que la persona deudora esté declarada en situación de concurso', formulationDate: false }),
     ...SS_PAYROLL_WAVE8,
     ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9,
     r({
@@ -186,8 +186,7 @@ const SS: RulePack = {
       reasoning: 'Business premises rent: 19 % on the rent without VAT.',
     }),
   ]),
-  excluded: [RESEARCH_FORAL('Gipuzkoa'), ...ENV_FORAL('Gipuzkoa'), ...WAVE9_FORAL('Gipuzkoa'), ...WAVE2_FORAL('Gipuzkoa', true), ...WAVE7_FORAL('Gipuzkoa').filter((e) => e.generator !== 'payroll_withholding'), 
-    ...NO_FORAL_INFORMATIVE('Gipuzkoa', ['Gipuzkoa: the foral pago fraccionado (modelo 203, Norma Foral 2/2014 art. 130 bis) is not due by entities that are «microempresa o pequeña empresa» and is paid only in October (Diputación modelo 203 page, read 2026-12-12); its base and percentage for medium companies were not read, and the art. 40.2 LIS rule does not apply.', 'Small companies are exempt under the foral rule; its percentage could not be verified', 'Las pequeñas empresas están exentas según la norma foral; su porcentaje no se pudo verificar']),
+  excluded: [...except(WAVE9_FORAL('Gipuzkoa'), 'self_employed_simplified'), ...except(WAVE2_FORAL('Gipuzkoa', true), 'cit_quota', 'capitalisation_reserve', 'cit_adjustments', 'self_employed_130'), ...except(WAVE7_FORAL('Gipuzkoa'), 'payroll_withholding', 'participation_exemption', 'related_party_valuation', 'filing_deadline'), 
     IGIC_NA,
   ],
 };
@@ -200,9 +199,25 @@ const VI: RulePack = {
   fiscal_year: 2026,
   administration: 'Hacienda Foral de Álava',
   rules: byId([
-    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
+    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE5, ...VAT_WAVE6, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
     concierto,
     conciertoExaccion,
+    ...CONCIERTO_VAT_EXTRA,
+    ...VI_349,
+    ...VI_347,
+    VI_WHT_ANNUAL,
+    VI_PAYROLL,
+    VI_IRPF_INSTALMENT,
+    VI_SIMPLIFIED,
+    VI_DEADLINES,
+    VI_VAT_TEXT,
+    VI_DEFERRAL,
+    basqueCitRates(VI_CIT),
+    basqueCitInstalment(VI_CIT, 'declaración'),
+    ...basqueCapitalisation(VI_CIT, 'Las aportaciones de las socias y los socios.'),
+    basqueParticipation(VI_CIT),
+    basqueRelatedParty(VI_CIT, 'a) Una entidad y sus socios o partícipes.', 'ciento'),
+    ...basqueAdjustments(VI_CIT, { taxExpense: 'Los derivados de la contabilización del Impuesto sobre Sociedades', impairmentWhen: 'cuando, en la fecha de finalización del plazo máximo para formular cuentas anuales concurra alguna de las siguientes circunstancias', concurso: 'Que el deudor esté declarado en situación de concurso', formulationDate: true }),
     ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9,
     r({
       id: 'wht.timing.payment',
@@ -231,8 +246,8 @@ const VI: RulePack = {
       reasoning: 'Business premises rent: 19 % on the rent without VAT.',
     }),
   ]),
-  excluded: [RESEARCH_FORAL('Álava'), ...ENV_FORAL('Álava'), ...WAVE9_FORAL('Álava'), ...WAVE2_FORAL('Álava'), ...WAVE7_FORAL('Álava'), 
-    ...NO_FORAL_INFORMATIVE('Álava', ['Álava: under Norma Foral 37/2013 art. 130 bis the pago fraccionado is due only by medium and large companies («No deberán presentar pago fraccionado las entidades que tengan la consideración de microempresa» …, Diputación information sheet read 2026-12-12); its base and percentage were not read, and the art. 40.2 LIS rule does not apply.', 'Small companies are exempt under the foral rule; its percentage could not be verified', 'Las pequeñas empresas están exentas según la norma foral; su porcentaje no se pudo verificar']),
+  excluded: [...except(WAVE9_FORAL('Álava'), 'self_employed_simplified'), ...except(WAVE2_FORAL('Álava', true), 'cit_quota', 'capitalisation_reserve', 'cit_adjustments', 'self_employed_130'), ...except(WAVE7_FORAL('Álava'), 'payroll_withholding', 'participation_exemption', 'related_party_valuation', 'filing_deadline'), 
+    
     IGIC_NA,
   ],
 };
@@ -247,9 +262,17 @@ const NA: RulePack = {
   fiscal_year: 2026,
   administration: 'Hacienda Foral de Navarra',
   rules: byId([
-    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
+    ...STATE_VAT, ...STATE_VAT_WAVE2, ...VAT_WAVE3, ...VAT_WAVE5, ...VAT_WAVE6, ...VAT_WAVE7, ...VAT_WAVE9, ...VAT_WAVE12,
     convenio,
     convenioExaccion,
+    ...CONVENIO_VAT_EXTRA,
+    ...NA_INFORMATIVE,
+    NA_PAYROLL,
+    NA_CIT_INSTALMENT,
+    NA_IRPF_INSTALMENT,
+    NA_SIMPLIFIED,
+    NA_DEADLINES,
+    NA_DEFERRAL,
     ...NA_CIT_WAVE4, ...NA_CIT_WAVE6, ...NA_CIT_WAVE8,
     NA_WHT_ANNUAL,
     ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9,
@@ -289,8 +312,8 @@ const NA: RulePack = {
       reasoning: 'Business premises are urban property: 19 % on the rent without VAT.',
     }),
   ]),
-  excluded: [...ENV_FORAL('Navarra'), ...WAVE9_FORAL('Navarra'), ...WAVE2_FORAL('Navarra', true, true).filter((e) => e.generator !== 'cit_quota'), ...WAVE7_FORAL('Navarra').filter((e) => e.generator !== 'participation_exemption' && e.generator !== 'related_party_valuation'), 
-    ...NO_FORAL_INFORMATIVE('Navarra', ['Navarra: the foral pago fraccionado (modelo S91, Ley Foral 26/2016 art. 68) is computed «en función de la cuota efectiva del último periodo impositivo cerrado» and paid only in October for companies under Navarra law (Gobierno de Navarra S91 page, read 2026-12-12); the article text and its percentage could not be read, and the art. 40.2 LIS rule does not apply.', 'The Navarra rule differs and its percentage could not be verified', 'La norma de Navarra es distinta y su porcentaje no se pudo verificar']),
+  excluded: [...except(WAVE9_FORAL('Navarra'), 'self_employed_simplified'), ...except(WAVE2_FORAL('Navarra', true, true), 'cit_quota', 'capitalisation_reserve', 'self_employed_130'),
+    { generator: 'capitalisation_reserve', kind: 'na', short_en: 'Navarra corporate tax has no capitalisation reserve', short_es: 'El Impuesto sobre Sociedades de Navarra no tiene reserva de capitalización', reason: `Navarra: no capitalisation reserve exists in Ley Foral 26/2016. ${NA_NO_CAPITALISATION_READ}` }, ...except(WAVE7_FORAL('Navarra'), 'participation_exemption', 'related_party_valuation', 'payroll_withholding', 'filing_deadline'), 
     IGIC_NA,
   ],
 };
@@ -327,13 +350,13 @@ const CN: RulePack = {
       basis: 'convention',
       reasoning: 'The convention is stated in the prompt so the period is not a matter of interpretation, without relying on the IGIC deduction-period rule.',
     }),
-    ...STATE_WITHHOLDING, ...WHT_WAVE2, ...IRPF_WAVE3,
+    ...STATE_WITHHOLDING, ...WHT_WAVE2, ...IRPF_WAVE3, ...CN_IGIC_ENV,
     ...STATE_CIT, ...CIT_WAVE2, ...CIT_WAVE5, ...CIT_WAVE6, ...CIT_WAVE7, ...IRPF_WAVE7, ...IRPF_WAVE9, ...IGIC_WAVE7, ...AEAT_DEADLINES, ...LGT_WAVE11, ...ATC_DEADLINES,
     ...PGC, ...PGC_WAVE2, ...PGC_WAVE4, ...PGC_WAVE5, ...PGC_WAVE6, ...PGC_WAVE7, ...PGC_WAVE9, ...LSC_WAVE9,
   ]),
   excluded: [...ENV_CN, ...WAVE2_CN, OUTSIDE_VAT_W9('place_of_supply_services', 'the IGIC place-of-supply rules'), OUTSIDE_VAT_W9('oss_electronic_services', 'the IGIC treatment of electronic services'), OUTSIDE_VAT_W9('vat_cash_accounting', 'the IGIC cash-accounting regime'), OUTSIDE_VAT_W9('vat_advance_payments', 'the IGIC accrual rules for advances'), OUTSIDE_VAT_W7('vat_accrual', 'the IGIC accrual rules'), OUTSIDE_VAT_W7('vat_exempt_leases', 'the IGIC exemptions for leases'), 
     { generator: 'vat_quarter', kind: 'na', short_en: 'Canarias is outside the VAT territory (IGIC applies)', short_es: 'Canarias está fuera del territorio del IVA (se aplica el IGIC)', reason: 'Canarias is outside the VAT territory; IGIC applies (igic_quarter).' },
-    { generator: 'ops347', kind: 'excluded', short_en: 'How IGIC enters the amount could not be verified in the official text', short_es: 'No se pudo verificar en el texto oficial cómo entra el IGIC en el importe', reason: 'Canarias: how IGIC enters the 347 amount was not confirmed from an official source (the AEAT «Importe de las operaciones» page, read 2026-12-12, does not mention IGIC).' },
+    { generator: 'ops347', kind: 'excluded', short_en: 'RGAT DA 6ª uses the IGIC base but does not say if IGIC is added', short_es: 'La DA 6ª del RGAT usa la base del IGIC pero no dice si se suma el IGIC', reason: 'Canarias: RD 1065/2007 DA 6ª (BOE consolidated text, «Última modificación: 07 de octubre de 2026», read 2026-12-13) sets the amount of operations made in Canarias by «las normas vigentes de determinación de la base imponible del Impuesto General Indirecto Canario» and disapplies art. 34.2.c); art. 34.2.a) adds only VAT quotas. Orden EHA/3012/2008 (consolidated, «Última modificación: 12 de diciembre de 2025») and its amending orders up to HAC/1431/2025, the AEAT record design and the AEAT 347 instruction and FAQ pages («Importe de las operaciones», updated 08/09/2026) were searched on 2026-12-13 and do not mention IGIC. No official text says whether the IGIC charged is added.' },
     { generator: 'ops349', kind: 'na', short_en: 'No intra-EU VAT operations in Canarias', short_es: 'En Canarias no hay operaciones intracomunitarias de IVA', reason: 'Canarias is outside the EU VAT territory: no intra-EU operations in the VAT sense.' },
   ],
 };

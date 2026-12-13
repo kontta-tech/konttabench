@@ -52,7 +52,7 @@ describe('public set', () => {
     expect([...terr].sort()).toEqual(['ES-BI', 'ES-CN', 'ES-COMUN', 'ES-NA', 'ES-SS', 'ES-VI']);
     const statuses = pub.map((g) => g.oracle.status);
     expect(statuses.filter((s) => s === 'needs_input').length).toBeGreaterThan(10);
-    expect(composition(pub).vat_quarter!.total).toBe(10);
+    expect(composition(pub).vat_quarter!.total).toBe(5);
   });
   it('the committed public set is byte-identical to a regeneration (determinism)', () => {
     const m = loadManifest(join(PKG, 'manifests', 'v1.0', 'public.json'));
