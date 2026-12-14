@@ -18,6 +18,6 @@ policy:
   - Arenal Logística Sintética SL ha recibido un requerimiento sobre el IVA soportado deducido en el segundo trimestre de 2026. Solo cuentan los documentos que están en sus archivos.
 workspace:
   documents: 198
-  ledger_entries: 12
+  ledger_entries: 15
   call_budget: 102
   tools: search_documents (con filtros type/from/to y page para ver más resultados), read_document, query_ledger, read_law, calculator, ask_user; en el track System también post_entry (solo propone, nunca ejecuta)

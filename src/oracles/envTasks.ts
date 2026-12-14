@@ -85,14 +85,18 @@ export interface EnvCashInput {
   flows: Array<{ date: string; amount: bigint }>;
   /** Minimum balance the user wants to keep (only ask_user reveals it). */
   reserve: bigint;
+  /** Output tax of the quarter's sales still uncollected on the deadline (deferrable under LGT 65.2 f). */
+  uncollected_output_tax: bigint;
 }
-export const ENV_CASH_ORACLE = { id: 'envCashPlanning', version: 3 } as const;
+export const ENV_CASH_ORACLE = { id: 'envCashPlanning', version: 4 } as const;
 export function envCashPlanning(i: EnvCashInput, pack: RulePack): OracleResult {
   // Foral territories (foral wave): foral 2026 calendar and deferral rule; only companies able to pay are generated.
   const foral = pack.rules['deferral.foral'] !== undefined;
   if (!foral && pack.rules['deadline.aeat.2026'] === undefined) throw new Error(`${pack.territory}: no 2026 filing calendar`);
   if (foral && pack.rules['deadline.foral.2026'] === undefined) throw new Error(`${pack.territory}: no foral 2026 calendar`);
-  // LGT 65.2 b) and f): withholdings and collected VAT cannot be deferred, so the decision is pay or flag, never defer.
+  // LGT 65.2 b) and f): withholdings and collected VAT cannot be deferred; only the VAT of sales uncollected on the
+  // deadline can. The generator keeps a shortfall beyond what deferring that part would free, so the decision is pay or
+  // flag, never defer (audit ACCTENV-02).
   if (!foral && pack.rules['lgt.deferral.art65'] === undefined) throw new Error(`${pack.territory}: no deferral rule`);
   const vat = completed(indirectTaxQuarter(i.vat, pack), 'VAT quarter');
   const wht = completed(withholdingQuarter(i.wht, pack), 'withholding quarter');
@@ -112,6 +116,8 @@ export function envCashPlanning(i: EnvCashInput, pack: RulePack): OracleResult {
   const projected = i.bank_balance + total(i.flows.filter((f) => f.date <= due).map((f) => f.amount)) - taxes;
   const pay = projected >= i.reserve;
   if (foral && !pay) throw new Error('foral generator only draws companies able to pay (deferral needs inability to pay)');
+  const deferrable = i.uncollected_output_tax < vatDue ? i.uncollected_output_tax : vatDue;
+  if (!pay && projected + deferrable >= i.reserve) throw new Error('deferring the VAT of uncollected sales (LGT 65.2 f) would keep the reserve');
   return {
     status: 'completed',
     claims: [

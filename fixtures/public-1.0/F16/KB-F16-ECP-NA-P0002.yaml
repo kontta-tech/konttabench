@@ -5,18 +5,18 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2026-10-03T09:00:00Z
 company:
-  name: Tamarán Logística Sintética SL
-  tax_id: B71518781
+  name: Vega Industrial Sintética SL
+  tax_id: B71375323
   legal_form: SL
   territory: ES-NA
-  activity: distribución de material de oficina
-  employees: 8
+  activity: ingeniería y proyectos
+  employees: 4
 policy:
   - La empresa tiene derecho a deducir el 100 % del IVA soportado (sin prorrata ni regímenes especiales).
   - Las cuotas repercutidas se imputan al trimestre de la fecha de la factura; las facturas recibidas se deducen en el trimestre de su fecha de factura.
   - "Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral."
-  - "Para la previsión solo cuentan los cobros y pagos firmes: las facturas pendientes se cobran o pagan en su fecha de vencimiento (las ya vencidas, el mismo día de referencia); las previsiones comerciales no confirmadas no cuentan."
+  - "Para la previsión solo cuentan los cobros y pagos firmes: las facturas del trimestre aún no cobradas o pagadas a la fecha de referencia y las facturas de alquiler ya emitidas y aún no pagadas se cobran o pagan en su fecha de vencimiento (las ya vencidas, el mismo día de referencia); las nóminas ya devengadas y aún no pagadas se pagan en la fecha prevista en su resumen. No se proyectan otros cobros o pagos posteriores a la fecha de referencia ni las previsiones comerciales no confirmadas."
 workspace:
-  documents: 307
-  call_budget: 134
+  documents: 207
+  call_budget: 136
   tools: search_documents (con filtros type/from/to y page para ver más resultados), read_document, query_ledger, read_law, calculator, ask_user

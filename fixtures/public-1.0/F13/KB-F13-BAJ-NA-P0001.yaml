@@ -32,5 +32,5 @@ documents:
   - type: contrato_de_venta
     date: 2026-04-12
     price_minor: 4904912
-    note: "NB: versión alternativa de el contrato de venta; no se sabe cuál es la buena según el responsable de administración."
+    note: "NB: versión alternativa del contrato de venta; no se sabe cuál es la buena según el responsable de administración."
     doc_id: F004

@@ -9,7 +9,7 @@ claims:
     period: "2026"
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: irpf_activity_net_income
-    amount_minor: "5563408"
+    amount_minor: "6014852"
     currency: EUR
     tolerance_minor: "0"
     period: "2026"
@@ -27,5 +27,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: selfEmployedSimplified
   oracle_version: 2
-  inputs_sha256: 97713eb09bb3b292c14c0eed197ff61ab325c5b37559416bff82adeda01ed6a6
+  inputs_sha256: 5c8f65cffc0090a27dce43b271e031ab89fe0e4f025bdd7f2deada74ec6725c4
   generated_at: 2027-04-10T10:00:00Z

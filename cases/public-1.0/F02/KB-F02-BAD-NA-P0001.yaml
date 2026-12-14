@@ -27,13 +27,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_bad_debt
-    version: 15
+    version: 16
   seed: "3546926965856360539"
   seed_origin: public:v1.0:vat_bad_debt:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-BAD-NA-P0001.yaml
-fixture_sha256: f9109be3037457f51cad4e3bd4cb05be4166297d692257fad5fec5c8a27969b8
+fixture_sha256: 2f62294fd3f76dc7fabd08df149e45aef5b84aabf708cd826ed4ae4dbb6fc14b
 user_prompt: "A fecha 2026-08-17, ¿cuánto IVA repercutido puede reducir Roble Proyectos Sintética SL por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan? Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_bad_debt_reducible. Usa period = 2026-08-17. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

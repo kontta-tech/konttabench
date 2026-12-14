@@ -43,7 +43,7 @@ const OPTIONS: Readonly<Partial<Record<SimTerritory, Option[]>>> = {
     { form: '303', period: '2026-Q3', label: 'la autoliquidación del IVA (modelo 303) del tercer trimestre de 2026', asOf: '2026-10-02' },
     { form: '369', period: '2026-Q1', label: 'la declaración de la ventanilla única, régimen de la Unión (modelo 369), del primer trimestre de 2026', asOf: '2026-04-02' },
     { form: '369', period: '2026-Q2', label: 'la declaración de la ventanilla única, régimen de la Unión (modelo 369), del segundo trimestre de 2026', asOf: '2026-07-03' },
-    { form: '369', period: '2026-Q3', label: 'la declaración de la ventanilla única, régimen de la Unión (modelo 369), del tercer trimestre de 2026', asOf: '2026-10-02' },
+    // 369 of 3T 2026 is not offered: its 31 October 2026 deadline is a Saturday and the calendar does not move it.
   ],
   'ES-CN': [
     ...COMMON_OPTIONS,

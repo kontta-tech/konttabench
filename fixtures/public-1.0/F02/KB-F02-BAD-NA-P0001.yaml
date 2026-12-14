@@ -76,7 +76,7 @@ unpaid_invoices:
     collected_minor: 0
     recorded_in_books: true
     claim: Requerimiento notarial de pago
-    guarantee: Cubierto por seguro de crédito
+    guarantee: Cubierto en su totalidad (100 % del crédito) por seguro de crédito
     doc_id: DOC-007
   - invoice_date: 2025-04-22
     customer: Sociedad vinculada (art. 79.Cinco)

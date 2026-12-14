@@ -22,7 +22,7 @@ documents:
   - type: extracto_bancario
     concept: Anticipo del pedido P-2
     date: 2026-10-14
-    note: "Revisión: discrepancia entre copias de el cobro del anticipo del pedido P-2 — consultar con el proveedor del documento."
+    note: "Revisión: discrepancia entre copias del cobro del anticipo del pedido P-2 — consultar con el proveedor del documento."
     doc_id: D0002
   - type: cobro_de_anticipo
     order: P-3

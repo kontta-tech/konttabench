@@ -112,6 +112,24 @@ ${members}`,
 </div>`,
       },
       {
+        id: 'claims', title: L('Claims, edition 1.0', 'Reclamaciones, edición 1.0'),
+        html: (() => {
+          const com = data.commitment;
+          const am = (com.amendments ?? [])[0];
+          const claims = [
+            ['KB-1.0-C001', ['KB-F16-FC-NA-P0001'], L('Wrong expected answer', 'Respuesta esperada errónea')],
+            ['KB-1.0-C002', ['KB-F02-RECC-SS-P0001'], L('Wrong expected answer', 'Respuesta esperada errónea')],
+            ['KB-1.0-C003', ['KB-F01-VAT-BI-P0001', 'KB-F01-VAT-NA-P0001'], L('Supported reading not accepted', 'Lectura fundada no admitida')],
+          ];
+          const rows = claims.map(([id, cases, cat]) => `<tr><th scope="row"><code>${id}</code></th><td>${cases.map((x) => `<code>${x}</code>`).join('<br>')}</td><td>${cat}</td><td>${L('Confirmed', 'Confirmada')}</td></tr>`).join('');
+          return `<div class="table-wrap" role="region" aria-label="${L('Claims, edition 1.0', 'Reclamaciones, edición 1.0')}" tabindex="0"><table>
+<thead><tr><th scope="col">${L('Claim', 'Reclamación')}</th><th scope="col">${L('Case', 'Caso')}</th><th scope="col">${L('Category', 'Categoría')}</th><th scope="col">${L('Decision', 'Decisión')}</th></tr></thead>
+<tbody>${rows}</tbody></table></div>
+${am ? `<div class="prose mt1"><p>${L(`The corrections, and those of the audit the claims prompted, moved the generator to <code>${esc(com.generator.id)}@${com.generator.version}</code>; the <a href="${href('methodology')}#commit-cap">commitment</a> was amended on ${esc(am.date_utc)}, before drand round ${com.beacon.round}, with the salt and the beacon rule unchanged and the superseded hashes recorded in <a href="/data/commitment.json">commitment.json</a>.`,
+  `Las correcciones, y las de la auditoría que provocaron las reclamaciones, llevaron el generador a <code>${esc(com.generator.id)}@${com.generator.version}</code>; el <a href="${href('methodology')}#commit-cap">compromiso</a> se modificó el ${esc(am.date_utc)}, antes de la ronda ${com.beacon.round} de drand, con la sal y la regla del sorteo sin cambios y los hashes sustituidos registrados en <a href="/data/commitment.json">commitment.json</a>.`)}</p></div>` : ''}`;
+        })(),
+      },
+      {
         id: 'licences', title: L('Licences', 'Licencias'),
         html: `<dl class="rows">
 <div><dt>${L('Code', 'Código')}</dt><dd>${L('Harness, oracles and scorers: Apache-2.0.', 'Harness, oráculos y evaluadores: Apache-2.0.')}</dd></div>

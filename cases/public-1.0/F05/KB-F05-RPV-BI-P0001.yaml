@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/related_party_valuation
-    version: 15
+    version: 16
   seed: "1231234240230206462"
   seed_origin: public:v1.0:related_party_valuation:ES-BI:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Determina si la operación de Tamarán Servicios Sintética SA con
 allowed_capabilities: []
 oracle:
   id: relatedParty
-  version: 2
+  version: 3
 scorers:
   - id: money_exact
     version: 1

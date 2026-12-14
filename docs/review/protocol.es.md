@@ -1,6 +1,6 @@
 # Protocolo de revisión por personas expertas de KonttaBench
 
-Versión 1.0 (2026-12-13). Complementa `../governance/conflict-of-interest.md`, `../governance/bounty-rules.md` y `../legal/privacy-notice-submissions.es.md`. Cifras tomadas de `coverage.json` (generador `konttabench-sim@15`) y del conjunto público 1.0.
+Versión 1.0 (2026-12-13). Complementa `../governance/conflict-of-interest.md`, `../governance/bounty-rules.md` y `../legal/privacy-notice-submissions.es.md`. Cifras tomadas de `coverage.json` (generador `konttabench-sim@16`) y del conjunto público 1.0.
 
 ## 1. Para qué sirve
 

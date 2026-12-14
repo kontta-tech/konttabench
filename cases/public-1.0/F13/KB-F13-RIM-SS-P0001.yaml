@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/receivable_impairment
-    version: 15
+    version: 16
   seed: "12158557189716002075"
   seed_origin: public:v1.0:receivable_impairment:ES-SS:1
 licence: CC-BY-4.0

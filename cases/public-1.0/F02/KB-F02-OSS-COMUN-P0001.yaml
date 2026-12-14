@@ -29,13 +29,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/oss_electronic_services
-    version: 15
+    version: 16
   seed: "8610805140195773878"
   seed_origin: public:v1.0:oss_electronic_services:ES-COMUN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-OSS-COMUN-P0001.yaml
-fixture_sha256: aef78ce320d8cd3c9fba0662d22163cc95a782a857fecb63e81bc4d1d00d4b57
+fixture_sha256: 01b664c7d722b11df5c6579a642a85d4755f925026de63dbaf45340c4f1f301d
 user_prompt: "Calcula el IVA español repercutido por Cierzo Soluciones Sintética SA en el 3T 2026 por sus ventas a consumidores y la base que debe declarar en la ventanilla única (régimen de la Unión) en ese trimestre. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_output_total, oss_taxable_base. Usa period = 2026-Q3. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

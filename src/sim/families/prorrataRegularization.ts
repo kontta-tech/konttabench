@@ -61,6 +61,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
       `Prorrata general. Porcentaje definitivo de ${year - 1} (provisional en ${year}): ${provisional} %.`,
       'Todo el IVA soportado del año es de bienes y servicios de uso común en las dos actividades (ninguna cuota está excluida por los arts. 95 o 96).',
       'Las deducciones provisionales de cada trimestre se calcularon aplicando el porcentaje provisional al IVA soportado del trimestre, redondeando al céntimo.',
+      'El IVA deducible del año con la prorrata definitiva se calcula aplicando el porcentaje definitivo al total anual del IVA soportado y redondeando una sola vez al céntimo; esta regla prevalece sobre la regla general de redondeo por partida.',
     ],
     operations_of_the_year: numberDocs(mr, docs),
     input_vat_by_quarter: quarterly.map((q, i) => ({ quarter: `${year}-Q${i + 1}`, input_vat_borne_minor: q, ...(imp.duplicate ? { deducted_provisionally_minor: (q * BigInt(provisional) * 100n + 5000n) / 10_000n } : {}) })),

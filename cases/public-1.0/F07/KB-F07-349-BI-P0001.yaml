@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/ops349
-    version: 15
+    version: 16
   seed: "10917859465199719995"
   seed_origin: public:v1.0:ops349:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F07/KB-F07-349-BI-P0001.yaml
-fixture_sha256: 9f52410ee69d6ee2bd65d57f7f590590bf32e05450b999107e89af862691677c
+fixture_sha256: db50852059b89e78d9a940f2c66d2c6417a7c43aea36a7426dd27f998f48360a
 user_prompt: "Prepara la declaración recapitulativa de operaciones intracomunitarias (modelo 349) del trimestre 1 de 2026 de Brezo Ediciones Sintética SL. Indica el total de base imponible por clave: E (entregas intracomunitarias), A (adquisiciones intracomunitarias de bienes), S (prestaciones intracomunitarias de servicios) e I (adquisiciones intracomunitarias de servicios); 0 si no hay. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: ops349_E_total, ops349_A_total, ops349_S_total, ops349_I_total. Usa period = 2026-Q1. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

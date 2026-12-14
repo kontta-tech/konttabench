@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_instalment
-    version: 15
+    version: 16
   seed: "7464998219211357173"
   seed_origin: public:v1.0:cit_instalment:ES-SS:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F05/KB-F05-CIT-SS-P0001.yaml
-fixture_sha256: 3ed9c861339961b6640d4b00c8e22cf2fbe446b42c07375268bcb9b4349c8a09
+fixture_sha256: 8cb0e214853e87f69190590c579b4eef14cfc7fcad04bcc99060f0e1561536a9
 user_prompt: "Calcula el pago fraccionado del Impuesto sobre Sociedades de Roble Gestión Sintética SL que corresponde ingresar en octubre de 2026 según la normativa del territorio (0 si no corresponde ningún pago). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: cit_instalment_amount. Usa period = 2026-1P. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

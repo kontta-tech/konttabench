@@ -81,7 +81,7 @@ const T = {
   en: {
     headline: 'How often does an AI get a company’s accounts and taxes wrong, and what does the mistake cost?',
     lede: 'An open benchmark for AI models, agents and complete systems on company accounting and tax work, graded to the cent against cited law.',
-    command: 'npx konttabench@1.1.0 generate --split public',
+    command: 'npx konttabench@1.2.0 generate --split public',
     returnTitle: 'Quarterly VAT return',
     rows: ['Output VAT', 'Deductible input VAT', 'Result to pay'],
     oracle: 'oracle',
@@ -133,7 +133,7 @@ const T = {
   es: {
     headline: '¿Cuánto se equivoca una IA con la contabilidad y los impuestos de una empresa, y cuánto cuesta el error?',
     lede: 'Un benchmark abierto de modelos, agentes y sistemas completos de IA en la contabilidad y los impuestos de una empresa, corregido al céntimo frente a la norma citada.',
-    command: 'npx konttabench@1.1.0 generate --split public',
+    command: 'npx konttabench@1.2.0 generate --split public',
     returnTitle: 'IVA trimestral',
     rows: ['IVA devengado', 'IVA deducible', 'Resultado a ingresar'],
     oracle: 'oráculo',

@@ -13,7 +13,7 @@ company:
   employees: 2
 policy:
   - Trimestre 4T 2026 (del 2026-10-01 al 2026-12-31). La empresa solo está establecida en España; presta servicios por vía electrónica y no ha optado por tributar en destino. Está dada de alta en el régimen de la Unión de la ventanilla única por si lo necesita.
-  - Las ventas a empresas se declaran aparte y no forman parte de lo que se pregunta.
+  - Las ventas a empresas se declaran aparte y no forman parte de lo que se pregunta. Todos los consumidores residen dentro del territorio de aplicación del IVA de su Estado miembro (ni Canarias, Ceuta o Melilla, ni territorios excluidos de otros Estados).
 documents:
   - type: ventas_intracomunitarias_a_consumidores
     year: 2025
@@ -25,15 +25,15 @@ documents:
     lines:
       - customer: consumidores residentes en Austria
         base_minor: 47651
-      - customer: consumidores residentes en España
+      - customer: consumidores residentes en la Península o Baleares
         base_minor: 26476
-      - customer: consumidores residentes en España
+      - customer: consumidores residentes en la Península o Baleares
         base_minor: 38732
       - customer: consumidores residentes en Bélgica
         base_minor: 41310
       - customer: consumidores residentes en Austria
         base_minor: 20145
-      - customer: consumidores residentes en España
+      - customer: consumidores residentes en la Península o Baleares
         base_minor: 6401
     doc_id: doc_2
   - type: ventas_intracomunitarias_a_consumidores

@@ -37,34 +37,34 @@ España: territorio común, Álava, Bizkaia, Gipuzkoa, Navarra y Canarias.
 - **Errores en euros.** Los resultados dan pass^5, euros en riesgo, errores silenciosos, errores críticos por tipo,
   abstención, eficiencia y robustez, incluida la inyección de instrucciones dentro de los documentos.
 - **Documentos como llegan.** Cada caso se sirve como texto, PDF, imagen u hoja de cálculo, con la misma respuesta
-  esperada. En el conjunto público: 100 casos en texto, 80 en PDF, 78 en imagen y 42 en hoja de cálculo.
+  esperada. En el conjunto público: 107 casos en texto, 87 en PDF, 76 en imagen y 30 en hoja de cálculo.
 - **Mayoría oculta.** Este repositorio contiene 300 casos públicos. Tres cuartas partes de cada edición son ocultas y
   se sortean en el momento de evaluar con una baliza pública de aleatoriedad y una sal comprometida.
 
 ## Inicio rápido
 
 Necesitas Node.js 22.18 o posterior, o Docker, o Python 3 con cualquiera de los dos. Los comandos se han comprobado con
-los paquetes publicados 1.1.0.
+los paquetes publicados 1.2.0.
 
 <details open>
 <summary><b>npm</b>: regenerar, comprobar y ejecutar el conjunto público</summary>
 
 ```bash
 # regenera los 300 casos públicos desde sus semillas publicadas
-npx konttabench@1.1.0 generate --split public --out public-set/
+npx konttabench@1.2.0 generate --split public --out public-set/
 
 # comprueba cada caso, respuesta esperada y peso frente al manifest sellado (SHA-256)
-npx konttabench@1.1.0 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.2.0 validate --manifest public-set/manifests/v1.0/public.json
 
 # ejecuta un modelo a través de OpenRouter: cinco intentos por caso, tope de gasto, tu clave y tu inferencia
-npx konttabench@1.1.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.2.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<proveedor/modelo> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # resume la ejecución por territorio (o task_family, level, format, track, slice)
-npx konttabench@1.1.0 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.2.0 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.1.0 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
+`npx konttabench@1.2.0 --help` lista todos los comandos, entre ellos `score` (corrige tus propias salidas desde
 stdin), `rank`, `compare`, `gate`, `tools` (los esquemas de herramientas del entorno de agentes, en JSON o como MCP),
 `modalities`, `export` (los ficheros PDF, imagen y hoja de cálculo de cada caso) y `modality-gap` (los mismos casos en
 texto frente a su versión renderizada).
@@ -74,7 +74,7 @@ texto frente a su versión renderizada).
 <summary><b>pip</b>: la misma CLI desde Python</summary>
 
 ```bash
-pip install konttabench==1.1.0
+pip install konttabench==1.2.0
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -88,8 +88,8 @@ imagen construida como se indica abajo. Ver [`python/README.md`](python/README.m
 <summary><b>Docker</b>: construir la imagen desde este repositorio</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.1.0 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.1.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.2.0 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.2.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Las imágenes no se publican en ningún registro. La imagen solo contiene material público; los conjuntos ocultos nunca
@@ -229,7 +229,7 @@ del 95 % se solapan comparten puesto.
 
 Una celda solo se puntúa donde sus reglas se leyeron y verificaron en el texto oficial (o, donde se indica, en una guía
 oficial de la administración tributaria). Si no se pudo verificar el texto, la celda queda excluida y se registra el
-motivo. Con el generador `konttabench-sim@15` hay 284 celdas generador-territorio construidas, 27 que no aplican y 1
+motivo. Con el generador `konttabench-sim@16` hay 284 celdas generador-territorio construidas, 27 que no aplican y 1
 excluida (el modelo 347 en Canarias). Los artículos de cada celda y el motivo de cada exclusión están en
 [konttabench.org/es/methodology](https://konttabench.org/es/methodology#coverage) y en [`coverage.json`](coverage.json).
 

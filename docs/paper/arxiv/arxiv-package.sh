@@ -7,11 +7,11 @@
 #   BUILD_ROOT where to build     (default: $TMPDIR/konttabench-paper-build)
 #
 # Steps:
-#   1. Checks that the generated inputs (coverage.tex, commitment.tex, pilots.tex) match what the scripts produce
+#   1. Checks that the generated inputs (coverage.tex, commitment.tex, pilots.tex, design.tex, power.tex) match what the scripts produce
 #      from the repository today, so the package never ships stale numbers.
 #   2. Compiles main.tex with tectonic, keeping intermediates, to get main.bbl (arXiv uses a .bbl whose name
 #      matches the main .tex file).
-#   3. Packs main.tex, the generated .tex inputs and main.bbl into a .tar.gz (no figures exist; refs.bib, scripts
+#   3. Packs main.tex, the .tex inputs and main.bbl into a .tar.gz (figures are TikZ inside design.tex; refs.bib, scripts
 #      and markdown files are left out because arXiv does not use them).
 #   4. Extracts the tarball into an empty directory and compiles it. Tectonic always re-runs BibTeX when it sees
 #      \bibliography, so the check compiles a copy in which \bibliography{refs} is replaced by \input{main.bbl}:
@@ -35,7 +35,9 @@ cd "$REPO"
 node docs/paper/scripts/paper-coverage.mjs --out "$WORK/check/gen/coverage.tex" --md "$WORK/check/gen/coverage.md" >/dev/null
 node docs/paper/scripts/paper-commitment.mjs --out "$WORK/check/gen/commitment.tex" >/dev/null
 node docs/paper/scripts/paper-pilots.mjs --out "$WORK/check/gen/pilots.tex" --md "$WORK/check/gen/pilots.md" >/dev/null
-for f in coverage.tex commitment.tex pilots.tex; do
+node docs/paper/scripts/paper-design.mjs --out "$WORK/check/gen/design.tex" --json "$WORK/check/gen/design.json" >/dev/null
+node docs/paper/scripts/paper-power.mjs --out "$WORK/check/gen/power.tex" --json "$WORK/check/gen/power.json" >/dev/null
+for f in coverage.tex commitment.tex pilots.tex design.tex power.tex; do
   if ! cmp -s "$WORK/check/gen/$f" "$PAPER/$f"; then
     echo "arxiv-package: $f is stale; rerun its script under docs/paper/scripts/ and commit." >&2
     exit 1
@@ -47,7 +49,7 @@ if grep -n '\\todo' "$PAPER/main.tex" >/dev/null; then
 fi
 
 # 2. Build with intermediates to obtain main.bbl.
-INPUTS=(main.tex coverage.tex commitment.tex pilots.tex results.tex)
+INPUTS=(main.tex coverage.tex commitment.tex pilots.tex results.tex design.tex power.tex prior.tex)
 for f in "${INPUTS[@]}" refs.bib; do cp "$PAPER/$f" "$WORK/build/"; done
 (cd "$WORK/build" && "$TECTONIC" -X compile main.tex --keep-intermediates --keep-logs >build.out 2>&1) || {
   cat "$WORK/build/build.out" >&2
@@ -61,7 +63,7 @@ PAGES="$(grep -o 'Output written on main.xdv ([0-9]* pages' "$WORK/build/main.lo
 for f in "${INPUTS[@]}"; do cp "$WORK/build/$f" "$WORK/stage/"; done
 cp "$WORK/build/main.bbl" "$WORK/stage/"
 TARBALL="$BUILD_ROOT/konttabench-arxiv-$STAMP.tar.gz"
-(cd "$WORK/stage" && COPYFILE_DISABLE=1 tar -czf "$TARBALL" --format ustar main.tex coverage.tex commitment.tex pilots.tex results.tex main.bbl)
+(cd "$WORK/stage" && COPYFILE_DISABLE=1 tar -czf "$TARBALL" --format ustar "${INPUTS[@]}" main.bbl)
 
 # 4. Clean extract and compile.
 tar -xzf "$TARBALL" -C "$WORK/verify"

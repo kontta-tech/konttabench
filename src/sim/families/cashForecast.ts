@@ -28,11 +28,13 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   const id = (p: string) => `${p}${String(++n).padStart(3, '0')}`;
   const day = (lo: number, hi: number) => addDays(asOf, mr.int(lo, hi));
   const receivables: Array<Record<string, unknown>> = [];
+  const debtorOf = new Map<string, string>();
   const payables: Array<Record<string, unknown>> = [];
   for (let i = 0, k = mr.int(4, 9); i < k; i++) {
     const c = mr.pick(customers);
     const f: ForecastFlowIn = { id: id('C'), date: day(3, imp.distractors ? 120 : 85), amount: BigInt(mr.int(150_000, 2_500_000)), kind: 'cobro', happens: true, date_unknown: false };
     flows.push(f);
+    debtorOf.set(f.id, c.name);
     receivables.push({ ref: `F${year}-${String(200 + n)}`, customer: c.name, due_date: f.date, amount_minor: f.amount });
   }
   for (let i = 0, k = mr.int(4, 8); i < k; i++) {
@@ -86,24 +88,29 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     }
     const col = flows.find((f) => f.kind === 'cobro');
     if (col !== undefined) {
-      col.happens = false;
+      // The policy excludes every collection from a customer in insolvency proceedings, not only the annotated invoice.
+      const debtor = debtorOf.get(col.id)!;
+      for (const f of flows) if (f.kind === 'cobro' && debtorOf.get(f.id) === debtor) f.happens = false;
       const row = receivables.find((r) => r.due_date === col.date && r.amount_minor === col.amount)!;
       row.note = mr.pick(['Cliente declarado en concurso de acreedores: cobro no previsto', 'Deudor en concurso; no se espera el cobro', 'Concurso de acreedores del cliente (auto judicial recibido)', 'Cliente en concurso: no contar con este cobro', 'Insolvencia declarada judicialmente (concurso)']) + ` — ${String(row.customer)}, ${String(row.ref)}`;
     }
     mutations.push('settled_payable_and_insolvent_customer');
   }
   if (imp.missing) {
-    const pay = flows.find((f) => f.kind === 'pago' && f.id.startsWith('P') && f.happens);
+    // A payable listed once: a duplicate copy of the same invoice would reveal the amount or the date it hides.
+    const rowOf = (f: ForecastFlowIn) => payables.find((p) => p.due_date === f.date && p.amount_minor === -f.amount)!;
+    const listedOnce = (f: ForecastFlowIn) => payables.filter((p) => p.ref === rowOf(f).ref).length === 1;
+    const pay = flows.find((f) => f.kind === 'pago' && f.id.startsWith('P') && f.happens && f.date <= addDays(asOf, HORIZON) && listedOnce(f));
     const contradictory = mr.chance(1, 2);
     if (pay !== undefined && contradictory) {
       // Two aging rows for the same invoice with different amounts (robustness: contradictory documents).
       pay.amount_unknown = true;
-      const row = payables.find((p) => p.due_date === pay.date && p.amount_minor === -pay.amount)!;
+      const row = rowOf(pay);
       payables.push(contradictoryCopy(row, mr, String(row.ref)));
       mutations.push('contradictory_copies_of_payable');
     } else if (pay !== undefined) {
       pay.date_unknown = true;
-      const row = payables.find((p) => p.due_date === pay.date && p.amount_minor === -pay.amount)!;
+      const row = rowOf(pay);
       row.due_date = `${unreadableMark(mr)} — ${imperfectionNote(mr, 'unknown_date', { ref: String(row.ref) })}`;
       // Make it material: larger than any reserve headroom question can ignore.
       mutations.push('payable_without_due_date');

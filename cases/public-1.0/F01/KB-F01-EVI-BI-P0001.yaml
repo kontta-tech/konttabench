@@ -29,7 +29,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/env_vat_investigation
-    version: 15
+    version: 16
   seed: "15869556627544783848"
   seed_origin: public:v1.0:env_vat_investigation:ES-BI:1
 licence: CC-BY-4.0

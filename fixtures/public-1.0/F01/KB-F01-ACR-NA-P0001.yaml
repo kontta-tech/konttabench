@@ -14,6 +14,7 @@ company:
 policy:
   - Todas las operaciones son entregas o servicios sujetos y no exentos al tipo general del 21 %, con clientes empresarios establecidos en el territorio de aplicación del impuesto.
   - "Trimestre a liquidar: 2T 2026 (del 2026-04-01 al 2026-06-30)."
+  - El IVA de cada cuota devengada se calcula y redondea por cuota.
 documents:
   - type: cobro_de_anticipo
     order: P-4

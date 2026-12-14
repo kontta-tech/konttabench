@@ -14,6 +14,7 @@ company:
 policy:
   - "Volumen de operaciones del año anterior: 2414729.00 € (no supera 6.010.121,04 €)."
   - La empresa aplica el plazo de seis meses desde el devengo.
+  - La empresa no aplica el otro plazo a ningún crédito.
   - Ningún deudor está en concurso. Ninguna factura se ha rectificado todavía.
 unpaid_invoices:
   - invoice_date: 2025-11-12

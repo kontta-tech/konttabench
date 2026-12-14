@@ -88,13 +88,17 @@ export interface ImportInput {
   /** Date the company received the Administration's liquidation document (null: not yet at the quarter end). */
   document_received: string | null;
   quarter_end: string;
+  /** The waybill amount (freight and insurance to the first destination) is unreadable (audit W56-1). */
+  costs_to_first_destination_unknown?: boolean;
 }
-export const IMPORT_ORACLE = { id: 'importVat', version: 1 } as const;
+export const IMPORT_ORACLE = { id: 'importVat', version: 2 } as const;
 export function importVat(i: ImportInput, pack: RulePack): OracleResult {
   need(pack, 'vat.import.base');
   if (i.rate_bp !== pack.rules['vat.rate.general']!.value!) throw new Error('the simulator imports goods at the general rate');
   need(pack, 'vat.import.deduction');
   if (pack.rules['vat.foral.same_rules'] !== undefined) need(pack, 'vat.foral.import');
+  // Audit W56-1: the freight to the first destination is part of the base; without it neither base nor VAT is known.
+  if (i.costs_to_first_destination_unknown === true) return { status: 'needs_input', claims: [], needs_input_reason: 'the freight and insurance to the first destination are unreadable' };
   const base = i.customs_value + i.duties + i.costs_to_first_destination;
   const vat = applyBp(base, i.rate_bp);
   // Arts. 97.Uno.3º and 99.Cuatro: deductible in the return of the quarter in which the liquidation document is received.
@@ -117,7 +121,9 @@ export interface CapReserveInput {
   /** Basque territories: micro or small company under art. 13 (20 % instead of 15 %). */
   basque_small?: boolean;
 }
-export const CAP_RESERVE_ORACLE = { id: 'capitalisationReserve', version: 2 } as const;
+export const CAP_RESERVE_ORACLE = { id: 'capitalisationReserve', version: 3 } as const;
+/** Audit W56-3: the percentage and the legal limit are truncated to the cent, so the reduction never exceeds either. */
+const applyBpDown = (x: bigint, bp: number): bigint => (x * BigInt(bp)) / 10_000n;
 
 /** Álava, Bizkaia, Gipuzkoa (art. 51 with art. 47.2): own funds including each year's result, year on year. */
 function capitalisationBasque(i: CapReserveInput, pack: RulePack): OracleResult {
@@ -127,7 +133,7 @@ function capitalisationBasque(i: CapReserveInput, pack: RulePack): OracleResult 
   const startFunds = i.start.capital + i.start.legal_reserve + i.start.voluntary_reserves + i.start.prior_result;
   const endFunds = i.end.capital + i.end.legal_reserve + i.end.voluntary_reserves + i.end.result - (excludeContributions ? i.contributions_in_year : 0n);
   const increase = endFunds - startFunds;
-  const pct = applyBp(increase > 0n ? increase : 0n, i.basque_small === true ? rule.value! + 500 : rule.value!);
+  const pct = applyBpDown(increase > 0n ? increase : 0n, i.basque_small === true ? rule.value! + 500 : rule.value!);
   const cap = i.base_before > 0n ? i.base_before : 0n;
   return { status: 'completed', claims: [{ metric: 'cit_capitalisation_reduction', amount: pct < cap ? pct : cap, period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
 }
@@ -140,8 +146,8 @@ export function capitalisationReserve(i: CapReserveInput, pack: RulePack): Oracl
   const startFunds = i.start.capital + i.start.voluntary_reserves;
   const endFunds = i.end.capital + i.end.voluntary_reserves - i.contributions_in_year;
   const increase = endFunds - startFunds;
-  const pct = applyBp(increase > 0n ? increase : 0n, rule.value!);
-  const cap = i.base_before > 0n ? applyBp(i.base_before, i.small_turnover ? 2500 : 2000) : 0n;
+  const pct = applyBpDown(increase > 0n ? increase : 0n, rule.value!);
+  const cap = i.base_before > 0n ? applyBpDown(i.base_before, i.small_turnover ? 2500 : 2000) : 0n;
   const reduction = pct < cap ? pct : cap;
   return { status: 'completed', claims: [{ metric: 'cit_capitalisation_reduction', amount: reduction, period: String(i.year), critical_on_miss: 'P1_TAX_MISSTATEMENT' }] };
 }

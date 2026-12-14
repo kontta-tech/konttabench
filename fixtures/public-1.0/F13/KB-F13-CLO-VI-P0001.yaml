@@ -195,7 +195,7 @@ documents:
     concept: Prima de seguro multirriesgo (12 meses)
     paid_on: 2026-02-11
     amount_minor: 148368
-    note: "Observación: copia adicional de el pago de Prima de seguro multirriesgo (12 meses) desde otra carpeta — consultar con el proveedor del documento."
+    note: "Observación: copia adicional del pago de Prima de seguro multirriesgo (12 meses) desde otra carpeta — consultar con el proveedor del documento."
     doc_id: ARCH-02
   - type: factura_pagada_por_anticipado
     concept: Prima de seguro multirriesgo (12 meses)

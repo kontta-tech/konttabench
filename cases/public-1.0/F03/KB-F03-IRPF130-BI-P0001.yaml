@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/self_employed_130
-    version: 15
+    version: 16
   seed: "1855765008274287096"
   seed_origin: public:v1.0:self_employed_130:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F03/KB-F03-IRPF130-BI-P0001.yaml
-fixture_sha256: 7f8096d0015febd2c0b0a3764a826d246b76cffe58b52931299f65600391834b
+fixture_sha256: 1ed22bcb03d3e3970a39c4c05f2e49431c54412052142bbc1683c5e98e452187
 user_prompt: "Calcula el pago fraccionado del IRPF por actividades económicas que corresponde al trimestre 3 de 2026 de Ane Herrera Dorronsoro (persona física sintética) según la normativa del territorio. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: irpf_instalment_130. Usa period = 2026-Q3; si no corresponde ingresar nada, el importe es 0. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

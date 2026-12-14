@@ -19,15 +19,15 @@ documents:
     holding: 25 % del capital
     other_relation: ninguna (no es consejero ni administrador ni pariente de ellos)
     doc_id: F001
-  - type: factura_de_compra
+  - type: factura_de_venta
     counterparty: Dácil Afonso Arrieta
-    concept: Compra al socio de una furgoneta usada
+    concept: Venta al socio de una furgoneta usada
     date: 2026-07-10
-    agreed_price_minor: 71468330
+    agreed_price_minor: 34410678
     doc_id: F002
   - type: tasación_independiente
     concept: una furgoneta usada
-    market_value_minor: 62203917
+    market_value_minor: 43675091
     note: "Aviso: la tasación: los importes de esta copia no cuadran con la otra (sin más información)."
     doc_id: F003
   - type: factura_de_venta

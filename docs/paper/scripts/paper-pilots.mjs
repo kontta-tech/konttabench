@@ -117,7 +117,7 @@ for (const p of pilots) {
 }
 tex.push('');
 tex.push('\\newcommand{\\kbPilotCostTable}{%');
-tex.push('\\begin{table}[t]\\centering\\small');
+tex.push('\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{5pt}');
 tex.push('\\begin{tabular}{@{}lrrrrrrr@{}}');
 tex.push('\\toprule');
 tex.push('Level & Attempts & Cost (\\euro) & Projected (\\euro) & Real/proj. & Mean latency (s) & Tokens in & Tokens out \\\\');

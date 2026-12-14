@@ -18,7 +18,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   const year = 2026;
   const month = rng.int(1, 9);
   const cn = territory === 'ES-CN';
-  const world = generateCompanyYear(rng.fork('world'), territory, pack, { professionals: true, rent: true, insurance: !cn, euOps: imp.edge && !cn, months: [Math.max(1, month - 1), month, Math.min(12, month + 1)] });
+  const world = generateCompanyYear(rng.fork('world'), territory, pack, { professionals: true, rent: true, insurance: !cn, euOps: imp.edge && !cn, months: [...new Set([Math.max(1, month - 1), month, Math.min(12, month + 1)])] });
   const mr = rng.fork('mutations');
   const mutations: string[] = [];
   const from = ymd(year, month, 1);

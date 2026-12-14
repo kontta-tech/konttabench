@@ -26,6 +26,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: relatedParty
-  oracle_version: 2
-  inputs_sha256: 75c1822065876c34fb45deffe4132f665da4811665c7ddf1846e70791511a6dd
+  oracle_version: 3
+  inputs_sha256: 2479a68b0c085d3753659488faf76b16ea93d6d4c11853c1f8533ef74f1d651c
   generated_at: 2027-06-15T10:00:00Z

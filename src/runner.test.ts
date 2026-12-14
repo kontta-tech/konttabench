@@ -225,10 +225,11 @@ describe('runner: preregistration and harness version', () => {
   // 1.0.0: first standalone release (npm konttabench@1.0.0); same behaviour as 0.2.0.
   // 1.0.1: pilot output limit as a parameter, truncation accounting, recalibrated projection.
   // 1.1.0: generator konttabench-sim@15 (forales, IGIC), input modalities, edition 1.0 commitment, review kit.
-  it('Harness_VersionIs110', async () => {
-    expect(HARNESS_VERSION).toBe('1.1.0');
+  // 1.2.0: generator konttabench-sim@16 (bounty claims KB-1.0-C001..C003), commitment amended before the draw.
+  it('Harness_VersionIs120', async () => {
+    expect(HARNESS_VERSION).toBe('1.2.0');
     const [r] = await collect(runSuite(d1Manifest(['KB-CFO-D1']), scripted({ 'KB-CFO-D1': output(goldenResponse(D1.expected)) }), OPTS));
-    expect(r!.harness_version).toBe('1.1.0');
+    expect(r!.harness_version).toBe('1.2.0');
   });
 });
 

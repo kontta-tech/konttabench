@@ -28,6 +28,6 @@ determinable_claims:
 acceptable_alternatives: []
 oracle_run:
   oracle_id: cashAccounting
-  oracle_version: 2
+  oracle_version: 4
   inputs_sha256: cced443e5e76d4dd13b2864ffdcc885e87543e2a3170e13230d056502cb6168b
   generated_at: 2026-07-10T10:00:00Z

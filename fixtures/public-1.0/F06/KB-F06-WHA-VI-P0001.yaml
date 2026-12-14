@@ -448,9 +448,9 @@ documents:
     due_date: 2026-06-27
 payroll_summaries:
   - month: diciembre 2025
-    gross_minor: 924866
-    irpf_withheld_minor: 133088
-    net_minor: 731662
+    gross_minor: 915449
+    irpf_withheld_minor: 131733
+    net_minor: 724212
   - month: enero
     gross_minor: 924866
     irpf_withheld_minor: 133088

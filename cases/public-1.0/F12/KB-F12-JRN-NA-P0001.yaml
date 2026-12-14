@@ -29,7 +29,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/journal_invoices
-    version: 15
+    version: 16
   seed: "10929320653676176697"
   seed_origin: public:v1.0:journal_invoices:ES-NA:1
 licence: CC-BY-4.0

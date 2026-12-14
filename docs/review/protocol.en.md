@@ -1,6 +1,6 @@
 # KonttaBench expert review protocol
 
-Version 1.0 (2026-12-13). Complements `../governance/conflict-of-interest.md`, `../governance/bounty-rules.md` and `../legal/privacy-notice-submissions.en.md`. Figures come from `coverage.json` (generator `konttabench-sim@15`) and the public 1.0 set.
+Version 1.0 (2026-12-13). Complements `../governance/conflict-of-interest.md`, `../governance/bounty-rules.md` and `../legal/privacy-notice-submissions.en.md`. Figures come from `coverage.json` (generator `konttabench-sim@16`) and the public 1.0 set.
 
 ## 1. Purpose
 

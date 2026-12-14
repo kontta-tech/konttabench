@@ -20,6 +20,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: capitalisationReserve
-  oracle_version: 2
+  oracle_version: 3
   inputs_sha256: e57ddb4ca4b9a7ad049b5341eacfdef3491e1ca442a05de4c93a3604d1fee581
   generated_at: 2027-06-10T10:00:00Z

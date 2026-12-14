@@ -80,6 +80,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
       `Importe neto de la cifra de negocios de los 12 meses anteriores al inicio del período: ${(Number(profile.prior_turnover) / 100).toFixed(2)} € (no supera 6 M €).`,
       'La empresa no ha optado por la modalidad de base imponible del período (art. 40.3): aplica la modalidad de cuota (art. 40.2).',
       'Todos los períodos impositivos han durado doce meses.',
+      'Los importes se redondean al céntimo (la mitad hacia arriba).',
     ],
     documents: numberDocs(mr, docs),
   };
@@ -153,10 +154,12 @@ function buildForal(rng: Rng, territory: SimTerritory, difficulty: number): Fami
     ? [
         'Sociedad sujeta a la normativa foral navarra del Impuesto sobre Sociedades; no ha optado por la segunda modalidad del pago fraccionado.',
         'Todos los períodos impositivos han durado doce meses y las declaraciones se presentaron en plazo.',
+        'Los importes se redondean al céntimo (la mitad hacia arriba).',
       ]
     : [
         `Datos de ${year - 1} (período impositivo anterior): volumen de operaciones ${(Number(size.volume_of_operations_minor) / 100).toFixed(2)} €, activo ${(Number(size.total_assets_minor) / 100).toFixed(2)} €, plantilla media ${size.average_headcount} personas. Realiza una explotación económica, no es sociedad patrimonial ni entidad de capital riesgo y ninguna empresa participa en su capital.`,
         'Todos los períodos impositivos han durado doce meses y las declaraciones se presentaron en plazo.',
+        'Los importes se redondean al céntimo (la mitad hacia arriba).',
       ];
   const observation: Record<string, unknown> = {
     company: { ...companyBlock(profile), tax_period: 'Año natural' },

@@ -41,8 +41,9 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   }
   const nextMonth = payroll[0]!.paid_date.slice(5, 7) !== '01';
   // December 2025 payroll exists in the world when salaries are paid the following month (it lands in Q1 2026).
-  const dec25: PayrollMonth = { ...payroll[0]!, month: 0, paid_date: nextMonth ? payroll[0]!.paid_date.replace(/^2026-02/, '2026-01') : '2025-12-31', ss_paid_date: '2026-01-31', extra_pay: payroll[11]!.extra_pay };
-  if (dec25.extra_pay) dec25.gross = payroll[11]!.gross;
+  // Audit CC-6: every figure of the December 2025 summary (gross, social security, IRPF, net, extra pay) comes from one
+  // December payroll, so the summary is internally consistent; only the payment dates are those of December 2025.
+  const dec25: PayrollMonth = { ...payroll[11]!, month: 0, paid_date: nextMonth ? payroll[0]!.paid_date.replace(/^2026-02/, '2026-01') : '2025-12-31', ss_paid_date: '2026-01-31' };
   const allPayroll = [dec25, ...payroll];
 
   const wht = (i: Invoice) => i.withholding !== undefined;

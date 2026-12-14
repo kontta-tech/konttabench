@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/participation_exemption
-    version: 15
+    version: 16
   seed: "7433037022846114352"
   seed_origin: public:v1.0:participation_exemption:ES-SS:1
 licence: CC-BY-4.0

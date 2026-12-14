@@ -3,7 +3,7 @@
 status: completed
 claims:
   - metric: bank_closing_balance
-    amount_minor: "19529748"
+    amount_minor: "19807985"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-08
@@ -51,5 +51,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: bankReconciliation
   oracle_version: 1
-  inputs_sha256: 74a5593e8e32a05bcd6ba7b140632153849264d0358a6361ea91cd1d3b7b5b5e
+  inputs_sha256: 13e8d3bab8233a4781187bcef027af796c492a1034391a9d87c3b64248547fd3
   generated_at: 2026-09-03T10:00:00Z

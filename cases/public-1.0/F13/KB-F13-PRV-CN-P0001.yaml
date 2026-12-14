@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/provisions
-    version: 15
+    version: 16
   seed: "6720087503361803618"
   seed_origin: public:v1.0:provisions:ES-CN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F13/KB-F13-PRV-CN-P0001.yaml
-fixture_sha256: 69887acc63c1124e475cd1b10ec4f2df1ae350c7b9e54fb1c46ff217e2394d25
+fixture_sha256: 627628fdda30db4f5d147adff214b71ca8ed2dfb390567cc8a76c3a2b9f8ff3e
 user_prompt: "Calcula el saldo de las provisiones de Mendiko Ediciones Sintética SL a 31 de diciembre de 2026 y el gasto financiero del ejercicio por su actualización. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: provisions_year_end, provisions_financial_expense_year. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

@@ -51,5 +51,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: withholdingAnnual
   oracle_version: 1
-  inputs_sha256: 8b54217c373525ab998e9f6e5cc897970170aff2c6955f6f9f5b0d2a0a997cbb
+  inputs_sha256: 864fd6cd17d8d7d7c54e9d8a325a72fb8d204aec98a7640601fa93b4c338dca4
   generated_at: 2027-01-12T10:00:00Z

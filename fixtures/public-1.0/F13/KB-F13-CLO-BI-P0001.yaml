@@ -171,7 +171,7 @@ documents:
     concept: Campaña de publicidad (3 meses)
     paid_on: 2026-02-01
     amount_minor: 153317
-    note: "Revisión: importación repetida de el pago de Campaña de publicidad (3 meses) según el responsable de administración."
+    note: "Revisión: importación repetida del pago de Campaña de publicidad (3 meses) según el responsable de administración."
     doc_id: ARCH-02
   - type: factura_pagada_por_anticipado
     concept: Suscripción de software (6 meses)

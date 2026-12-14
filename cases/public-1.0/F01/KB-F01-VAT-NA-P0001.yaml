@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_quarter
-    version: 15
+    version: 16
   seed: "13488858133514774896"
   seed_origin: public:v1.0:vat_quarter:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F01/KB-F01-VAT-NA-P0001.yaml
-fixture_sha256: dbae536553ea8eff7e808d45f9145c45e215252881a2f051d15345473a37af7c
+fixture_sha256: ee5c3eeb08a2c8c386181eb4a6307977675efc8649fc160ce16297751e4df8ff
 user_prompt: "Prepara la autoliquidación trimestral del IVA ante la Hacienda Foral de Navarra del segundo trimestre de 2026 de Haritz Comercial Sintética SL a partir de los documentos. Calcula la cuota devengada total (incluidas las autoliquidadas por inversión del sujeto pasivo o adquisiciones intracomunitarias), la cuota deducible total y el resultado (devengada − deducible). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_output_total, vat_input_deductible, vat_result. Usa period = 2026-Q2. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

@@ -13,7 +13,7 @@ company:
   employees: 4
 policy:
   - Liquidación del 2T 2026 (del 2026-04-01 al 2026-06-30). Las rentas indicadas son las devengadas en el trimestre, sin IVA.
-  - Las facturas recibidas del trimestre corresponden a los inmuebles arrendados como vivienda; en 2026 la empresa no realiza otras operaciones.
+  - Las facturas recibidas del trimestre corresponden a los inmuebles arrendados como vivienda. En 2025 y 2026 la empresa solo ha arrendado viviendas y no realiza otras operaciones.
 documents:
   - type: facturas_recibidas_del_trimestre
     concept: Mantenimiento de ascensores
@@ -26,11 +26,11 @@ documents:
     doc_id: ARCH-02
   - type: contrato_de_arrendamiento
     property: Inmueble 2
-    use: Piso con trastero y garaje anexos, alquilados conjuntamente como vivienda habitual
+    use: Piso con trastero y garaje anexos, alquilados conjuntamente a una persona física como su vivienda habitual
     rent_of_quarter_minor: 394800
     doc_id: ARCH-03
   - type: contrato_de_arrendamiento
     property: Inmueble 3
-    use: Piso vacío alquilado como vivienda habitual de una familia
+    use: Piso vacío alquilado a una persona física como vivienda habitual de su familia
     rent_of_quarter_minor: 124800
     doc_id: ARCH-04

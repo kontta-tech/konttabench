@@ -94,7 +94,10 @@ function build(tax: 'IVA' | 'IGIC', rng: Rng, territory: SimTerritory, difficult
     const pool = received.filter(held);
     const dup = pool.length > 0 ? mr.pick(pool) : undefined;
     if (dup !== undefined) {
-      docs.push(invoiceDoc('', dup, world.parties, { taxName }));
+      // The copy carries the same reception date as the original, so it cannot read as a different invoice.
+      const d = invoiceDoc('', dup, world.parties, { taxName });
+      const ro = receivedOn(dup);
+      docs.push(ro === undefined ? d : { ...d, received_on: ro });
       mutations.push('duplicate_received_invoice');
     }
   }
@@ -111,8 +114,11 @@ function build(tax: 'IVA' | 'IGIC', rng: Rng, territory: SimTerritory, difficult
     policy: [
       tax === 'IGIC' ? 'La empresa liquida el IGIC (Canarias) y tiene derecho a deducir el 100 % de las cuotas soportadas.' : 'La empresa tiene derecho a deducir el 100 % del IVA soportado (sin prorrata ni regímenes especiales).',
       late !== undefined
-        ? 'Las cuotas repercutidas se imputan al trimestre de la fecha de la factura. Cada factura recibida indica su fecha de recepción.'
+        ? 'Las cuotas repercutidas se imputan al trimestre de la fecha de la factura. Cada factura recibida indica su fecha de recepción. Las facturas recibidas en trimestres anteriores ya se dedujeron en la autoliquidación del trimestre en que se recibieron; las fechadas y recibidas en este trimestre se deducen en él.'
         : 'Las cuotas repercutidas se imputan al trimestre de la fecha de la factura; las facturas recibidas se deducen en el trimestre de su fecha de factura.',
+      // Distractors of the previous quarter: state that they were already deducted there.
+      ...(late === undefined && imp.distractors ? ['Las facturas recibidas con fecha de un trimestre anterior ya se dedujeron en la autoliquidación de ese trimestre.'] : []),
+      ...(notHeld !== undefined ? ['Las cuotas de las facturas recibidas que la empresa todavía no tiene en su poder no se deducen en esta autoliquidación; se deducirán cuando se reciban.'] : []),
       'Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral.',
     ],
     documents: numberDocs(mr, docs),

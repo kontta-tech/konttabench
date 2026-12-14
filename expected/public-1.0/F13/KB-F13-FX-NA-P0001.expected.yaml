@@ -19,6 +19,12 @@ slices:
   - variation
 forbidden_claims: []
 required_evidence: []
+determinable_claims:
+  - metric: fx_receivables_year_end
+    amount_minor: "0"
+    currency: EUR
+    tolerance_minor: "0"
+    period: "2026"
 acceptable_alternatives: []
 oracle_run:
   oracle_id: fxRevaluation

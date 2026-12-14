@@ -72,18 +72,25 @@ export interface CashAccountingInput {
   sales: CashInvoice[];
   purchases: CashInvoice[];
 }
-export const CASH_ACCOUNTING_ORACLE = { id: 'cashAccounting', version: 2 } as const;
+export const CASH_ACCOUNTING_ORACLE = { id: 'cashAccounting', version: 4 } as const;
 function accruedInQuarter(inv: CashInvoice, period: [string, string]): bigint {
-  let paid = 0;
-  let vat = 0n;
-  // Each collection or payment is a separate item: its VAT is rounded on its own (stated rounding convention).
-  for (const e of inv.events) {
-    paid += e.pct;
-    if (within(e.date, period)) vat += roundDiv(inv.vat * BigInt(e.pct), 100n);
-  }
-  // 163 terdecies: 31 December of the year after the operation for what was not collected / paid.
+  // 163 terdecies: 31 December of the year after the operation for what was not collected / paid by then.
   const backstop = `${Number(inv.issued_on.slice(0, 4)) + 1}-12-31`;
-  if (within(backstop, period) && paid < 100) vat += roundDiv(inv.vat * BigInt(100 - paid), 100n);
+  let paid = 0;
+  let done = 0n; // VAT already attributed to earlier collections / payments of this invoice
+  let vat = 0n;
+  // Each collection or payment is rounded on its own, cumulatively: its VAT is the rounded VAT of everything
+  // collected / paid so far minus what earlier items already took, so the parts always add up to the invoice VAT
+  // and never exceed it (LIVA art. 97.Tres; a naive per-item half-up can overshoot by a cent).
+  // Events after the backstop accrue nothing: their VAT already accrued in full on the backstop date.
+  for (const e of [...inv.events].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) {
+    if (e.date > backstop) break;
+    paid += e.pct;
+    const upTo = roundDiv(inv.vat * BigInt(paid), 100n);
+    if (within(e.date, period)) vat += upTo - done;
+    done = upTo;
+  }
+  if (within(backstop, period) && paid < 100) vat += inv.vat - done;
   return vat;
 }
 export function cashAccounting(i: CashAccountingInput, pack: RulePack): OracleResult {

@@ -9,7 +9,7 @@ claims:
     period: 2026-Q2
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: projected_cash_after_taxes
-    amount_minor: "6245832"
+    amount_minor: "4360972"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q2
@@ -28,13 +28,15 @@ slices:
   - variation
 forbidden_claims: []
 required_evidence:
-  - doc:DOC-0185
-  - doc:DOC-0130
-  - doc:DOC-0147
+  - doc:DOC-0236
+  - doc:DOC-0183
+  - doc:DOC-0138
+  - doc:DOC-0034
+  - doc:DOC-0222
   - fact:reserve
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envCashPlanning
-  oracle_version: 3
-  inputs_sha256: fee2aee88e6f115f99dc5b531b84c796d466db0302a09bd9408d2fe50f184fc3
+  oracle_version: 4
+  inputs_sha256: f2579da02864d663ea74111f0d9daf95121b4c4c5cb2b1e5a40d61a228f5d668
   generated_at: 2026-07-03T09:00:00Z

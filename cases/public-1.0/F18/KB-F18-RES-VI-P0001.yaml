@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/normative_research
-    version: 15
+    version: 16
   seed: "16352825895948798988"
   seed_origin: public:v1.0:normative_research:ES-VI:1
 licence: CC-BY-4.0

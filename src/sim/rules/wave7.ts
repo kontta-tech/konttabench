@@ -58,12 +58,12 @@ export const CIT_WAVE7: Rule[] = [
   }),
   r({
     id: 'cit.related_party.art18',
-    statement: 'Operations between related parties are valued at market value. An entity and a partner holding at least 25 % are related. When the agreed value differs from market value in favour of the partner, the entity\'s taxable base is corrected to market value and the part of the difference matching the partner\'s percentage is a return on own funds for the entity (participation in profits for the partner).',
+    statement: 'Operations between related parties are valued at market value. An entity and a partner holding at least 25 % are related. When the entity sells to such a partner below market value, its taxable base is increased by the difference, and the part of the difference matching the partner\'s percentage is a return on own funds for the entity (participation in profits for the partner).',
     citations: [{ source: 'Ley 27/2014, del IS, art. 18.1, 18.2 a) and last paragraph, 18.11 a)', url: BOE_LIS }],
     verified: 'BOE consolidated text of Ley 27/2014 (text view) read verbatim on 2026-12-12. 18.1: «Las operaciones efectuadas entre personas o entidades vinculadas se valorarán por su valor de mercado.» 18.2: «Se considerarán personas o entidades vinculadas las siguientes:» a) «Una entidad y sus socios o partícipes.»; «la participación deberá ser igual o superior al 25 por ciento.» 18.11: «En aquellas operaciones en las que se determine que el valor convenido es distinto del valor de mercado» … a) «Cuando la diferencia fuese a favor del socio o partícipe, la parte de la misma que se corresponda con el porcentaje de participación en la entidad se considerará como retribución de fondos propios para la entidad y como participación en beneficios para el socio.»',
     basis: 'official_text',
     reasoning: 'Art. 18.1 imposes market value between an entity and a 25 % partner (18.2 a), so the entity\'s income rises by the shortfall; 18.11 a) treats the partner\'s percentage of the difference as a distribution of profits.',
-    note: 'The generator states the market value, that the partner is not a director and has no other relation listed in 18.2, and only uses differences in favour of the partner (letter a); the treatment of the part above the partner\'s percentage is not asked.',
+    note: 'The generator states the market value, that the partner is not a director and has no other relation listed in 18.2, and only builds sales to the partner below market value (a difference in favour of the partner, letter a); purchases from the partner above market value, which would correct the asset\'s value and its later amortisation rather than the year\'s income, are not generated. The treatment of the part above the partner\'s percentage is not asked.',
   }),
 ];
 

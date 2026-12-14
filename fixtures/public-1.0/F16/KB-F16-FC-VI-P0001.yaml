@@ -19,15 +19,15 @@ bank:
   balance_today_minor: 8300743
 receivables_aging:
   - ref: F2026-201
-    customer: Alisio Comercial Sintética SL
+    customer: Sabina Distribuciones Sintética SL
     due_date: 2026-08-15
     amount_minor: 492894
   - ref: F2026-202
-    customer: Vega Ediciones Sintética SL
+    customer: Garoé Soluciones Sintética SL
     due_date: 2026-07-18
     amount_minor: 1055327
   - ref: F2026-203
-    customer: Alisio Comercial Sintética SL
+    customer: Sabina Distribuciones Sintética SL
     due_date: 2026-06-07
     amount_minor: 1132763
   - ref: F2026-204
@@ -47,31 +47,31 @@ receivables_aging:
     due_date: 2026-09-01
     amount_minor: 726150
 payables_aging:
-  - ref: P008-308
-    supplier: Teide Ediciones Sintética SL
+  - ref: P009-308
+    supplier: Arenal Ediciones Sintética SL
     due_date: 2026-07-18
     amount_minor: 1546866
-  - ref: P010-309
-    supplier: Itsaso Servicios Sintética SA
+  - ref: P009-309
+    supplier: Arenal Ediciones Sintética SL
     due_date: 2026-08-24
     amount_minor: 896014
-  - ref: P010-310
-    supplier: Itsaso Servicios Sintética SA
+  - ref: P008-310
+    supplier: Roble Logística Sintética SL
     due_date: 2026-06-13
     amount_minor: 756768
-  - ref: P009-311
-    supplier: Cierzo Proyectos Sintética SL
+  - ref: P008-311
+    supplier: Roble Logística Sintética SL
     due_date: 2026-07-30
     amount_minor: 304773
-  - ref: P010-312
-    supplier: Itsaso Servicios Sintética SA
+  - ref: P008-312
+    supplier: Roble Logística Sintética SL
     due_date: 2026-07-17
     amount_minor: 962969
-  - ref: P008-308
-    supplier: Teide Ediciones Sintética SL
+  - ref: P009-308
+    supplier: Arenal Ediciones Sintética SL
     due_date: 2026-07-18
     amount_minor: 1546866
-    note: "Atención: el mismo P008-308 llegó por dos canales."
+    note: "Atención: el mismo P009-308 llegó por dos canales."
 payroll_and_social_security:
   - date: 2026-05-31
     concept: Seguridad Social mes 4

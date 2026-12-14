@@ -16,87 +16,135 @@ policy:
   - El recargo y el IVA se calculan por línea y se redondean al céntimo.
 deliveries:
   - type: albaran_y_pedido
-    date: 2026-12-18
+    date: 2026-11-13
     customer:
       name: Bazar Teide Sintética SL
-      tax_id: B31422512
+      tax_id: B71684088
+      profile: Comercio minorista (sociedad limitada)
+    lines:
+      - concept: Libros
+        base_minor: 247722
+        vat_rate: 4 %
+        vat_minor: 9909
+    doc_id: ARCH-01
+  - type: albaran_y_pedido
+    date: 2026-10-27
+    customer:
+      name: Ultramarinos Ebro Sintética SL
+      tax_id: B71923924
+      profile: Empresa (no minorista)
+    lines:
+      - concept: Material de oficina y papelería
+        base_minor: 279811
+        vat_rate: 21 %
+        vat_minor: 58760
+    doc_id: ARCH-02
+  - type: albaran_y_pedido
+    date: 2026-09-27
+    customer:
+      name: Bazar Bidasoa Sintética SL
+      tax_id: B71129241
+      profile: Empresa industrial
+    lines:
+      - concept: Libros
+        base_minor: 75346
+        vat_rate: 4 %
+        vat_minor: 3014
+    doc_id: ARCH-03
+  - type: albaran_y_pedido
+    date: 2026-11-21
+    customer:
+      name: Ultramarinos Teide Sintética SL
+      tax_id: B71219059
+      profile: Comercio minorista (sociedad mercantil)
+    lines:
+      - concept: Libros
+        base_minor: 93187
+        vat_rate: 4 %
+        vat_minor: 3727
+    doc_id: ARCH-04
+  - type: albaran_y_pedido
+    date: 2026-10-28
+    customer:
+      name: Bazar Teide Sintética SL
+      tax_id: B71684088
+      profile: Comercio minorista (sociedad limitada)
+    lines:
+      - concept: Material de oficina y papelería
+        base_minor: 194482
+        vat_rate: 21 %
+        vat_minor: 40841
+    doc_id: ARCH-05
+  - type: albaran_y_pedido
+    date: 2026-11-30
+    customer:
+      name: Bazar Bidasoa Sintética SL
+      tax_id: B71129241
+      profile: Empresa (no minorista)
+    lines:
+      - concept: Material de oficina y papelería
+        base_minor: 230799
+        vat_rate: 21 %
+        vat_minor: 48468
+    doc_id: ARCH-06
+  - type: albaran_y_pedido
+    date: 2026-11-14
+    customer:
+      name: Bazar Bidasoa Sintética SL
+      tax_id: B71129241
       profile: Cliente profesional
     lines:
       - concept: Libros
-        base_minor: 238976
+        base_minor: 56981
         vat_rate: 4 %
-        vat_minor: 9559
-    doc_id: doc_1
+        vat_minor: 2279
+    doc_id: ARCH-07
   - type: albaran_y_pedido
-    date: 2026-09-18
+    date: 2026-10-18
     customer:
       name: Papelería Zurriola Sintética
       tax_id: 91286018F
       profile: Minorista persona física acogido al recargo de equivalencia
     lines:
-      - concept: Libros
-        base_minor: 21875
-        vat_rate: 4 %
-        vat_minor: 875
-    doc_id: doc_2
-  - type: albaran_y_pedido
-    date: 2026-10-11
-    customer:
-      name: Suministros Ebro Sintética SL
-      tax_id: B31032378
-      profile: Empresa industrial
-    lines:
-      - concept: Libros
-        base_minor: 85199
-        vat_rate: 4 %
-        vat_minor: 3408
-    doc_id: doc_3
-  - type: albaran_y_pedido
-    date: 2026-09-19
-    customer:
-      name: Bazar Teide Sintética SL
-      tax_id: B71684088
-      profile: Comercio minorista (sociedad mercantil)
-    lines:
       - concept: Material de oficina y papelería
-        base_minor: 357237
+        base_minor: 265355
         vat_rate: 21 %
-        vat_minor: 75020
-    doc_id: doc_4
+        vat_minor: 55725
+    doc_id: ARCH-08
   - type: albaran_y_pedido
-    date: 2026-10-29
+    date: 2027-01-04
     customer:
       name: Papelería Zurriola Sintética
       tax_id: 91286018F
-      profile: Tienda (autónomo) en régimen de recargo de equivalencia
+      profile: Minorista persona física acogido al recargo de equivalencia
     lines:
       - concept: Material de oficina y papelería
-        base_minor: 70066
+        base_minor: 274260
         vat_rate: 21 %
-        vat_minor: 14714
-    doc_id: doc_5
+        vat_minor: 57595
+    doc_id: ARCH-09
   - type: albaran_y_pedido
-    date: 2026-10-24
+    date: 2026-10-01
     customer:
       name: Bazar Teide Sintética SL
       tax_id: B71684088
-      profile: Comercio minorista (sociedad mercantil)
+      profile: Comercio minorista (sociedad limitada)
     lines:
-      - concept: Material de oficina y papelería
-        base_minor: 393709
-        vat_rate: 21 %
-        vat_minor: 82679
-    doc_id: doc_6
+      - concept: Libros
+        base_minor: 68189
+        vat_rate: 4 %
+        vat_minor: 2728
+    doc_id: ARCH-10
   - type: albaran_y_pedido
-    date: 2026-10-29
+    date: 2026-11-13
     customer:
-      name: Papelería Zurriola Sintética
-      tax_id: 91286018F
-      profile: Tienda (autónomo) en régimen de recargo de equivalencia
+      name: Bazar Teide Sintética SL
+      tax_id: B71684088
+      profile: Comercio minorista (sociedad limitada)
     lines:
-      - concept: Material de oficina y papelería
-        base_minor: 135304
-        vat_rate: 21 %
-        vat_minor: 28414
+      - concept: Libros
+        base_minor: 286464
+        vat_rate: 4 %
+        vat_minor: 11459
     doc_id: copia
-    note: "Anotación: la copia de el albarán del 2026-10-29 recibida por correo difiere de la del buzón."
+    note: "Observación: la copia del albarán del 2026-11-13 recibida por correo difiere de la del buzón (pendiente de aclarar)."

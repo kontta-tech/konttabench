@@ -16,6 +16,7 @@ policy:
   - "Importe neto de la cifra de negocios de los 12 meses anteriores al inicio del período: 751635.00 € (no supera 6 M €)."
   - "La empresa no ha optado por la modalidad de base imponible del período (art. 40.3): aplica la modalidad de cuota (art. 40.2)."
   - Todos los períodos impositivos han durado doce meses.
+  - Los importes se redondean al céntimo (la mitad hacia arriba).
 documents:
   - type: resumen_declaracion_is
     fiscal_year: 2024

@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_instalment
-    version: 15
+    version: 16
   seed: "17020052983317735241"
   seed_origin: public:v1.0:cit_instalment:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F05/KB-F05-CIT-NA-P0001.yaml
-fixture_sha256: 7e896113cc9742ad45f68077c7f7b3c4863db436cc34f67f9d331739a94e941b
+fixture_sha256: 29f1654b53e2a916c8ab6e5e67a33d52ad262850ac90e940c832ac41ab7d4803
 user_prompt: "Calcula el pago fraccionado del Impuesto sobre Sociedades de Cierzo Servicios Sintética SL que corresponde ingresar en octubre de 2026 según la normativa del territorio (0 si no corresponde ningún pago). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: cit_instalment_amount. Usa period = 2026-1P. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

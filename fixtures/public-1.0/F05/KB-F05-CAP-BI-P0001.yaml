@@ -12,7 +12,8 @@ company:
   activity: ingeniería y proyectos
   employees: 3
 policy:
-  - "Datos de 2025: volumen de operaciones 6220882.00 €, activo 4066805.00 €, plantilla media 14 personas; realiza una explotación económica y ninguna empresa participa en su capital. Tributa al tipo general de la norma foral del territorio y no forma parte de un grupo fiscal."
+  - "Datos de 2025: volumen de operaciones 6220882.00 €, activo 4066805.00 €, plantilla media 14 personas; realiza una explotación económica y ninguna empresa participa en su capital. Tributa a uno de los tipos del artículo 56.1 de la norma foral (no a un tipo especial) y no forma parte de un grupo fiscal."
+  - Los importes se redondean al céntimo por defecto, sin superar el porcentaje ni el límite legal; esta regla prevalece sobre la regla general de redondeo.
   - La empresa dotará una reserva indisponible por el importe del incremento y mantendrá el patrimonio neto cinco años. En el ejercicio no se dota ninguna reserva obligatoria; no tiene participaciones en otras entidades, préstamos participativos, establecimientos en el extranjero ni elementos no afectos a su actividad; no hay cantidades pendientes de ejercicios anteriores y no ha aplicado el apartado 4 del artículo 32 de la norma foral.
 own_funds:
   at_2025_12_31:

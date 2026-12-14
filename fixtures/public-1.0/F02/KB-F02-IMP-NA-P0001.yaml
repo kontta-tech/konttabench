@@ -3,7 +3,7 @@
 fixture_id: public-1.0/KB-F02-IMP-NA-P0001
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
-as_of: 2026-10-09T18:00:00Z
+as_of: 2027-01-01T10:00:00Z
 company:
   name: Cierzo Logística Sintética SL
   tax_id: B31026784
@@ -13,6 +13,8 @@ company:
   employees: 12
 policy:
   - La maquinaria tributa al tipo general del IVA. El primer lugar de destino en la Comunidad es el que figura en la carta de porte.
+  - El valor en aduana incluye el transporte y el seguro hasta la entrada en la Comunidad; la carta de porte recoge solo el transporte y el seguro desde el punto de entrada hasta el almacén del importador, no incluidos en el valor en aduana.
+  - El cliente final y su dirección no se conocían en la fecha de la importación; la reexpedición se contrató después del despacho.
   - La empresa deduce el IVA de importación en la autoliquidación del trimestre en que recibe el documento de liquidación de la Administración; tiene derecho a deducir el 100 %.
 documents:
   - type: carta_de_porte

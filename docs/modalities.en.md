@@ -35,7 +35,7 @@ No dependency is added. PDFs use the standard fonts (Helvetica, Times, Courier),
 
 ## Assignment and mix
 
-Each case draws its modality from a seed: `sha256("konttabench-render/modality|<case>|<fixture sha256>")` is mapped onto the modalities the case can take with relative weights `text 20 · pdf 30 · image 30 · xlsx 40` (XLSX weighs more because few cases have tables). On the public 1.0 set generated with `konttabench-sim@15` this gives 100 text (46 of which can only be text), 80 PDF, 78 image and 42 XLSX. The realised counts of each set are published in its modality manifest.
+Each case draws its modality from a seed: `sha256("konttabench-render/modality|<case>|<fixture sha256>")` is mapped onto the modalities the case can take with relative weights `text 20 · pdf 30 · image 30 · xlsx 40` (XLSX weighs more because few cases have tables). On the public 1.0 set generated with `konttabench-sim@16` this gives 107 text (46 of which can only be text), 87 PDF, 76 image and 30 XLSX. The realised counts of each set are published in its modality manifest.
 
 The hidden set uses the same function after the draw: its cases and fixtures come from the drand round and the committed salt, so its modalities are unknown before the draw and reproducible by anyone after it.
 

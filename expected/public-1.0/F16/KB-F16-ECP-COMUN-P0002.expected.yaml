@@ -28,12 +28,12 @@ slices:
   - variation
 forbidden_claims: []
 required_evidence:
-  - doc:DOC-0044
-  - doc:DOC-0035
+  - doc:DOC-0183
+  - doc:DOC-0014
   - fact:reserve
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envCashPlanning
-  oracle_version: 3
-  inputs_sha256: d06521c5f5ac1a1f945880bd5ac1e375a4b60a4c007c253879f75bfbbb9ee399
+  oracle_version: 4
+  inputs_sha256: 49f021dbae0dd6c32e99552d7094c0a3e642b2d857b68d10078663939c197140
   generated_at: 2026-10-03T09:00:00Z

@@ -148,12 +148,12 @@ export function basqueParticipation(t: BasqueCitText): Rule {
 export function basqueRelatedParty(t: BasqueCitText, partners: string, pct: string): Rule {
   return R({
     id: 'cit.foral.related_party.art42',
-    statement: 'Operations between an entity and a partner holding at least 25 % are valued at normal market value; when the difference favours the partner, the part matching its percentage is a return on own funds for the entity (participation in profits for the partner).',
+    statement: 'Operations between an entity and a partner holding at least 25 % are valued at normal market value; when the entity sells to the partner below that value, its taxable base is increased by the difference and the part matching the partner\'s percentage is a return on own funds for the entity (participation in profits for the partner).',
     citations: [{ source: `${t.law}, arts. 42.1, 42.3 a) and 45.2 a)`, url: t.url }],
     verified: `Art. 42.1: «Las operaciones efectuadas entre personas o entidades vinculadas se valorarán por su valor normal de mercado.» Art. 42.3 a): «${partners}»; «la participación deberá ser igual o superior al 25 por ${pct}». Art. 45.2 a): «Cuando la diferencia fuese a favor del socio o partícipe, la parte de la diferencia que se corresponda con el porcentaje de participación en la entidad se considerará como retribución de fondos propios para la entidad, y como participación en beneficios de entidades para el socio». ${t.read}`,
     basis: 'official_text',
     reasoning: 'Arts. 42 and 45.2 a) of the Norma Foral mirror LIS 18.1, 18.2 a) and 18.11 a): the entity\'s income is corrected to market value and the partner\'s percentage of the difference is a distribution of profits.',
-    note: 'The partner is not a director and has no other relation listed in art. 42.3; only differences in favour of the partner are generated; restitution is not generated.',
+    note: 'The partner is not a director and has no other relation listed in art. 42.3; only sales to the partner below market value are generated (purchases above it, which would correct the asset\'s value and its later amortisation, are not); restitution is not generated.',
   });
 }
 

@@ -29,7 +29,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/withholding_quarter
-    version: 15
+    version: 16
   seed: "4540304523766271120"
   seed_origin: public:v1.0:withholding_quarter:ES-CN:1
 licence: CC-BY-4.0

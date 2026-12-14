@@ -14,7 +14,7 @@ secondary_dimensions:
   - document_processing
 jurisdiction: ES
 territory: ES-SS
-as_of: 2026-07-12T18:00:00Z
+as_of: 2026-10-01T10:00:00Z
 effective_law_date: 2026-07-12
 fiscal_year: 2026
 locale: es
@@ -27,18 +27,18 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/import_vat
-    version: 15
+    version: 16
   seed: "18252013469889796679"
   seed_origin: public:v1.0:import_vat:ES-SS:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-IMP-SS-P0001.yaml
-fixture_sha256: f42d1126fb6d3368ec06cd17c272a3d1c540aeb879d6a523980304b0fb2051f6
+fixture_sha256: 9e0c16eddf90bdc7b0ccb1d7e5063d6c904d22b528005bf67c1b416079521ec1
 user_prompt: "Calcula la base imponible y la cuota del IVA de la importación de Arenal Comercial Sintética SL del 2026-07-12, y la cuota que deduce en la autoliquidación del trimestre que termina el 2026-09-30. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: import_vat_base, import_vat_amount, import_vat_deductible_quarter. Usa period = 2026-07-12 para base y cuota y period = 2026-09-30 para la deducción. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: importVat
-  version: 1
+  version: 2
 scorers:
   - id: money_exact
     version: 1

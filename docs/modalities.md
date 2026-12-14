@@ -35,7 +35,7 @@ No se añade ninguna dependencia. Los PDFs usan las fuentes estándar (Helvetica
 
 ## Asignación y mezcla
 
-Cada caso recibe su modalidad por sorteo con semilla: `sha256("konttabench-render/modality|<caso>|<sha256 de la fixture>")` se reparte entre las modalidades a las que el caso puede optar con pesos relativos `text 20 · pdf 30 · image 30 · xlsx 40` (XLSX pesa más porque pocos casos tienen tablas). En el conjunto público 1.0 generado con `konttabench-sim@15` el resultado es 100 texto (46 de ellos solo pueden ser texto), 80 PDF, 78 imagen y 42 XLSX. Los recuentos reales de cada conjunto se publican en su manifiesto de modalidades.
+Cada caso recibe su modalidad por sorteo con semilla: `sha256("konttabench-render/modality|<caso>|<sha256 de la fixture>")` se reparte entre las modalidades a las que el caso puede optar con pesos relativos `text 20 · pdf 30 · image 30 · xlsx 40` (XLSX pesa más porque pocos casos tienen tablas). En el conjunto público 1.0 generado con `konttabench-sim@16` el resultado es 107 texto (46 de ellos solo pueden ser texto), 87 PDF, 76 imagen y 30 XLSX. Los recuentos reales de cada conjunto se publican en su manifiesto de modalidades.
 
 El conjunto oculto usa la misma función después del sorteo: sus casos y fixtures salen de la ronda drand y de la sal comprometida, así que su modalidad no se conoce antes del sorteo y cualquiera puede reproducirla después.
 

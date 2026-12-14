@@ -5,45 +5,56 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2027-04-10T10:00:00Z
 taxpayer:
-  name: Lucía Ceberio Garmendia (persona física sintética)
-  tax_id: 95647922F
+  name: Unai Herrera Herrera (persona física sintética)
+  tax_id: 59443498K
   kind: persona física
   activity: fontanería
   territory: ES-NA
   method: estimación directa simplificada
 policy:
-  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €; tributa en el régimen general del IVA (no en recargo de equivalencia ni en el régimen simplificado), así que no está en la modalidad especial. Todos los gastos están justificados con factura.
+  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €; tributa en el régimen general del IVA (no en recargo de equivalencia ni en el régimen simplificado), así que no está en la modalidad especial. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).
+  - Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.
 documents:
   - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 3591614
-    doc_id: DOC-001
-  - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 3591614
-    doc_id: DOC-002
-  - type: ingresos
-    concept: Ingresos íntegros de la actividad
-    amount_minor: 28294361
-    note: "Aviso: dos versiones de el libro de ingresos con importes distintos (registro automático)."
-    doc_id: DOC-003
-  - type: gasto
-    concept: Reparaciones
-    amount_minor: 3591614
-    doc_id: DOC-004
-  - type: amortizaciones
-    method: tabla de amortizaciones
-    amount_minor: 110747
-    doc_id: DOC-005
-  - type: gasto
-    concept: Multa de tráfico
-    amount_minor: 195938
-    doc_id: DOC-006
+    number: G-2026-005
+    date: 2026-03-17
+    concept: Sanción por presentación fuera de plazo
+    amount_minor: 57768
+    doc_id: ARCH-01
   - type: ingresos
     concept: Ingresos íntegros de la actividad
     amount_minor: 26604553
-    doc_id: DOC-007
+    doc_id: ARCH-02
   - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 3591614
-    doc_id: DOC-008
+    number: G-2026-001
+    date: 2026-09-11
+    concept: Suministros
+    amount_minor: 2803211
+    doc_id: ARCH-03
+  - type: gasto
+    number: G-2026-003
+    date: 2026-12-18
+    concept: Reparaciones
+    amount_minor: 4204816
+    doc_id: ARCH-04
+  - type: gasto
+    number: G-2026-002
+    date: 2026-08-02
+    concept: Compras de material
+    amount_minor: 3854415
+    doc_id: ARCH-05
+  - type: gasto
+    number: G-2026-004
+    date: 2026-02-10
+    concept: Alquiler del local
+    amount_minor: 3504014
+    doc_id: ARCH-06
+  - type: amortizaciones
+    method: tabla de amortizaciones
+    amount_minor: 150991
+    doc_id: ARCH-07
+  - type: ingresos
+    concept: Ingresos íntegros de la actividad
+    amount_minor: 28531879
+    note: "Atención: la copia del libro de ingresos recibida por correo difiere de la del buzón (sin más información)."
+    doc_id: ARCH-08

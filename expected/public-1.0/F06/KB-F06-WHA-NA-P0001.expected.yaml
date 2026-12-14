@@ -3,13 +3,13 @@
 status: completed
 claims:
   - metric: wht_employment_base
-    amount_minor: "13553636"
+    amount_minor: "15077278"
     currency: EUR
     tolerance_minor: "0"
     period: "2026"
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: wht_employment_amount
-    amount_minor: "1382469"
+    amount_minor: "1537881"
     currency: EUR
     tolerance_minor: "0"
     period: "2026"
@@ -56,5 +56,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: withholdingAnnual
   oracle_version: 1
-  inputs_sha256: dbaf99e51c2b9375938186a41d7d8e95dd9757a3ff1bbf0736f7c240c7f4868a
+  inputs_sha256: 8fa16b4da3b9a2c134b66377ed678dbb6b5b79190fe7dc8208fbf9edc50e6f5f
   generated_at: 2027-01-12T10:00:00Z

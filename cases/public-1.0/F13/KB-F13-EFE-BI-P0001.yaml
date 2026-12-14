@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cash_flow_statement
-    version: 15
+    version: 16
   seed: "3484393940413871047"
   seed_origin: public:v1.0:cash_flow_statement:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F13/KB-F13-EFE-BI-P0001.yaml
-fixture_sha256: 09b35b18d1affc1cf1ac4de4b1271eed67e23b7c1954b25e54b3e53efccc4981
+fixture_sha256: 3e12be62e81f221ff6fc02643b0af3e273fe3d03f2c6afa6e5ab059a029ade9b
 user_prompt: "Prepara los flujos de efectivo de las actividades de explotación de Montaña Soluciones Sintética SL de 2026: total de ajustes del resultado, total de cambios en el capital corriente y flujo de efectivo de explotación. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: efe_adjustments, efe_working_capital_changes, efe_operating_cash_flow. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

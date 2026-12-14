@@ -60,6 +60,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
     policy: [
       'Contabilidad PGC. Cada nómina se devenga el último día de su mes: 640 (bruto), 642 (Seguridad Social a cargo de la empresa), 476 (cuotas del trabajador y de la empresa), 4751 (IRPF retenido) y 465 (líquido).',
       'Las retenciones de nómina se ingresan trimestralmente; la Seguridad Social de cada mes se paga el último día del mes siguiente.',
+      'Las pagas extraordinarias se registran íntegramente en el mes en que se abonan (sin periodificación mensual).',
       `Saldos de 465, 476 y 4751 a 1 de enero de ${year}: los de diciembre de ${year - 1}, liquidados en enero (ver extractos si procede).`,
     ],
     payroll_summaries: summaries,

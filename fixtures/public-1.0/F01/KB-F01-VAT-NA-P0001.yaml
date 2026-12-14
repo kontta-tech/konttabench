@@ -13,7 +13,8 @@ company:
   employees: 6
 policy:
   - La empresa tiene derecho a deducir el 100 % del IVA soportado (sin prorrata ni regímenes especiales).
-  - Las cuotas repercutidas se imputan al trimestre de la fecha de la factura. Cada factura recibida indica su fecha de recepción.
+  - Las cuotas repercutidas se imputan al trimestre de la fecha de la factura. Cada factura recibida indica su fecha de recepción. Las facturas recibidas en trimestres anteriores ya se dedujeron en la autoliquidación del trimestre en que se recibieron; las fechadas y recibidas en este trimestre se deducen en él.
+  - Las cuotas de las facturas recibidas que la empresa todavía no tiene en su poder no se deducen en esta autoliquidación; se deducirán cuando se reciban.
   - "Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral."
 documents:
   - doc_id: F001
@@ -143,6 +144,7 @@ documents:
         tax_minor: 25865
     total_minor: 149032
     due_date: 2026-06-03
+    received_on: 2026-06-03
   - doc_id: F009
     type: factura_recibida
     number: 020-2026/011
@@ -167,9 +169,9 @@ documents:
     number: 023-2026/026
     date: 2026-05-29
     counterparty:
-      name: Cierzo Digital Synthetic BE
-      tax_id: BE719798471
-      country: BE
+      name: Lizar Comercial Synthetic IT
+      tax_id: IT491036550
+      country: IT
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 68027
@@ -346,8 +348,8 @@ documents:
     number: 024-2026/022
     date: 2026-04-16
     counterparty:
-      name: Itsaso Soluciones Synthetic IE
-      tax_id: IE382378674
+      name: Sabina Digital Synthetic IE
+      tax_id: IE833782950
       country: IE
     lines:
       - concept: Compra intracomunitaria de papel y material de oficina
@@ -459,8 +461,8 @@ documents:
     number: 024-2026/034
     date: 2026-06-08
     counterparty:
-      name: Itsaso Soluciones Synthetic IE
-      tax_id: IE382378674
+      name: Sabina Digital Synthetic IE
+      tax_id: IE833782950
       country: IE
     lines:
       - concept: Compra intracomunitaria de papel y material de oficina
@@ -614,9 +616,9 @@ documents:
     number: 023-2026/033
     date: 2026-07-11
     counterparty:
-      name: Cierzo Digital Synthetic BE
-      tax_id: BE719798471
-      country: BE
+      name: Lizar Comercial Synthetic IT
+      tax_id: IT491036550
+      country: IT
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 162684

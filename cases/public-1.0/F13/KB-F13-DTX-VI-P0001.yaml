@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/deferred_tax
-    version: 15
+    version: 16
   seed: "4641588675882723835"
   seed_origin: public:v1.0:deferred_tax:ES-VI:1
 licence: CC-BY-4.0

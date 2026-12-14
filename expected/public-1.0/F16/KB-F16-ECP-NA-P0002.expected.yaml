@@ -3,13 +3,13 @@
 status: completed
 claims:
   - metric: tax_payments_due
-    amount_minor: "1053442"
+    amount_minor: "1868660"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: projected_cash_after_taxes
-    amount_minor: "6273586"
+    amount_minor: "11760822"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
@@ -28,17 +28,16 @@ slices:
   - variation
 forbidden_claims: []
 required_evidence:
-  - doc:DOC-0291
-  - doc:DOC-0073
-  - doc:DOC-0021
-  - doc:DOC-0232
-  - doc:DOC-0104
-  - doc:DOC-0204
-  - doc:DOC-0284
+  - doc:DOC-0192
+  - doc:DOC-0200
+  - doc:DOC-0100
+  - doc:DOC-0090
+  - doc:DOC-0084
+  - doc:DOC-0026
   - fact:reserve
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envCashPlanning
-  oracle_version: 3
-  inputs_sha256: de9c4e58a5f865e3c7228926e0a95a6effdf62b5c7a2bbf9c64e8bf490884e18
+  oracle_version: 4
+  inputs_sha256: 7eb44bf90fd46edd5222ce50d80b7d823307125189290d7ceae777007e10d949
   generated_at: 2026-10-03T09:00:00Z

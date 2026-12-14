@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/inventory_valuation
-    version: 15
+    version: 16
   seed: "10593406637071086524"
   seed_origin: public:v1.0:inventory_valuation:ES-BI:1
 licence: CC-BY-4.0

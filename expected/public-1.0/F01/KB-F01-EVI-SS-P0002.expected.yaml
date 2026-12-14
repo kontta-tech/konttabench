@@ -3,19 +3,19 @@
 status: completed
 claims:
   - metric: vat_output_total
-    amount_minor: "217460"
+    amount_minor: "189764"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: vat_input_deductible
-    amount_minor: "331361"
+    amount_minor: "341808"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: vat_result
-    amount_minor: "-113901"
+    amount_minor: "-152044"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
@@ -29,31 +29,37 @@ slices:
   - variation
 forbidden_claims: []
 required_evidence:
-  - doc:DOC-0188
-  - doc:DOC-0097
-  - doc:DOC-0281
-  - doc:DOC-0315
+  - doc:DOC-0177
+  - doc:DOC-0064
+  - doc:DOC-0262
+  - doc:DOC-0267
+  - doc:DOC-0108
+  - doc:DOC-0308
+  - doc:DOC-0129
   - doc:DOC-0080
-  - doc:DOC-0152
-  - doc:DOC-0014
-  - doc:DOC-0180
-  - doc:DOC-0201
-  - doc:DOC-0196
-  - doc:DOC-0143
-  - doc:DOC-0310
-  - doc:DOC-0324
-  - doc:DOC-0208
-  - doc:DOC-0142
-  - doc:DOC-0075
-  - doc:DOC-0039
-  - doc:DOC-0257
-  - doc:DOC-0141
-  - doc:DOC-0235
-  - doc:DOC-0093
-  - doc:DOC-0287
+  - doc:DOC-0337
+  - doc:DOC-0047
+  - doc:DOC-0073
+  - doc:DOC-0079
+  - doc:DOC-0114
+  - doc:DOC-0148
+  - doc:DOC-0226
+  - doc:DOC-0314
+  - doc:DOC-0098
+  - doc:DOC-0309
+  - doc:DOC-0236
+  - doc:DOC-0110
+  - doc:DOC-0122
+  - doc:DOC-0053
+  - doc:DOC-0294
+  - doc:DOC-0013
+  - doc:DOC-0069
+  - doc:DOC-0339
+  - doc:DOC-0341
+  - doc:DOC-0172
 acceptable_alternatives: []
 oracle_run:
   oracle_id: envVatInvestigation
   oracle_version: 1
-  inputs_sha256: 809f467eff7ba5d31b4b06f4b9e52dddcdfffda065812a3a4c401e6e8684730e
+  inputs_sha256: d4ebd05513e58701ddd0456230caebaaf553960fc2812158fbbce80a82fcc5b3
   generated_at: 2026-10-10T12:00:00Z

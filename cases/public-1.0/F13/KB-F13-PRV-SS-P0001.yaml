@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/provisions
-    version: 15
+    version: 16
   seed: "4504527907413284470"
   seed_origin: public:v1.0:provisions:ES-SS:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F13/KB-F13-PRV-SS-P0001.yaml
-fixture_sha256: dd0aa43731effb5435c4e74011eeb1baaf108fbb5029d237b899aa7916f23877
+fixture_sha256: 5e34d4367118aa6c15d52a38da8d6c0b4b868ec9c328f8c6905a5a38b00cb6ec
 user_prompt: "Calcula el saldo de las provisiones de Vega Comercial Sintética SL a 31 de diciembre de 2026 y el gasto financiero del ejercicio por su actualización. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: provisions_year_end, provisions_financial_expense_year. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

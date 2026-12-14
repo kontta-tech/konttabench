@@ -73,7 +73,7 @@ sales_register:
     total_minor: 486651
   - number: F2026-9001
     date: 2026-03-05
-    counterparty: Vega Suministros Sintética SL
+    counterparty: Brezo Reparaciones Sintética SL
     tax_id: B31202831
     base_minor: 248352
     vat_minor: 52154
@@ -115,7 +115,7 @@ sales_register:
     total_minor: 591686
   - number: F2026-9004
     date: 2026-04-06
-    counterparty: Haritz Consultores Sintética SL
+    counterparty: Lizar Reparaciones Sintética SL
     tax_id: B71798821
     base_minor: 289189
     vat_minor: 60730
@@ -304,7 +304,7 @@ sales_register:
     total_minor: 574329
   - number: F2026-9005
     date: 2026-11-10
-    counterparty: Haritz Consultores Sintética SL
+    counterparty: Lizar Reparaciones Sintética SL
     tax_id: B71798821
     base_minor: -79101
     vat_minor: -16611
@@ -390,7 +390,7 @@ purchases_register:
     total_minor: 125867
   - number: X9-9002
     date: 2026-04-06
-    counterparty: Haritz Suministros Sintética SL
+    counterparty: Haritz Reparaciones Sintética SL
     tax_id: B31437528
     base_minor: 100932
     vat_minor: 21196
@@ -446,7 +446,7 @@ purchases_register:
     total_minor: 90250
   - number: X9-9003
     date: 2026-11-25
-    counterparty: Haritz Suministros Sintética SL
+    counterparty: Haritz Reparaciones Sintética SL
     tax_id: B31437528
     base_minor: 147421
     vat_minor: 30958

@@ -9,7 +9,7 @@ claims:
     period: 2026-Q3
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: vat_input_deductible
-    amount_minor: "111786"
+    amount_minor: "111785"
     currency: EUR
     tolerance_minor: "0"
     period: 2026-Q3
@@ -26,6 +26,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: cashAccounting
-  oracle_version: 2
+  oracle_version: 4
   inputs_sha256: 6ac5b0723f6873477735d8a463359c9583c38ddbc43d6e7fc34db8e72be72e4b
   generated_at: 2026-10-10T10:00:00Z

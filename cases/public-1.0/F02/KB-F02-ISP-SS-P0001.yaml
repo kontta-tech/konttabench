@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/reverse_charge_construction
-    version: 15
+    version: 16
   seed: "14273335938522152870"
   seed_origin: public:v1.0:reverse_charge_construction:ES-SS:1
 licence: CC-BY-4.0

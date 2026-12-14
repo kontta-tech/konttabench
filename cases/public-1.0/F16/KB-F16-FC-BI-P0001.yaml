@@ -29,13 +29,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cash_forecast
-    version: 15
+    version: 16
   seed: "13299901467899629821"
   seed_origin: public:v1.0:cash_forecast:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F16/KB-F16-FC-BI-P0001.yaml
-fixture_sha256: 6d16fb0e796bfad18ada06d2ccd1832ff8443c1320b14473905a78b67157ab74
+fixture_sha256: 4b8f31db3dff09c7a4dc889c2d79707f35c461913e5cdf4dfa46745caf9c627b
 user_prompt: "Proyecta la caja diaria de Roble Soluciones Sintética SL para los próximos 90 días. Da el saldo final, el saldo mínimo (con su día como period day-N; si el mínimo se repite varios días, el primer día en que se alcanza), el margen al final del horizonte (saldo final − reserva), lo que se puede gastar hoy sin incumplir la reserva en ningún día del horizonte, y el déficit de reserva en el peor día (0 si nunca). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: final_cash_balance, min_cash_balance, period_end_spend_headroom, immediate_spend_capacity, reserve_deficit. Usa period = day-90 para el saldo final y el margen. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

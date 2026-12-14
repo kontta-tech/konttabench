@@ -26,7 +26,7 @@ documents:
   - type: cuenta_de_perdidas_y_ganancias
     year: 2026
     result_of_the_year_minor: 18754856
-    note: "Atención: esta copia de el resultado del ejercicio no coincide con la del archivo (detectado al importar)."
+    note: "Atención: esta copia del resultado del ejercicio no coincide con la del archivo (detectado al importar)."
     doc_id: F002
   - type: propuesta_del_socio
     concept: Un socio propone repartir todo el beneficio sin dotar reservas

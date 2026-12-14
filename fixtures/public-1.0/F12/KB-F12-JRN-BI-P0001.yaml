@@ -66,9 +66,9 @@ documents:
     number: 019-2026/017
     date: 2026-09-04
     counterparty:
-      name: Itsaso Distribuciones Synthetic DE
-      tax_id: DE281085292
-      country: DE
+      name: Mendiko Ediciones Synthetic PT
+      tax_id: PT281085292
+      country: PT
     lines:
       - concept: Compra intracomunitaria de papel y material de oficina
         base_minor: 64075
@@ -95,9 +95,9 @@ documents:
     number: 018-2026/013
     date: 2026-09-22
     counterparty:
-      name: Itsaso Comercial Synthetic DE
-      tax_id: DE261238305
-      country: DE
+      name: Brezo Gestión Synthetic NL
+      tax_id: NL507600992
+      country: NL
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 83116
@@ -139,8 +139,8 @@ documents:
     number: 017-2026/007
     date: 2026-09-26
     counterparty:
-      name: Itsaso Servicios Sintética SL
-      tax_id: B95256509
+      name: Atlántida Soluciones Sintética SL
+      tax_id: B48344964
       country: ES
     lines:
       - concept: Prima de seguro anual
@@ -183,8 +183,8 @@ documents:
     number: 017-2026/007
     date: 2026-09-26
     counterparty:
-      name: Itsaso Servicios Sintética SL
-      tax_id: B95256509
+      name: Atlántida Soluciones Sintética SL
+      tax_id: B48344964
       country: ES
     lines:
       - concept: Prima de seguro anual

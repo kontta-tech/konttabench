@@ -23,5 +23,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: selfEmployedSimplified
   oracle_version: 2
-  inputs_sha256: 8b896a2197386cca6eae5dabeef8f019741393c507de32214c8b1974241ede78
+  inputs_sha256: 22969240f2ff82f328ecdb1a3afe94878a5b8d05d70dac34a3f91975fffc6788
   generated_at: 2027-04-10T10:00:00Z

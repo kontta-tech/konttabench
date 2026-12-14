@@ -26,6 +26,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: cashAccounting
-  oracle_version: 2
+  oracle_version: 4
   inputs_sha256: 40492133a89c62179350a51d1acfcd5aa09c4a37d5c06f3863a98b2914cf50ef
   generated_at: 2026-10-10T10:00:00Z

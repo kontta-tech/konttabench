@@ -2,12 +2,12 @@
   "edition": "v1.0",
   "generator": {
     "id": "konttabench-sim",
-    "version": 15
+    "version": 16
   },
-  "rules_sha256": "0e3be57efdb8172f578cba9d4e2e6d18ab8d458306a3c4bb020a10c8bcc87ca6",
+  "rules_sha256": "d9549ad32e7992ebe22a21cc94ea2401363bddb2dc5f15a8d69ad98ccf6d2a34",
   "salt_sha256": "9e803c144444f549d96090ccd93eab742156b2172427caf14ab5826774c6d9e8",
-  "public_manifest_sha256": "a28290abccdf664f25d33d8da8a37d7b044baadfb55187a9e2853136892bcf4c",
-  "public_modalities_manifest_sha256": "662b6c5bb7eafda04e17bf4bc8fd8b0f91de3e86e78787e25035cc3b4289000e",
+  "public_manifest_sha256": "5b0c82fe891fc88f69dd26e3100a9a921bc220d4a55a4694644e07a0f62dfee8",
+  "public_modalities_manifest_sha256": "686bcc4555459c77260f4fce4daf4cd8db70e05c52bb40996589d20021179483",
   "beacon": {
     "network": "drand mainnet (League of Entropy), beacon id 'default'",
     "chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
@@ -21,5 +21,19 @@
   },
   "published_at_utc": "2026-12-13",
   "publisher": "KonttaBench (Sustraiak Ventures, S.L.U.)",
-  "reveal": "The salt is revealed when edition 1.0 results are published; anyone can then re-derive the 900 hidden instances and check every manifest hash against this file."
+  "reveal": "The salt is revealed when edition 1.0 results are published; anyone can then re-derive the 900 hidden instances and check every manifest hash against this file.",
+  "amended_at_utc": "2026-12-14",
+  "amendments": [
+    {
+      "date_utc": "2026-12-14",
+      "supersedes": {
+        "generator": "konttabench-sim@15",
+        "rules_sha256": "0e3be57efdb8172f578cba9d4e2e6d18ab8d458306a3c4bb020a10c8bcc87ca6",
+        "public_manifest_sha256": "a28290abccdf664f25d33d8da8a37d7b044baadfb55187a9e2853136892bcf4c",
+        "public_modalities_manifest_sha256": "662b6c5bb7eafda04e17bf4bc8fd8b0f91de3e86e78787e25035cc3b4289000e"
+      },
+      "reason": "Corrections after the first bounty claims (KB-1.0-C001 to C003) and the audit they prompted: generator konttabench-sim@16. Made before drand round 6819446, so nobody, the benchmark team included, could know the hidden set when it was made. The salt and its sha256, the beacon round and the hidden-set rule are unchanged.",
+      "changelog": "CHANGELOG 1.2.0"
+    }
+  ]
 }

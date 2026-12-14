@@ -15,6 +15,7 @@ company:
 policy:
   - Sociedad sujeta a la normativa foral navarra del Impuesto sobre Sociedades; no ha optado por la segunda modalidad del pago fraccionado.
   - Todos los períodos impositivos han durado doce meses y las declaraciones se presentaron en plazo.
+  - Los importes se redondean al céntimo (la mitad hacia arriba).
 documents:
   - type: resumen_declaracion_is
     fiscal_year: 2025

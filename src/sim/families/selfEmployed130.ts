@@ -65,6 +65,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
       'Actividad empresarial (comercio); los ingresos no están sometidos a retención.',
       `Rendimiento neto de actividades económicas de ${year - 1}: ${(Number(prior) / 100).toFixed(2)} €.`,
       'Los importes del libro registro son acumulables por trimestres naturales y ya están depurados (gastos deducibles): los gastos de cada trimestre ya incluyen las provisiones y gastos de difícil justificación de la modalidad simplificada, así que no hay que deducir ningún importe adicional.',
+      'Los importes se redondean al céntimo (la mitad hacia arriba).',
     ],
     income_and_expense_books: rows,
     instalments_filed_this_year: filed,
@@ -148,6 +149,7 @@ function buildForal(rng: Rng, territory: SimTerritory, difficulty: number): Fami
       navarra
         ? 'Aplica la primera modalidad del pago fraccionado (la del penúltimo año).'
         : 'Aplica el pago fraccionado con carácter general de la normativa foral del territorio: no ingresa porcentajes superiores, no se acoge a ningún supuesto excepcional y no ha pedido revisión del importe.',
+      'Los importes se redondean al céntimo (la mitad hacia arriba).',
     ],
     tax_returns: returns,
     income_and_expense_books: rows,

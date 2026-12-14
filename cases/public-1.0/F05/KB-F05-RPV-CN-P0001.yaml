@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/related_party_valuation
-    version: 15
+    version: 16
   seed: "7439614576789425751"
   seed_origin: public:v1.0:related_party_valuation:ES-CN:1
 licence: CC-BY-4.0
@@ -39,7 +39,7 @@ user_prompt: "Determina si la operación de Teide Servicios Sintética SL con Ai
 allowed_capabilities: []
 oracle:
   id: relatedParty
-  version: 2
+  version: 3
 scorers:
   - id: money_exact
     version: 1

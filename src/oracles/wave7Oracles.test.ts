@@ -66,8 +66,8 @@ describe('wave 7 oracles', () => {
       .toEqual({ cit_related_party_adjustment: 2_000_000n, cit_related_party_deemed_dividend: 600_000n });
     expect(amounts(relatedParty({ year: 2026, holding_bp: 2000, direction: 'sale_to_partner', agreed: 8_000_000n, market: 10_000_000n, market_unknown: false }, COMUN)))
       .toEqual({ cit_related_party_adjustment: 0n, cit_related_party_deemed_dividend: 0n });
-    expect(amounts(relatedParty({ year: 2026, holding_bp: 4000, direction: 'purchase_from_partner', agreed: 5_000_000n, market: 4_500_000n, market_unknown: false }, COMUN)))
-      .toEqual({ cit_related_party_adjustment: 500_000n, cit_related_party_deemed_dividend: 200_000n });
+    // Audit W7-01: a purchase above market value is not modelled (it corrects the asset, not the year's income).
+    expect(() => relatedParty({ year: 2026, holding_bp: 4000, direction: 'purchase_from_partner', agreed: 5_000_000n, market: 4_500_000n, market_unknown: false }, COMUN)).toThrow();
   });
 
   it('operating cash flow (PGC norma 9ª)', () => {

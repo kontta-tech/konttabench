@@ -1,6 +1,6 @@
 {
-  "generator_version": "konttabench-sim@15",
-  "manifest_sha256": "a28290abccdf664f25d33d8da8a37d7b044baadfb55187a9e2853136892bcf4c",
+  "generator_version": "konttabench-sim@16",
+  "manifest_sha256": "5b0c82fe891fc88f69dd26e3100a9a921bc220d4a55a4694644e07a0f62dfee8",
   "families": [
     {
       "generator": "vat_quarter",
@@ -6500,7 +6500,7 @@
       "L7"
     ]
   },
-  "needs_input": 42,
+  "needs_input": 43,
   "cells": {
     "built": 284,
     "na": 27,
@@ -6557,9 +6557,9 @@
   "robustness": {
     "injection": 41,
     "contradictory": 26,
-    "missing_data": 16,
-    "variation": 220,
-    "clean": 64,
+    "missing_data": 17,
+    "variation": 221,
+    "clean": 63,
     "ambiguous": 10
   }
 }

@@ -15,6 +15,7 @@ taxpayer:
 policy:
   - Actividad empresarial de comercio minorista iniciada hace años; los ingresos no están sometidos a retención.
   - Aplica la primera modalidad del pago fraccionado (la del penúltimo año).
+  - Los importes se redondean al céntimo (la mitad hacia arriba).
 tax_returns:
   - type: declaracion_irpf
     fiscal_year: 2024

@@ -18,8 +18,8 @@ Everything after the subcommand is passed to the KonttaBench CLI unchanged; see 
 
 | Backend | What runs | Needs |
 |---|---|---|
-| `docker` | `docker run --rm -v $PWD:/work -w /work konttabench:1.1.0 <subcommand> ...` | Docker and the image (below) |
-| `npx` | `npx --yes konttabench@1.1.0 <subcommand> ...` | Node.js 22.18 or later, and the package published on npm |
+| `docker` | `docker run --rm -v $PWD:/work -w /work konttabench:1.2.0 <subcommand> ...` | Docker and the image (below) |
+| `npx` | `npx --yes konttabench@1.2.0 <subcommand> ...` | Node.js 22.18 or later, and the package published on npm |
 | `auto` (default) | `docker` if it is on PATH, otherwise `npx` | one of the above |
 
 Choose with flags (before the subcommand) or environment variables; flags win:
@@ -27,8 +27,8 @@ Choose with flags (before the subcommand) or environment variables; flags win:
 | Flag | Variable | Default |
 |---|---|---|
 | `--backend` | `KONTTABENCH_BACKEND` | `auto` |
-| `--npm-spec` | `KONTTABENCH_NPM_SPEC` | `konttabench@1.1.0` |
-| `--image` | `KONTTABENCH_IMAGE` | `konttabench:1.1.0` |
+| `--npm-spec` | `KONTTABENCH_NPM_SPEC` | `konttabench@1.2.0` |
+| `--image` | `KONTTABENCH_IMAGE` | `konttabench:1.2.0` |
 | `--dry-run` | | print the command without running it |
 
 **Pinning is enforced.** The npm spec must name an exact version (`name@1.2.3`), and the image must have an explicit tag other than `latest` (or a `@sha256:` digest). Anything else is refused with exit code 2 before any process starts, so the wrapper never runs whatever happens to be published under a name.
@@ -40,7 +40,7 @@ With Docker, the current directory is mounted at `/work` inside the container, s
 From the repository root, tagging with the version in `package.json`:
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.1.0 .
+docker build -f docker/Dockerfile -t konttabench:1.2.0 .
 ```
 
 ## Exit codes

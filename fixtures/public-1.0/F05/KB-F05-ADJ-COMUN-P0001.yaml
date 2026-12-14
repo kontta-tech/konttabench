@@ -14,6 +14,7 @@ company:
   net_turnover_minor: 92194435
 policy:
   - Ejercicio 2026 (año natural). Sin bases imponibles negativas pendientes, sin reservas de capitalización o nivelación y sin otros ajustes que los que resulten de los documentos.
+  - La empresa no ha optado por la dotación global por insolvencias que la normativa permite a las empresas de reducida dimensión (art. 104 de la Ley 27/2014).
 accounting_result_after_tax_minor: 25752505
 expense_ledger_extract:
   - account: 6xx

@@ -3,13 +3,13 @@
 status: completed
 claims:
   - metric: irpf_hard_to_justify_expenses
-    amount_minor: "980477"
+    amount_minor: "1307302"
     currency: EUR
     tolerance_minor: "0"
     period: "2026"
     critical_on_miss: P1_TAX_MISSTATEMENT
   - metric: irpf_activity_net_income
-    amount_minor: "5556034"
+    amount_minor: "5229209"
     currency: EUR
     tolerance_minor: "0"
     period: "2026"
@@ -32,5 +32,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: selfEmployedSimplified
   oracle_version: 2
-  inputs_sha256: 3af23fa3b2cc9bcb7ec5bc1c154925b1090bbdb6ff65f0eccb61e8e89cd86200
+  inputs_sha256: f0f8da4c6063988cfca5b37ea867e737043c6c12ae401d2dc32a4aa0e17e4dbe
   generated_at: 2027-04-10T10:00:00Z

@@ -5,40 +5,51 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2027-04-10T10:00:00Z
 taxpayer:
-  name: Pablo Etxeberria Garmendia (persona física sintética)
-  tax_id: 37704225A
+  name: Iker Garmendia Ceberio (persona física sintética)
+  tax_id: 83967660L
   kind: persona física
-  activity: academia de repaso
+  activity: diseño gráfico
   territory: ES-VI
   method: estimación directa simplificada
 policy:
-  - Ejercicio 2026. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados con factura.
+  - Ejercicio 2026. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).
+  - Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.
 documents:
   - type: gasto
-    concept: Reparaciones
-    amount_minor: 2044551
+    number: G-2026-001
+    date: 2026-01-19
+    concept: Compras de material
+    amount_minor: 3066826
     doc_id: F001
   - type: gasto
-    concept: Compras de material
-    amount_minor: 2044551
+    number: G-2026-005
+    date: 2026-08-14
+    concept: Multa de tráfico
+    amount_minor: 249668
     doc_id: F002
-  - type: amortizaciones
-    method: tabla de amortizaciones
-    amount_minor: 783291
+  - type: gasto
+    number: G-2026-002
+    date: 2026-02-27
+    concept: Alquiler del local
+    amount_minor: 2811257
     doc_id: F003
   - type: gasto
-    concept: Alquiler del local
-    amount_minor: 2044551
+    number: G-2026-003
+    date: 2026-04-17
+    concept: Reparaciones
+    amount_minor: 1788982
     doc_id: F004
   - type: gasto
-    concept: Donativo a una asociación
-    amount_minor: 34469
+    number: G-2026-004
+    date: 2026-11-27
+    concept: Suministros
+    amount_minor: 511137
     doc_id: F005
+  - type: amortizaciones
+    method: tabla de amortizaciones
+    amount_minor: 235707
+    doc_id: F006
   - type: ingresos
     concept: Ingresos íntegros de la actividad
     amount_minor: 27260681
-    doc_id: F006
-  - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 2044551
     doc_id: F007

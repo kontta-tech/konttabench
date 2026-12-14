@@ -19,7 +19,7 @@ receivables_at_year_end:
     due_within_one_year: true
     situation: Impago y reclamación judicial en curso
     expected_recovery_minor: 1536429
-    note: "NB: dos versiones de el informe del cliente 1 con importes distintos según el responsable de administración."
+    note: "NB: dos versiones del informe del cliente 1 con importes distintos según el responsable de administración."
     doc_id: DOC-001
   - customer: Cliente 2
     nominal_minor: 163684

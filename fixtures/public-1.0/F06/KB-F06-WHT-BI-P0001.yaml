@@ -17,184 +17,202 @@ policy:
 documents:
   - doc_id: ARCH-01
     type: factura_recibida
-    number: 013-2026/077
-    date: 2026-11-01
+    number: 015-2026/029
+    date: 2026-10-15
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
-      country: ES
-    lines:
-      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
-        tax: IVA 21 %
-        tax_minor: 50400
-    irpf_withholding:
-      rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
-    due_date: 2026-11-05
-  - doc_id: ARCH-02
-    type: factura_recibida
-    number: 013-2026/058
-    date: 2026-08-01
-    counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
-      country: ES
-    lines:
-      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
-        tax: IVA 21 %
-        tax_minor: 50400
-    irpf_withholding:
-      rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
-    due_date: 2026-08-05
-  - doc_id: ARCH-03
-    type: factura_recibida
-    number: 012-2026/040
-    date: 2026-12-02
-    counterparty:
-      name: Dácil Herrera Arrieta (persona física sintética)
-      tax_id: 81089047V
+      name: Nerea Arrieta Arrieta (persona física sintética)
+      tax_id: 87759768W
       country: ES
     lines:
       - concept: Honorarios profesionales
-        base_minor: 257052
+        base_minor: 192600
         tax: IVA 21 %
-        tax_minor: 53981
+        tax_minor: 40446
     irpf_withholding:
       rate: 15 %
-      amount_minor: 38558
-    total_minor: 272475
-    due_date: 2027-01-31
-  - doc_id: ARCH-04
+      amount_minor: 28890
+    total_minor: 204156
+    due_date: 2026-12-14
+  - doc_id: ARCH-02
     type: factura_recibida
-    number: 013-2026/065
+    number: 015-2026/027
+    date: 2026-09-11
+    counterparty:
+      name: Nerea Arrieta Arrieta (persona física sintética)
+      tax_id: 87759768W
+      country: ES
+    lines:
+      - concept: Honorarios profesionales
+        base_minor: 145244
+        tax: IVA 21 %
+        tax_minor: 30501
+    irpf_withholding:
+      rate: 15 %
+      amount_minor: 21787
+    total_minor: 153958
+    due_date: 2026-11-10
+  - doc_id: ARCH-03
+    type: factura_recibida
+    number: 016-2026/068
     date: 2026-09-01
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
       country: ES
     lines:
       - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
+        base_minor: 300000
         tax: IVA 21 %
-        tax_minor: 50400
+        tax_minor: 63000
     irpf_withholding:
       rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
+      amount_minor: 57000
+    total_minor: 306000
     due_date: 2026-09-05
-  - doc_id: ARCH-05
+  - doc_id: ARCH-04
     type: factura_recibida
-    number: 013-2026/049
+    number: 016-2026/049
     date: 2026-07-01
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
       country: ES
     lines:
       - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
+        base_minor: 300000
         tax: IVA 21 %
-        tax_minor: 50400
+        tax_minor: 63000
     irpf_withholding:
       rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
+      amount_minor: 57000
+    total_minor: 306000
     due_date: 2026-07-05
-  - doc_id: ARCH-06
+  - doc_id: ARCH-05
     type: factura_recibida
-    number: 013-2026/058
+    number: 016-2026/059
     date: 2026-08-01
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
       country: ES
     lines:
       - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
+        base_minor: 300000
         tax: IVA 21 %
-        tax_minor: 50400
+        tax_minor: 63000
     irpf_withholding:
       rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
+      amount_minor: 57000
+    total_minor: 306000
     due_date: 2026-08-05
+  - doc_id: ARCH-06
+    type: factura_recibida
+    number: 016-2026/083
+    date: 2026-11-01
+    counterparty:
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 300000
+        tax: IVA 21 %
+        tax_minor: 63000
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 57000
+    total_minor: 306000
+    due_date: 2026-11-05
   - doc_id: ARCH-07
     type: factura_recibida
-    number: 013-2026/085
-    date: 2026-12-01
+    number: 014-2026/022
+    date: 2026-07-09
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
+      name: Jonay Dorronsoro Fajardo (persona física sintética)
+      tax_id: 15314383V
       country: ES
     lines:
-      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
+      - concept: Honorarios profesionales
+        base_minor: 166823
         tax: IVA 21 %
-        tax_minor: 50400
+        tax_minor: 35033
     irpf_withholding:
-      rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
-    due_date: 2026-12-05
+      rate: 15 %
+      amount_minor: 25023
+    total_minor: 176833
+    due_date: 2026-09-07
   - doc_id: ARCH-08
     type: factura_recibida
-    number: 013-2026/075
+    number: 016-2026/070
     date: 2026-10-01
     counterparty:
-      name: Dácil Ceberio Herrera (persona física sintética)
-      tax_id: 46154994C
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
       country: ES
     lines:
       - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
-        base_minor: 240000
+        base_minor: 300000
         tax: IVA 21 %
-        tax_minor: 50400
+        tax_minor: 63000
     irpf_withholding:
       rate: 19 %
-      amount_minor: 45600
-    total_minor: 244800
+      amount_minor: 57000
+    total_minor: 306000
     due_date: 2026-10-05
   - doc_id: ARCH-09
     type: factura_recibida
-    number: 012-2026/029
-    date: 2026-11-09
+    number: 016-2026/084
+    date: 2026-12-01
     counterparty:
-      name: Dácil Herrera Arrieta (persona física sintética)
-      tax_id: 81089047V
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
       country: ES
     lines:
-      - concept: Honorarios profesionales
-        base_minor: 139868
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 300000
         tax: IVA 21 %
-        tax_minor: 29372
+        tax_minor: 63000
     irpf_withholding:
-      rate: 15 %
-      amount_minor: 20980
-    total_minor: 148260
-    due_date: 2027-01-08
+      rate: 19 %
+      amount_minor: 57000
+    total_minor: 306000
+    due_date: 2026-12-05
   - doc_id: ARCH-10
     type: factura_recibida
-    number: 012-2026/026
-    date: 2026-08-12
+    number: 016-2026/049
+    date: 2026-07-01
     counterparty:
-      name: Dácil Herrera Arrieta (persona física sintética)
-      tax_id: 81089047V
+      name: Iker Afonso Arrieta (persona física sintética)
+      tax_id: 96668698C
+      country: ES
+    lines:
+      - concept: Alquiler del local de negocio (inmueble urbano; el arrendador no acredita causa de exoneración de retención)
+        base_minor: 300000
+        tax: IVA 21 %
+        tax_minor: 63000
+    irpf_withholding:
+      rate: 19 %
+      amount_minor: 57000
+    total_minor: 306000
+    due_date: 2026-07-05
+  - doc_id: ARCH-11
+    type: factura_recibida
+    number: 014-2026/034
+    date: 2026-11-11
+    counterparty:
+      name: Jonay Dorronsoro Fajardo (persona física sintética)
+      tax_id: 15314383V
       country: ES
     lines:
       - concept: Honorarios profesionales
-        base_minor: 141916
+        base_minor: 296954
         tax: IVA 21 %
-        tax_minor: 29802
+        tax_minor: 62360
     irpf_withholding:
       rate: 15 %
-      amount_minor: 21287
-    total_minor: 150431
-    due_date: 2026-10-11
+      amount_minor: 44543
+    total_minor: 314771
+    due_date: 2027-01-10
 payroll_summaries:
   - type: resumen_nomina
     month: septiembre
@@ -237,29 +255,35 @@ bank_statement:
       concept: NOMINAS AGOSTO
       amount_minor: -620971
     - date: 2026-09-05
-      concept: TRANSF. DÁCIL CEBERIO HERRERA (PERSONA FÍSICA SINTÉTICA) FRA 013-2026/065
-      amount_minor: -244800
-    - date: 2026-10-04
-      concept: TRANSF. DÁCIL CEBERIO HERRERA (PERSONA FÍSICA SINTÉTICA) FRA 013-2026/075
-      amount_minor: -244800
+      concept: TRANSF. IKER AFONSO ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 016-2026/068
+      amount_minor: -306000
+    - date: 2026-09-10
+      concept: TRANSF. JONAY DORRONSORO FAJARDO (PERSONA FÍSICA SINTÉTICA) FRA 014-2026/022
+      amount_minor: -176833
     - date: 2026-10-05
       concept: NOMINAS SEPTIEMBRE
       amount_minor: -599351
-    - date: 2026-10-14
-      concept: TRANSF. DÁCIL HERRERA ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 012-2026/026
-      amount_minor: -150431
+    - date: 2026-10-05
+      concept: TRANSF. IKER AFONSO ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 016-2026/070
+      amount_minor: -306000
+    - date: 2026-10-17
+      concept: TRANSF. NEREA ARRIETA ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 015-2026/027
+      amount_minor: -153958
+    - date: 2026-11-04
+      concept: TRANSF. IKER AFONSO ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 016-2026/083
+      amount_minor: -306000
     - date: 2026-11-05
       concept: NOMINAS OCTUBRE
       amount_minor: -612460
-    - date: 2026-11-05
-      concept: TRANSF. DÁCIL CEBERIO HERRERA (PERSONA FÍSICA SINTÉTICA) FRA 013-2026/077
-      amount_minor: -244800
+    - date: 2026-12-03
+      concept: TRANSF. IKER AFONSO ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 016-2026/084
+      amount_minor: -306000
     - date: 2026-12-05
       concept: NOMINAS NOVIEMBRE
       amount_minor: -472300
-    - date: 2026-12-05
-      concept: TRANSF. DÁCIL CEBERIO HERRERA (PERSONA FÍSICA SINTÉTICA) FRA 013-2026/085
-      amount_minor: -244800
+    - date: 2026-12-17
+      concept: TRANSF. NEREA ARRIETA ARRIETA (PERSONA FÍSICA SINTÉTICA) FRA 015-2026/029
+      amount_minor: -204156
     - date: 2027-01-05
       concept: NOMINAS DICIEMBRE
       amount_minor: -752345

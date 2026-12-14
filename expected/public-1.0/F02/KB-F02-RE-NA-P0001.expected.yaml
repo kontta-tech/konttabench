@@ -23,5 +23,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: recargoEquivalencia
   oracle_version: 1
-  inputs_sha256: 3496ed7c94962264273a4b09cee566af86f85b5354555878369d211559418ae2
+  inputs_sha256: 73d48cf9f52b4f1150af76fae55e7e1499e746991ccfa5383259f90963431a98
   generated_at: 2027-01-05T10:00:00Z

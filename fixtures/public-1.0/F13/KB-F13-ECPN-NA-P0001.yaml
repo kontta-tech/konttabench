@@ -21,7 +21,7 @@ documents:
     doc_id: doc_1
   - type: acta_de_junta
     dividend_paid_in_year_minor: 2778222
-    note: "Revisión: esta copia de el acta de la junta no coincide con la del archivo según el responsable de administración."
+    note: "Revisión: esta copia del acta de la junta no coincide con la del archivo según el responsable de administración."
     doc_id: doc_2
   - type: cuenta_de_pérdidas_y_ganancias
     year: 2026

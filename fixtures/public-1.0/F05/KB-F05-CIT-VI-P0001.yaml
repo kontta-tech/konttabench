@@ -15,6 +15,7 @@ company:
 policy:
   - "Datos de 2025 (período impositivo anterior): volumen de operaciones 5976000.00 €, activo 1058000.00 €, plantilla media 18 personas. Realiza una explotación económica, no es sociedad patrimonial ni entidad de capital riesgo y ninguna empresa participa en su capital."
   - Todos los períodos impositivos han durado doce meses y las declaraciones se presentaron en plazo.
+  - Los importes se redondean al céntimo (la mitad hacia arriba).
 documents:
   - type: resumen_declaracion_is
     fiscal_year: 2023

@@ -15,6 +15,7 @@ policy:
   - "Prorrata general. Porcentaje definitivo de 2025 (provisional en 2026): 42 %."
   - Todo el IVA soportado del año es de bienes y servicios de uso común en las dos actividades (ninguna cuota está excluida por los arts. 95 o 96).
   - Las deducciones provisionales de cada trimestre se calcularon aplicando el porcentaje provisional al IVA soportado del trimestre, redondeando al céntimo.
+  - El IVA deducible del año con la prorrata definitiva se calcula aplicando el porcentaje definitivo al total anual del IVA soportado y redondeando una sola vez al céntimo; esta regla prevalece sobre la regla general de redondeo por partida.
 operations_of_the_year:
   - type: resumen_operaciones
     concept: Operaciones exentas sin derecho a deducción (art. 20 Ley 37/1992)

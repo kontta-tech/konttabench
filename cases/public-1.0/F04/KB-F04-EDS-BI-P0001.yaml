@@ -28,14 +28,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/self_employed_simplified
-    version: 15
+    version: 16
   seed: "12532351076027794303"
   seed_origin: public:v1.0:self_employed_simplified:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F04/KB-F04-EDS-BI-P0001.yaml
-fixture_sha256: bd28140b7ce6a7b194ddc405f5ccf2db0e3f8553c117bf61e920ab84e1c54f1b
-user_prompt: "Calcula la minoración porcentual de la modalidad simplificada (por amortizaciones, deterioros y gastos de difícil justificación) y el rendimiento neto de la actividad de Hugo Garmendia Bidasoa (persona física sintética) en 2026. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: irpf_hard_to_justify_expenses, irpf_activity_net_income. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
+fixture_sha256: 7705338447347bbe64d4b8ab784bfcfbb1b3b2bba408b09f6f8f0af69bf72285
+user_prompt: "Calcula la minoración porcentual de la modalidad simplificada (por amortizaciones, deterioros y gastos de difícil justificación) y el rendimiento neto de la actividad de Pablo Garmendia Dorronsoro (persona física sintética) en 2026. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: irpf_hard_to_justify_expenses, irpf_activity_net_income. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: selfEmployedSimplified

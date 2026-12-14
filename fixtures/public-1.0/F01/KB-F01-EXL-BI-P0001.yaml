@@ -21,7 +21,7 @@ documents:
     doc_id: ARCH-01
   - type: contrato_de_arrendamiento
     property: Inmueble 3
-    use: Piso vacío alquilado como vivienda habitual de una familia
+    use: Piso vacío alquilado a una persona física como vivienda habitual de su familia
     rent_of_quarter_minor: 146100
     doc_id: ARCH-02
   - type: contrato_de_arrendamiento
@@ -31,9 +31,9 @@ documents:
     doc_id: ARCH-03
   - type: contrato_de_arrendamiento
     property: Inmueble vendido
-    use: Oficina arrendada a una asesoría técnica
-    rent_minor: 190000
-    ended_on: 2026-02-22
+    use: Local comercial arrendado a una tienda
+    rent_minor: 152100
+    ended_on: 2026-02-18
     doc_id: ARCH-04
   - type: facturas_recibidas_del_trimestre
     concept: Pintura y fontanería

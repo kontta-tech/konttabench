@@ -109,6 +109,12 @@ const data = {
 };
 data.commitment = loadCommitment(data.coverage);
 data.modalities = loadModalities(data.coverage, data.commitment);
+// The paper, read from its LaTeX source: the /paper abstract and the journal edition both come from main.tex.
+const { renderEdition } = await import('../../docs/paper/edition/build.mjs');
+const edition = renderEdition({ mode: 'site' });
+data.paperAbstract = edition.abstract;
+// Counts the Spanish abstract repeats (planted difficulty kinds), from the paper's generated design.json.
+data.paperDesign = JSON.parse(readFileSync(join(here, '..', '..', 'docs', 'paper', 'design.json'), 'utf8'));
 
 const ORDER = ['thanks', 'home', 'leaderboard', 'how-it-works', 'methodology', 'participate', 'review', 'governance', 'lab-notes', 'paper',
   'jurisdictions', 'services', 'faq', 'about', 'terms', 'privacy'];
@@ -145,6 +151,24 @@ const nf = (await import('./pages/404.mjs')).default;
 writeFileSync(join(pub, '404.html'), layout({ slug: '', lang: 'en', title: 'Page not found · KonttaBench',
   description: 'This page does not exist.', body: nf.render() }).replace(/<link rel="canonical"[^>]*>\n/, ''));
 
+// Journal edition of the paper (English only): /paper/edition, rendered from the arXiv LaTeX source by
+// docs/paper/edition/build.mjs. Its print PDF (/paper/konttabench-edition.pdf) is made by that script
+// with --publish (it needs Chrome) and is committed in site/static/paper/ (copied into site/public/ by this build).
+{
+  const ed = edition;
+  const html = layout({
+    slug: 'paper/edition', lang: 'en', title: 'Paper, journal edition',
+    description: 'The KonttaBench paper as a designed journal edition, with original figures drawn from the benchmark’s data files.',
+    body: ed.article, scripts: '',
+  }).replace('</head>', '<link rel="stylesheet" href="/css/edition.css">\n</head>')
+    .replace(/<link rel="alternate" hreflang="es"[^>]*>\n/, '')
+    .replace(/<a class="lang" [^>]*>[\s\S]*?<\/a>/, `<a class="lang" href="${href('paper', 'es')}" hreflang="es" lang="es" title="Leer en español"><span class="sr-only">Español: </span>ES</a>`);
+  mkdirSync(join(pub, 'paper'), { recursive: true });
+  mkdirSync(join(pub, 'css'), { recursive: true });
+  writeFileSync(join(pub, 'paper', 'edition.html'), html);
+  writeFileSync(join(pub, 'css', 'edition.css'), ed.css);
+}
+
 // Serverless form handler: source in src/api, deployed from public/api (Vercel picks up /api/*.js).
 mkdirSync(join(pub, 'api'), { recursive: true });
 for (const old of ['submit.js']) if (existsSync(join(pub, 'api', old))) rmSync(join(pub, 'api', old));
@@ -162,11 +186,13 @@ writeFileSync(join(pub, 'data', 'pilots.json'), JSON.stringify({ note: 'Cost and
 
 // Sitemap with hreflang alternates.
 const today = new Date().toISOString().slice(0, 10);
-const urls = pages.filter((p) => !p.noindex).flatMap((p) => LANGS.map((l) => {
+const urls = [...pages.filter((p) => !p.noindex).flatMap((p) => LANGS.map((l) => {
   const loc = (x) => SITE + (href(p.slug, x) === '/' ? '/' : href(p.slug, x));
   return `  <url><loc>${loc(l)}</loc><lastmod>${today}</lastmod>${LANGS.map((x) =>
     `<xhtml:link rel="alternate" hreflang="${x}" href="${loc(x)}"/>`).join('')}</url>`;
-}));
+})),
+  // The journal edition exists in English only.
+  `  <url><loc>${SITE}/paper/edition</loc><lastmod>${today}</lastmod></url>`];
 writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}

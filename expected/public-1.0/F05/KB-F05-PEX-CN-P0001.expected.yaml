@@ -27,5 +27,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: participationExemption
   oracle_version: 2
-  inputs_sha256: 8d42fb8f808ed01eee6ba61e54e4ab63b11632a6bdb1c382e54e020753867ad5
+  inputs_sha256: 63595895369d8df44cb226fce150512dee982b877381c8870c968a046e24ddc2
   generated_at: 2027-06-15T10:00:00Z

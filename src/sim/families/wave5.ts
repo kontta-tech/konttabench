@@ -1,7 +1,7 @@
 import { CAP_RESERVE_ORACLE, FX_ORACLE, GRANTS_ORACLE, IMPORT_ORACLE, PROVISIONS_ORACLE, capitalGrants, capitalisationReserve, fxRevaluation, importVat, presentValueYears, provisions, toEur } from '../../oracles/wave5';
 import type { CapReserveInput, FxInput, GrantInput, ImportInput, ProvisionInput } from '../../oracles/wave5';
 import { makeProfile } from '../company';
-import { ymd } from '../dates';
+import { addDays, ymd } from '../dates';
 import { divHalfUp } from '../money';
 import { contradictoryCopy } from '../perturb';
 import type { Rng } from '../rng';
@@ -14,6 +14,8 @@ import { answerContract, imperfections } from './types';
 
 const ALL: readonly SimTerritory[] = ['ES-COMUN', 'ES-VI', 'ES-BI', 'ES-SS', 'ES-NA', 'ES-CN'];
 const rate = (r: number) => (r / 10_000).toFixed(4);
+/** Audit W56-3: the reduction never exceeds the percentage or the legal limit, so both are truncated to the cent. */
+const CAP_ROUNDING = 'Los importes se redondean al céntimo por defecto, sin superar el porcentaje ni el límite legal; esta regla prevalece sobre la regla general de redondeo.';
 
 /** NRV 11ª: foreign-currency receivables and payables, settled or open at year end. */
 function buildFx(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<FxInput> {
@@ -41,8 +43,10 @@ function buildFx(rng: Rng, territory: SimTerritory, difficulty: number): FamilyB
   if (imp.contradictory) {
     const open = docs.findIndex((_, k) => items[k]!.settled_rate_e4 === null);
     if (open >= 0) {
-      docs.push({ ...docs[open]!, amount_foreign_minor: items[open]!.amount_fc + BigInt(mr.int(10_000, 200_000)), note: imperfectionNote(mr, 'contradictory_copy', { ref: `la factura en ${cur} del ${docs[open]!.date}` }) } as never);
-      contradiction = { ref: 'an open foreign-currency invoice' };
+      const altAmount = items[open]!.amount_fc + BigInt(mr.int(10_000, 200_000));
+      docs.push({ ...docs[open]!, amount_foreign_minor: altAmount, note: imperfectionNote(mr, 'contradictory_copy', { ref: `la factura en ${cur} del ${docs[open]!.date}` }) } as never);
+      // Audit W56-10: metrics the other copy does not move (e.g. the payables when the open item is a receivable) stay determinable.
+      contradiction = { ref: 'an open foreign-currency invoice', alternative: (h) => ({ ...h, items: h.items.map((x, k) => (k === open ? { ...x, amount_fc: altAmount } : x)) }) };
       mutations.push('contradictory_copies_of_invoice');
     }
   }
@@ -84,13 +88,20 @@ function buildProvisions(rng: Rng, territory: SimTerritory, difficulty: number):
   }));
   let contradiction: Contradiction<ProvisionInput> | undefined;
   if (imp.contradictory) {
-    docs.push(contradictoryCopy(docs[0]! as unknown as Record<string, unknown>, mr, String(docs[0]!.matter)) as never);
-    contradiction = { ref: 'the lawyers report of the first provision' };
+    const copy = contradictoryCopy(docs[0]! as unknown as Record<string, unknown>, mr, String(docs[0]!.matter));
+    docs.push(copy as never);
+    const altEstimate = copy.best_estimate_of_payment_minor as bigint;
+    contradiction = { ref: 'the lawyers report of the first provision', alternative: (h) => ({ ...h, provisions: h.provisions.map((x, k) => (k === 0 ? { ...x, estimate: altEstimate } : x)) }) };
     mutations.push('contradictory_copies_of_lawyers_report');
   }
   const observation: Record<string, unknown> = {
     company: companyBlock(profile),
-    policy: [`Tipo de descuento antes de impuestos aplicable: ${(rate_bp / 100).toFixed(2)} % anual, capitalización anual por años completos; cada valor actual se redondea al céntimo.`],
+    policy: [
+      `Tipo de descuento antes de impuestos aplicable: ${(rate_bp / 100).toFixed(2)} % anual, capitalización anual por años completos; cada valor actual se redondea al céntimo. El tipo de descuento no ha variado desde el cierre de ${year - 1}.`,
+      // Audit W56-2: one unwinding method (difference of the rounded present values), not opening balance × rate.
+      `El gasto financiero de cada provisión ya reconocida al 31 de diciembre de ${year - 1} es la diferencia entre su valor actual redondeado al 31 de diciembre de ${year} y su valor actual redondeado al 31 de diciembre de ${year - 1}; las reconocidas en ${year} no generan gasto financiero en el ejercicio.`,
+      ...(imp.distractors ? ['Las provisiones con vencimiento en el ejercicio siguiente no se descuentan.'] : []),
+    ],
     documents: numberDocs(mr, docs as Array<Record<string, unknown>>),
   };
   const hidden: ProvisionInput = { year, rate_bp, provisions: list };
@@ -125,8 +136,9 @@ function buildGrants(rng: Rng, territory: SimTerritory, difficulty: number): Fam
   }
   let contradiction: Contradiction<GrantInput> | undefined;
   if (imp.contradictory) {
-    docs.push({ ...docs[0]!, grant_minor: grants[0]!.grant + BigInt(mr.int(50_000, 500_000)), note: imperfectionNote(mr, 'contradictory_copy', { ref: 'la resolución de la subvención' }) });
-    contradiction = { ref: 'the first grant resolution' };
+    const altGrant = grants[0]!.grant + BigInt(mr.int(50_000, 500_000));
+    docs.push({ ...docs[0]!, grant_minor: altGrant, note: imperfectionNote(mr, 'contradictory_copy', { ref: 'la resolución de la subvención' }) });
+    contradiction = { ref: 'the first grant resolution', alternative: (h) => ({ ...h, grants: h.grants.map((x, k) => (k === 0 ? { ...x, grant: altGrant } : x)) }) };
     mutations.push('contradictory_copies_of_grant_resolution');
   }
   const observation: Record<string, unknown> = { company: companyBlock(profile), policy: ['Subvenciones de capital no reintegrables, ya cobradas. El importe imputado a resultados de cada una se redondea al céntimo.'], documents: numberDocs(mr, docs) };
@@ -169,16 +181,22 @@ function buildImport(rng: Rng, territory: SimTerritory, difficulty: number, pack
   if (imp.missing) mutations.push('transport_cost_unreadable');
   const observation: Record<string, unknown> = {
     company: companyBlock(profile),
-    policy: ['La maquinaria tributa al tipo general del IVA. El primer lugar de destino en la Comunidad es el que figura en la carta de porte.', 'La empresa deduce el IVA de importación en la autoliquidación del trimestre en que recibe el documento de liquidación de la Administración; tiene derecho a deducir el 100 %.'],
+    policy: [
+      'La maquinaria tributa al tipo general del IVA. El primer lugar de destino en la Comunidad es el que figura en la carta de porte.',
+      'El valor en aduana incluye el transporte y el seguro hasta la entrada en la Comunidad; la carta de porte recoge solo el transporte y el seguro desde el punto de entrada hasta el almacén del importador, no incluidos en el valor en aduana.',
+      ...(imp.edge ? ['El cliente final y su dirección no se conocían en la fecha de la importación; la reexpedición se contrató después del despacho.'] : []),
+      'La empresa deduce el IVA de importación en la autoliquidación del trimestre en que recibe el documento de liquidación de la Administración; tiene derecho a deducir el 100 %.',
+    ],
     documents: numberDocs(mr, docs),
   };
-  const hidden: ImportInput = { customs_value: customs, duties, costs_to_first_destination: toFirst, costs_after_first_destination: after, rate_bp: pack.rules['vat.rate.general']!.value!, date, document_received: received, quarter_end: quarterEnd };
+  const hidden: ImportInput = { customs_value: customs, duties, costs_to_first_destination: toFirst, costs_after_first_destination: after, rate_bp: pack.rules['vat.rate.general']!.value!, date, document_received: received, quarter_end: quarterEnd, ...(imp.missing ? { costs_to_first_destination_unknown: true } : {}) };
   if (received === null) mutations.push('liquidation_document_after_quarter');
   const prompt = [
     `Calcula la base imponible y la cuota del IVA de la importación de ${profile.name} del ${date}, y la cuota que deduce en la autoliquidación del trimestre que termina el ${quarterEnd}.`,
     answerContract(['import_vat_base', 'import_vat_amount', 'import_vat_deductible_quarter'], ` Usa period = ${date} para base y cuota y period = ${quarterEnd} para la deducción.`),
   ].join(' ');
-  return { observation, hidden, prompt, as_of: `${date}T18:00:00Z`, effective_law_date: date, mutations };
+  // Audit W56-9: the case states facts at the quarter end, so its reference date is the day after it.
+  return { observation, hidden, prompt, as_of: `${addDays(quarterEnd, 1)}T10:00:00Z`, effective_law_date: date, mutations };
 }
 
 /**
@@ -214,7 +232,8 @@ function buildCapBasque(rng: Rng, territory: SimTerritory, difficulty: number): 
   const observation: Record<string, unknown> = {
     company: companyBlock(profile),
     policy: [
-      `Datos de ${year - 1}: volumen de operaciones ${(Number(size.volume) / 100).toFixed(2)} €, activo ${(Number(size.assets) / 100).toFixed(2)} €, plantilla media ${size.headcount} personas; realiza una explotación económica y ninguna empresa participa en su capital. Tributa al tipo general de la norma foral del territorio y no forma parte de un grupo fiscal.`,
+      `Datos de ${year - 1}: volumen de operaciones ${(Number(size.volume) / 100).toFixed(2)} €, activo ${(Number(size.assets) / 100).toFixed(2)} €, plantilla media ${size.headcount} personas; realiza una explotación económica y ninguna empresa participa en su capital. Tributa a uno de los tipos del artículo 56.1 de la norma foral (no a un tipo especial) y no forma parte de un grupo fiscal.`,
+      CAP_ROUNDING,
       'La empresa dotará una reserva indisponible por el importe del incremento y mantendrá el patrimonio neto cinco años. En el ejercicio no se dota ninguna reserva obligatoria; no tiene participaciones en otras entidades, préstamos participativos, establecimientos en el extranjero ni elementos no afectos a su actividad; no hay cantidades pendientes de ejercicios anteriores y no ha aplicado el apartado 4 del artículo 32 de la norma foral.',
     ],
     own_funds: {
@@ -257,6 +276,7 @@ function buildCap(rng: Rng, territory: SimTerritory, difficulty: number): Family
     policy: [
       'Tributa al tipo general del art. 29.1 LIS; la plantilla media no ha variado; no hay reducciones pendientes de años anteriores.',
       'La empresa dotará la reserva de capitalización y mantendrá el incremento de fondos propios tres años.',
+      CAP_ROUNDING,
     ],
     own_funds: {
       [`at_${year - 1}_12_31`]: { capital_minor: start.capital, legal_reserve_minor: start.legal_reserve, voluntary_reserves_minor: start.voluntary_reserves, result_of_year_minor: start.prior_result },

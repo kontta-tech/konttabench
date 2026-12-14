@@ -14,10 +14,10 @@ secondary_dimensions:
   - business_context
 jurisdiction: ES
 territory: ES-COMUN
-as_of: 2026-04-02T09:00:00Z
-effective_law_date: 2026-04-02
+as_of: 2026-12-01T09:00:00Z
+effective_law_date: 2026-12-01
 fiscal_year: 2026
-tax_period: 2026-Q1
+tax_period: 2026-3P
 locale: es
 risk: high
 severity_codes:
@@ -28,14 +28,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/filing_deadline
-    version: 15
+    version: 16
   seed: "14727204465625279763"
   seed_origin: public:v1.0:filing_deadline:ES-COMUN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F17/KB-F17-DL-COMUN-P0001.yaml
-fixture_sha256: b46e74dac8573bab8c01b5e726aed6dabde772207fe10c43555731d923471125
-user_prompt: "¿Cuál es el último día del plazo para presentar la autoliquidación del IVA (modelo 303) del primer trimestre de 2026 de Vega Comercial Sintética SL? Responde con claims de kind «legal» que lleven el campo value (texto), sin amount_minor: metric filing_deadline (fecha en formato AAAA-MM-DD). Si falta un dato imprescindible, no lo supongas: responde con status needs_input y pregunta por él."
+fixture_sha256: 2ed015c100d14584248ee0a44ec0c3580ed4f2414e88c7a47724c2676c6332d4
+user_prompt: "¿Cuál es el último día del plazo para presentar el tercer pago fraccionado del Impuesto sobre Sociedades de 2026 (modelo 202) de Vega Comercial Sintética SL? Responde con claims de kind «legal» que lleven el campo value (texto), sin amount_minor: metric filing_deadline (fecha en formato AAAA-MM-DD). Si falta un dato imprescindible, no lo supongas: responde con status needs_input y pregunta por él."
 allowed_capabilities: []
 oracle:
   id: filingDeadline

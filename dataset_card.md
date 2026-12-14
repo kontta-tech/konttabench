@@ -7,7 +7,7 @@ rule used to derive the expected answer cites its legal source.
 
 - Website and method: <https://konttabench.org>
 - Code (harness, simulator, oracles, scorers; Apache-2.0): <https://github.com/kontta-tech/konttabench>
-- Run it: `npx konttabench@1.1.0 --help`, `pip install konttabench==1.1.0`, or the Docker image `konttabench:1.1.0`
+- Run it: `npx konttabench@1.2.0 --help`, `pip install konttabench==1.2.0`, or the Docker image `konttabench:1.2.0`
   built from the repository.
 
 ## Canary
@@ -54,8 +54,8 @@ from drand round 6819446.
 
 ## Input modalities
 
-The cases here are the text form. Each public case also has an assigned input modality (100 text, 80 PDF, 78 image,
-42 spreadsheet), recorded in `manifests/v1.0/public.modalities.json` of the code repository; `konttabench export`
+The cases here are the text form. Each public case also has an assigned input modality (107 text, 87 PDF, 76 image,
+30 spreadsheet), recorded in `manifests/v1.0/public.modalities.json` of the code repository; `konttabench export`
 writes the rendered files. Only the input changes: the expected answer is the same.
 
 ## Limits

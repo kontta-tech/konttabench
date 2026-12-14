@@ -5,32 +5,39 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2027-04-10T10:00:00Z
 taxpayer:
-  name: Ane Garmendia Fajardo (persona física sintética)
-  tax_id: 62302161Z
+  name: Iker Herrera Bidasoa (persona física sintética)
+  tax_id: 96199222C
   kind: persona física
   activity: academia de repaso
   territory: ES-SS
   method: estimación directa simplificada
 policy:
-  - Ejercicio 2026. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados con factura.
+  - Ejercicio 2026. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).
+  - Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.
 documents:
+  - type: gasto
+    number: G-2026-003
+    date: 2026-06-18
+    concept: Sanción por presentación fuera de plazo
+    amount_minor: 70770
+    doc_id: ARCH-01
   - type: amortizaciones
     method: tabla de amortizaciones
-    amount_minor: 798871
-    doc_id: D0001
-  - type: gasto
-    concept: Donativo a una asociación
-    amount_minor: 67159
-    doc_id: D0002
-  - type: gasto
-    concept: Compras de material
-    amount_minor: 1959119
-    doc_id: D0003
+    amount_minor: 631370
+    doc_id: ARCH-02
   - type: ingresos
     concept: Ingresos íntegros de la actividad
     amount_minor: 17810181
-    doc_id: D0004
+    doc_id: ARCH-03
   - type: gasto
-    concept: Alquiler del local
-    amount_minor: 1959119
-    doc_id: D0005
+    number: G-2026-002
+    date: 2026-10-15
+    concept: Suministros
+    amount_minor: 1119496
+    doc_id: ARCH-04
+  - type: gasto
+    number: G-2026-001
+    date: 2026-04-28
+    concept: Compras de material
+    amount_minor: 2798742
+    doc_id: ARCH-05

@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_quota
-    version: 15
+    version: 16
   seed: "11175666846521813062"
   seed_origin: public:v1.0:cit_quota:ES-CN:1
 licence: CC-BY-4.0

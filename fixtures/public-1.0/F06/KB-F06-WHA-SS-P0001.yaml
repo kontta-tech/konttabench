@@ -394,9 +394,9 @@ documents:
     due_date: 2026-05-08
 payroll_summaries:
   - month: diciembre 2025
-    gross_minor: 2481780
-    irpf_withheld_minor: 359610
-    net_minor: 1960854
+    gross_minor: 2494891
+    irpf_withheld_minor: 361510
+    net_minor: 1971213
   - month: enero
     gross_minor: 2481780
     irpf_withheld_minor: 359610
@@ -451,7 +451,7 @@ bank_statement:
   movements:
     - date: 2026-01-05
       concept: NOMINAS DICIEMBRE 2025
-      amount_minor: -1960854
+      amount_minor: -1971213
     - date: 2026-01-05
       concept: TRANSF. UNAI BIDASOA BIDASOA (PERSONA FÍSICA SINTÉTICA) FRA 010-2026/010
       amount_minor: -234600

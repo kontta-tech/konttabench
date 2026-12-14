@@ -15,6 +15,7 @@ policy:
   - Actividad empresarial (comercio); los ingresos no están sometidos a retención.
   - "Rendimiento neto de actividades económicas de 2025: 28981.76 €."
   - "Los importes del libro registro son acumulables por trimestres naturales y ya están depurados (gastos deducibles): los gastos de cada trimestre ya incluyen las provisiones y gastos de difícil justificación de la modalidad simplificada, así que no hay que deducir ningún importe adicional."
+  - Los importes se redondean al céntimo (la mitad hacia arriba).
 income_and_expense_books:
   - quarter: 2026-Q1
     income_without_vat_minor: 3712162

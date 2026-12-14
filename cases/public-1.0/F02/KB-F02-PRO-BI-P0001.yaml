@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/prorrata_regularization
-    version: 15
+    version: 16
   seed: "3278806330268847809"
   seed_origin: public:v1.0:prorrata_regularization:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-PRO-BI-P0001.yaml
-fixture_sha256: f3696effd539e3a87f0538b816926e4fc986785a667497f1321ec571780209e1
+fixture_sha256: fe61f52274f11827b678f9a7199dd273c47db62de93fc256c47cfb5aa9566c94
 user_prompt: "Calcula la regularización de la prorrata del IVA de Arenal Ediciones Sintética SL en la última autoliquidación de 2026: la prorrata definitiva, el IVA deducible del año con ella y la diferencia frente a lo deducido provisionalmente. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_prorrata_deductible_year, vat_prorrata_regularization. Usa period = 2026; la regularización es positiva si aumenta lo deducible. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

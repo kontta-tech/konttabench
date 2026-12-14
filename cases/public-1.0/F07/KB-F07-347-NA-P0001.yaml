@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/ops347
-    version: 15
+    version: 16
   seed: "2915045614751803652"
   seed_origin: public:v1.0:ops347:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F07/KB-F07-347-NA-P0001.yaml
-fixture_sha256: e1eed0c3f879088e73aebc0dc960dcfff74159d32efb32f89c52f4bf91e8c481
+fixture_sha256: 0cef7b09aa4bbad43a1439dfde00649345e8c4a7dde951165ff7870ee49e62fd
 user_prompt: "Prepara la declaración anual de operaciones con terceras personas (modelo F-50) de 2026 de Mendiko Ediciones Sintética SL. Indica la suma de los importes anuales declarados de clientes (ventas) y la suma de los importes anuales declarados de proveedores (compras). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: ops347_sales_declared_total, ops347_purchases_declared_total. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

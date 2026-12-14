@@ -24,9 +24,9 @@ documents:
     market_value_minor: 41293075
     method: precio libre comparable
     doc_id: DOC-002
-  - type: factura_de_compra
+  - type: factura_de_venta
     counterparty: Pablo Garmendia Cabrera
-    concept: Compra al socio de una licencia de software
+    concept: Venta al socio de una licencia de software
     date: 2026-05-14
-    agreed_price_minor: 47487036
+    agreed_price_minor: 35099114
     doc_id: DOC-003

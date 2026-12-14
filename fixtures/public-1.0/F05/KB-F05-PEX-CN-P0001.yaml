@@ -37,7 +37,7 @@ documents:
     payable_on: 2026-07-25
     gross_amount_minor: 2066410
     holding: 1.66 % del capital
-    held_since: 2020-04-24
+    held_since: 2021-04-24
     doc_id: doc_3
   - type: cobro_de_dividendo
     subsidiary: Participada 3
@@ -45,7 +45,7 @@ documents:
     payable_on: 2026-03-13
     gross_amount_minor: 6017259
     holding: 28.93 % del capital
-    held_since: 2016-05-12
+    held_since: 2021-04-12
     doc_id: doc_4
   - type: cobro_de_dividendo
     subsidiary: Participada 5

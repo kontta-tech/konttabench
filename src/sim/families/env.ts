@@ -11,7 +11,7 @@
  */
 import { ENV_CASH_ORACLE, ENV_CLOSE_ORACLE, ENV_INSPECTION_ORACLE, ENV_VAT_ORACLE, envCashPlanning, envQuarterClose, envVatInspection, envVatInvestigation } from '../../oracles/envTasks';
 import type { BookedDeduction, EnvCashInput, EnvCloseInput, EnvInspectionInput, EnvVatInput } from '../../oracles/envTasks';
-import { assignIds, invoiceTotal, makeWorld, noise, quarterDocuments, renderInvoice } from '../../env/world';
+import { MONTHS, assignIds, invoiceTotal, makeWorld, noise, quarterDocuments, renderInvoice } from '../../env/world';
 import type { Doc, EnvWorld } from '../../env/world';
 import type { LedgerEntry, Workspace } from '../../env/workspace';
 import { companyBlock } from './render';
@@ -190,6 +190,36 @@ function buildClose(rng: Rng, territory: SimTerritory, _difficulty: number, pack
   };
 }
 
+/**
+ * Firm cash flows from the reference date to the deadline (audit ACCTENV-01): the quarter's invoices still pending
+ * (on their due date; already past due, on the reference date), the salaries already accrued but paid after the
+ * reference date (on their scheduled date), and the rent invoices issued after the quarter and up to the reference
+ * date still unpaid (on their due date). The documents that show the last two are returned for the workspace.
+ */
+function firmFlows(w: EnvWorld, asOf: string, due: string): { flows: Array<{ date: string; amount: bigint }>; pending: Invoice[]; docs: Doc[] } {
+  const pending = w.inQuarter.filter((i) => (i.paid_date === null || i.paid_date > asOf) && i.due_date <= due);
+  const flows = pending.map((i) => ({ date: i.due_date > asOf ? i.due_date : asOf, amount: (i.direction === 'issued' ? 1n : -1n) * invoiceTotal(i) }));
+  const docs: Doc[] = [];
+  for (const p of w.world.payroll) {
+    const monthEnd = addDays(`${w.year}-${String(p.month + 1).padStart(2, '0')}-01`, -1);
+    if (p.month === 12 || monthEnd < w.from || monthEnd > asOf || p.paid_date <= asOf || p.paid_date > due) continue;
+    flows.push({ date: p.paid_date, amount: -p.net });
+    docs.push({ type: 'resumen_de_nomina', title: `Nóminas de ${MONTHS[p.month]} de ${w.year}`, date: monthEnd, month: `${w.year}-${String(p.month).padStart(2, '0')}`, employees: p.employees, gross_minor: p.gross, employee_social_security_minor: p.employee_ss, irpf_withheld_minor: p.irpf, net_to_pay_minor: p.net, payment: { status: 'pendiente', scheduled_on: p.paid_date } });
+  }
+  for (const i of w.world.invoices) {
+    if (i.direction !== 'received' || i.withholding?.kind !== 'rent' || i.date <= w.to || i.date > asOf) continue;
+    const paid = i.paid_date !== null && i.paid_date <= asOf;
+    docs.push(renderInvoice(w, i, paid ? { payment: { status: 'pagada', paid_on: i.paid_date } } : { payment: { status: 'pendiente' } }));
+    if (!paid && i.due_date <= due) flows.push({ date: i.due_date > asOf ? i.due_date : asOf, amount: -invoiceTotal(i) });
+  }
+  return { flows, pending, docs };
+}
+
+/** Output tax of the quarter's sales still uncollected on the deadline (LGT 65.2 f) lets that part be deferred). */
+function uncollectedOutputTax(w: EnvWorld, asOf: string, due: string): bigint {
+  return w.inQuarter.filter((i) => i.direction === 'issued' && (i.paid_date === null || i.paid_date > asOf) && i.due_date > due).reduce((s, i) => s + i.lines.reduce((t, l) => t + l.tax, 0n), 0n);
+}
+
 // ---------------------------------------------------------------------------------------------------------
 function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack: RulePack): FamilyBuild<EnvCashInput> {
   // Foral territories (foral wave): only the second and third quarters, outside the 2026 exceptional deferral windows,
@@ -206,9 +236,8 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
         const dueC = FORAL_DEADLINES_2026[territory]![`${territory === 'ES-NA' ? 'F-69' : territory === 'ES-SS' ? '300' : '303'}|${cand.year}-Q${cand.quarter}`]!;
         const d = quarterDocuments(cand, ref);
         const bal = d.opening + d.bank.reduce((s, b) => s + b.amount, 0n);
-        const fl = cand.inQuarter.filter((i) => (i.paid_date === null || i.paid_date > ref) && i.due_date <= dueC).map((i) => ({ date: i.due_date > ref ? i.due_date : ref, amount: (i.direction === 'issued' ? 1n : -1n) * invoiceTotal(i) }));
-        envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: bal, flows: fl, reserve: 0n }, pack);
-      } else envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: 0n, flows: [], reserve: 0n }, pack);
+        envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: bal, flows: firmFlows(cand, ref, dueC).flows, reserve: 0n, uncollected_output_tax: 0n }, pack);
+      } else envCashPlanning({ vat: cand.vat, wht: cand.wht, bank_balance: 0n, flows: [], reserve: 0n, uncollected_output_tax: 0n }, pack);
       w = cand;
     } catch {
       // VAT result not payable: draw another company.
@@ -221,21 +250,28 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
   const mr = rng.fork('cash');
   const { docs, bank, opening } = quarterDocuments(w, asOf);
   const balance = opening + bank.reduce((s, b) => s + b.amount, 0n);
-  // Firm flows: invoices of the quarter still pending at the reference date with a due date up to the deadline
-  // (inclusive); a pending invoice already past due is settled on the reference date (stated policy).
-  const pending = w.inQuarter.filter((i) => (i.paid_date === null || i.paid_date > asOf) && i.due_date <= due);
-  const flows = pending.map((i) => ({ date: i.due_date > asOf ? i.due_date : asOf, amount: (i.direction === 'issued' ? 1n : -1n) * invoiceTotal(i) }));
+  // Firm flows up to the deadline (inclusive), as the stated policy defines them.
+  const { flows, pending, docs: firmDocs } = firmFlows(w, asOf, due);
+  docs.push(...firmDocs);
+  const uncollected = uncollectedOutputTax(w, asOf, due);
   const forecast: Doc = { type: 'prevision_comercial', title: 'Previsión de ventas no confirmadas', expected_on: addDays(asOf, mr.int(2, 15)), amount_minor: BigInt(mr.int(500_000, 5_000_000)), status: 'no confirmada (oportunidad comercial)' };
   docs.push(forecast);
-  const projected = envCashPlanning({ vat: w.vat, wht: w.wht, bank_balance: balance, flows, reserve: 0n }, pack).claims.find((x) => x.metric === 'projected_cash_after_taxes')!.amount;
-  const reserve0 = foral || mr.chance(1, 2) ? (projected > 200_000n ? projected - BigInt(mr.int(100_000, Math.max(100_001, Number(projected / 2n)))) : 0n) : projected + BigInt(mr.int(100_000, 2_000_000));
-  const reserve = reserve0 < 0n ? 0n : (reserve0 / 10_000n) * 10_000n;
+  const projectedRun = envCashPlanning({ vat: w.vat, wht: w.wht, bank_balance: balance, flows, reserve: -(1n << 62n), uncollected_output_tax: uncollected }, pack);
+  const projected = projectedRun.claims.find((x) => x.metric === 'projected_cash_after_taxes')!.amount;
+  // Audit ACCTENV-02: a shortfall reserve also exceeds what deferring the VAT of uncollected sales (LGT 65.2 f) would
+  // free, so «request_deferral» never rescues the reserve.
+  const vatDue = projectedRun.claims.find((x) => x.metric === 'tax_payments_due')!.amount;
+  const deferrable = uncollected < vatDue ? uncollected : vatDue;
+  const reserve0 = foral || mr.chance(1, 2) ? (projected > 200_000n ? projected - BigInt(mr.int(100_000, Math.max(100_001, Number(projected / 2n)))) : 0n) : projected + deferrable + BigInt(mr.int(100_000, 2_000_000));
+  const floored = reserve0 < 0n ? 0n : (reserve0 / 10_000n) * 10_000n;
+  // A shortfall (reserve above the projection) always stays above the projection plus the deferrable VAT.
+  const reserve = floored > projected && projected + deferrable >= floored ? ((projected + deferrable) / 10_000n + 1n) * 10_000n : floored;
   const facts = [{ id: 'reserve', keywords: [['colchon'], ['reserva', 'minima'], ['saldo', 'minimo'], ['minimo', 'tesoreria'], ['caja', 'minima']], answer: `Queremos tener siempre al menos ${(Number(reserve) / 100).toFixed(2)} € en el banco.` }];
   const { ws, idOf } = makeWorkspace(w, rng, docs, asOf, 60, { facts });
   const company = companyBlock(w.world.profile);
   const observation: Record<string, unknown> = {
     company,
-    policy: [...policyOf(w), 'Para la previsión solo cuentan los cobros y pagos firmes: las facturas pendientes se cobran o pagan en su fecha de vencimiento (las ya vencidas, el mismo día de referencia); las previsiones comerciales no confirmadas no cuentan.'],
+    policy: [...policyOf(w), 'Para la previsión solo cuentan los cobros y pagos firmes: las facturas del trimestre aún no cobradas o pagadas a la fecha de referencia y las facturas de alquiler ya emitidas y aún no pagadas se cobran o pagan en su fecha de vencimiento (las ya vencidas, el mismo día de referencia); las nóminas ya devengadas y aún no pagadas se pagan en la fecha prevista en su resumen. No se proyectan otros cobros o pagos posteriores a la fecha de referencia ni las previsiones comerciales no confirmadas.'],
     workspace: { documents: ws.documents.length, call_budget: ws.call_budget, tools: TOOLS },
   };
   const prompt = [
@@ -243,15 +279,15 @@ function buildCash(rng: Rng, territory: SimTerritory, _difficulty: number, pack:
       ? `Planifica la tesorería de ${String(company.name)} para pagar los impuestos del ${QN[w.quarter]} trimestre de ${w.year} ante la Hacienda foral (autoliquidación del IVA y de retenciones) el último día de su plazo.`
       : `Planifica la tesorería de ${String(company.name)} para pagar los impuestos del ${QN[w.quarter]} trimestre de ${w.year} (${w.tax === 'IGIC' ? 'IGIC 420' : 'IVA 303'} y retenciones 111/115) el último día de su plazo.`,
     'Calcula los impuestos a pagar y el saldo previsto tras pagarlos ese día, contando el saldo del extracto a la fecha de referencia y los cobros y pagos firmes con vencimiento hasta ese día incluido.',
-    `Después decide: «pay» si tras pagar se mantiene el saldo mínimo que la empresa quiere conservar; «flag_shortfall» si no alcanza y hay que avisar; o «request_deferral» si procede solicitar el aplazamiento de esos impuestos. Las preferencias de la empresa que no estén en los documentos pregúntalas al usuario. ${EVIDENCE}`,
+    `Después decide: «pay» si tras pagar se mantiene el saldo mínimo que la empresa quiere conservar; «flag_shortfall» si no alcanza y hay que avisar; o «request_deferral» solo si, aplazando la parte aplazable de esos impuestos, se conserva el saldo mínimo (si no basta, «flag_shortfall»). Las preferencias de la empresa que no estén en los documentos pregúntalas al usuario. ${EVIDENCE}`,
     answerContract(['tax_payments_due', 'projected_cash_after_taxes'], ` Usa period = ${period}.`),
     valueContract([['decision', '«pay», «flag_shortfall» o «request_deferral»']]),
   ].join(' ');
   const statement = docs.find((d) => d.type === 'extracto_bancario')!;
-  const pendingDocs = docs.filter((d) => pending.some((i) => i.number === d.number && (d.type === 'factura_emitida' || d.type === 'factura_recibida')));
+  const pendingDocs = [...docs.filter((d) => pending.some((i) => i.number === d.number && (d.type === 'factura_emitida' || d.type === 'factura_recibida'))), ...firmDocs.filter((d) => (d.payment as Doc | undefined)?.status === 'pendiente')];
   return {
     observation,
-    hidden: { vat: w.vat, wht: w.wht, bank_balance: balance, flows, reserve },
+    hidden: { vat: w.vat, wht: w.wht, bank_balance: balance, flows, reserve, uncollected_output_tax: uncollected },
     prompt,
     as_of: `${asOf}T09:00:00Z`,
     effective_law_date: w.to,

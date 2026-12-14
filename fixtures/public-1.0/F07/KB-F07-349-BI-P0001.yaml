@@ -35,9 +35,9 @@ documents:
     number: F2026-0013
     date: 2026-04-01
     counterparty:
-      name: Ondarra Servicios Synthetic NL
-      tax_id: NL919992541
-      country: NL
+      name: Belar Ediciones Synthetic FR
+      tax_id: FR287893498
+      country: FR
     lines:
       - concept: Prestación de servicios
         base_minor: 521306
@@ -64,8 +64,8 @@ documents:
     number: 011-2026/012
     date: 2026-01-25
     counterparty:
-      name: Montaña Ediciones Sintética SL
-      tax_id: B95962460
+      name: Atlántida Gestión Sintética SL
+      tax_id: B48694681
       country: ES
     lines:
       - concept: Suministros
@@ -79,8 +79,8 @@ documents:
     number: F2026-0001
     date: 2026-01-20
     counterparty:
-      name: Mendiko Digital Sintética SL
-      tax_id: B95226817
+      name: Belar Servicios Sintética SL
+      tax_id: B95259263
       country: ES
     lines:
       - concept: Prestación de servicios
@@ -94,8 +94,8 @@ documents:
     number: 010-2026/009
     date: 2026-02-09
     counterparty:
-      name: Arenal Industrial Sintética SL
-      tax_id: B95187936
+      name: Salinas Industrial Sintética SL
+      tax_id: B95316394
       country: ES
     lines:
       - concept: Suministros
@@ -109,8 +109,8 @@ documents:
     number: 010-2026/015
     date: 2026-04-04
     counterparty:
-      name: Arenal Industrial Sintética SL
-      tax_id: B95187936
+      name: Salinas Industrial Sintética SL
+      tax_id: B95316394
       country: ES
     lines:
       - concept: Suministros
@@ -139,9 +139,9 @@ documents:
     number: F2026-0006
     date: 2026-02-09
     counterparty:
-      name: Ondarra Servicios Synthetic NL
-      tax_id: NL919992541
-      country: NL
+      name: Belar Ediciones Synthetic FR
+      tax_id: FR287893498
+      country: FR
     lines:
       - concept: Prestación de servicios
         base_minor: 662258
@@ -153,9 +153,9 @@ documents:
     number: F2026-0011
     date: 2026-04-06
     counterparty:
-      name: Alisio Gestión Synthetic IT
-      tax_id: IT947534776
-      country: IT
+      name: Tamarán Soluciones Synthetic NL
+      tax_id: NL464838117
+      country: NL
     lines:
       - concept: Prestación de servicios
         base_minor: 626554
@@ -167,9 +167,9 @@ documents:
     number: 013-2026/008
     date: 2026-01-04
     counterparty:
-      name: Ondarra Gestión Synthetic IT
-      tax_id: IT572611742
-      country: IT
+      name: Itsaso Servicios Synthetic DE
+      tax_id: DE918839242
+      country: DE
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 79227
@@ -211,9 +211,9 @@ documents:
     number: 013-2026/008
     date: 2026-01-04
     counterparty:
-      name: Ondarra Gestión Synthetic IT
-      tax_id: IT572611742
-      country: IT
+      name: Itsaso Servicios Synthetic DE
+      tax_id: DE918839242
+      country: DE
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 79227
@@ -225,9 +225,9 @@ documents:
     number: 013-2026/017
     date: 2026-02-28
     counterparty:
-      name: Ondarra Gestión Synthetic IT
-      tax_id: IT572611742
-      country: IT
+      name: Itsaso Servicios Synthetic DE
+      tax_id: DE918839242
+      country: DE
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 238680
@@ -239,9 +239,9 @@ documents:
     number: F2026-0009
     date: 2026-03-01
     counterparty:
-      name: Atlántida Comercial Synthetic IT
-      tax_id: IT158864990
-      country: IT
+      name: Roble Gestión Synthetic IE
+      tax_id: IE988655274
+      country: IE
     lines:
       - concept: Prestación de servicios
         base_minor: 384631
@@ -253,9 +253,9 @@ documents:
     number: F2026-0008
     date: 2026-03-01
     counterparty:
-      name: Atlántida Comercial Synthetic IT
-      tax_id: IT158864990
-      country: IT
+      name: Roble Gestión Synthetic IE
+      tax_id: IE988655274
+      country: IE
     lines:
       - concept: Prestación de servicios
         base_minor: 679726

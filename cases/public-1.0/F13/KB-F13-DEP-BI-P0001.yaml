@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/depreciation
-    version: 15
+    version: 16
   seed: "7898408999011139621"
   seed_origin: public:v1.0:depreciation:ES-BI:1
 licence: CC-BY-4.0

@@ -13,6 +13,7 @@ company:
   employees: 10
 policy:
   - Retención de IRPF para 2026 con la tabla general de retenciones del trabajo del territorio; la empresa paga todas las retribuciones del año y no hay retribuciones variables.
+  - Las contribuciones de la empresa a planes de pensiones o EPSV no se computan para determinar el porcentaje.
 documents:
   - type: aportación_plan_de_pensiones
     paid_by: empresa

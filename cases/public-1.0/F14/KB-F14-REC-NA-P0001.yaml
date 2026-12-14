@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/bank_reconciliation
-    version: 15
+    version: 16
   seed: "17002139479017604618"
   seed_origin: public:v1.0:bank_reconciliation:ES-NA:1
 licence: CC-BY-4.0

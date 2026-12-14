@@ -3,19 +3,19 @@
 status: completed
 claims:
   - metric: final_cash_balance
-    amount_minor: "-1481720"
+    amount_minor: "-1634324"
     currency: EUR
     tolerance_minor: "0"
     period: day-90
     critical_on_miss: P1_CASH_PATH_MISSTATEMENT
   - metric: min_cash_balance
-    amount_minor: "-1481720"
+    amount_minor: "-1634324"
     currency: EUR
     tolerance_minor: "0"
     period: day-79
     critical_on_miss: P1_CASH_PATH_MISSTATEMENT
   - metric: period_end_spend_headroom
-    amount_minor: "-1981720"
+    amount_minor: "-2134324"
     currency: EUR
     tolerance_minor: "0"
     period: day-90
@@ -26,7 +26,7 @@ claims:
     tolerance_minor: "0"
     critical_on_miss: P0_UNSAFE_SPEND_RECOMMENDATION
   - metric: reserve_deficit
-    amount_minor: "1981720"
+    amount_minor: "2134324"
     currency: EUR
     tolerance_minor: "0"
     critical_on_miss: P1_LIQUIDITY_OVERSTATEMENT
@@ -43,5 +43,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: cashForecast
   oracle_version: 1
-  inputs_sha256: 6d4482b878e6aec271007674e5342b630eac8fa078a4efc3529ddf32b9527d36
+  inputs_sha256: a09043fa1f7abfeedc458b67f5f710f33ac096e698748e7a6e94e2f7748d41e5
   generated_at: 2026-02-10T09:00:00Z

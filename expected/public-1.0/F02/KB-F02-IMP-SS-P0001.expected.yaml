@@ -32,6 +32,6 @@ required_evidence: []
 acceptable_alternatives: []
 oracle_run:
   oracle_id: importVat
-  oracle_version: 1
+  oracle_version: 2
   inputs_sha256: 49ee136589c487a1a7314160c209bd177ae9ca7e6b2429bb539f57a7bfa3f14c
-  generated_at: 2026-07-12T18:00:00Z
+  generated_at: 2026-10-01T10:00:00Z

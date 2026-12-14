@@ -51,5 +51,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: withholdingQuarter
   oracle_version: 1
-  inputs_sha256: 6bce412682d0d43cf0f3150a1a1c7874c5927e07a28c05359bf93bcdfde6d9be
+  inputs_sha256: 8ff0428a562d58dd98d8df675cbe21d0b56427cc61a798d297aa2632ef24006a
   generated_at: 2026-10-12T12:00:00Z

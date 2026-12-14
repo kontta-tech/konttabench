@@ -35,8 +35,8 @@ documents:
     number: 011-2026/034
     date: 2026-04-17
     counterparty:
-      name: Mendiko Distribuciones Sintética SL
-      tax_id: B75991737
+      name: Montaña Industrial Sintética SL
+      tax_id: B20680781
       country: ES
     lines:
       - concept: Mantenimiento
@@ -65,8 +65,8 @@ documents:
     number: 012-2026/033
     date: 2026-06-06
     counterparty:
-      name: Haritz Comercial Sintética SL
-      tax_id: B75016253
+      name: Brezo Logística Sintética SL
+      tax_id: B20988333
       country: ES
     lines:
       - concept: Transporte
@@ -95,8 +95,8 @@ documents:
     number: 012-2026/015
     date: 2026-04-15
     counterparty:
-      name: Haritz Comercial Sintética SL
-      tax_id: B75016253
+      name: Brezo Logística Sintética SL
+      tax_id: B20988333
       country: ES
     lines:
       - concept: Publicidad
@@ -167,9 +167,9 @@ documents:
     number: 014-2026/014
     date: 2026-04-28
     counterparty:
-      name: Cierzo Digital Synthetic AT
-      tax_id: AT638106052
-      country: AT
+      name: Montaña Industrial Synthetic BE
+      tax_id: BE942522242
+      country: BE
     lines:
       - concept: Licencias de software (servicio)
         base_minor: 185942
@@ -181,8 +181,8 @@ documents:
     number: 012-2026/021
     date: 2026-05-15
     counterparty:
-      name: Haritz Comercial Sintética SL
-      tax_id: B75016253
+      name: Brezo Logística Sintética SL
+      tax_id: B20988333
       country: ES
     lines:
       - concept: Suministros
@@ -211,8 +211,8 @@ documents:
     number: 012-2026/041
     date: 2026-07-06
     counterparty:
-      name: Haritz Comercial Sintética SL
-      tax_id: B75016253
+      name: Brezo Logística Sintética SL
+      tax_id: B20988333
       country: ES
     lines:
       - concept: Transporte
@@ -271,8 +271,8 @@ documents:
     number: 013-2026/015
     date: 2026-06-19
     counterparty:
-      name: Salinas Soluciones Sintética SL
-      tax_id: B75575019
+      name: Arenal Servicios Sintética SL
+      tax_id: B20118345
       country: ES
     lines:
       - concept: Publicidad

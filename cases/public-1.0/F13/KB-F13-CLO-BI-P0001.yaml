@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/closing_accruals
-    version: 15
+    version: 16
   seed: "3639622869006817913"
   seed_origin: public:v1.0:closing_accruals:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F13/KB-F13-CLO-BI-P0001.yaml
-fixture_sha256: 265813cd5ab1a5a2de1e1ceec71d28f3af6b33451200179657c682de5cc5ba99
+fixture_sha256: 811cfe18eb3898350d84fb3964586364936bad25d0a90818d6690916643b633e
 user_prompt: "Prepara los ajustes de cierre a 31 de diciembre de 2026 de Itsaso Logística Sintética SL: gastos anticipados (480), intereses devengados y no vencidos del préstamo (527) y la reclasificación del principal pendiente entre corto plazo (520) y largo plazo (170). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: prepaid_expenses_480, accrued_interest_527, loan_short_term_520, loan_long_term_170. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

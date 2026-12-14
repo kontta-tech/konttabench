@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_advance_payments
-    version: 15
+    version: 16
   seed: "10005796091381492713"
   seed_origin: public:v1.0:vat_advance_payments:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F01/KB-F01-ANT-NA-P0001.yaml
-fixture_sha256: acfd8ea08bd7aa6ab04de2f12411b48ccda6381086a20597ccd32d4c88e8fd07
+fixture_sha256: 96d2911b23b694db1a653bda76726d89a1f95abbc96779f215b7325a3437fb7a
 user_prompt: "Calcula la base que devenga IVA en el 3T 2026 por los pedidos de Tamarán Digital Sintética SL, teniendo en cuenta los anticipos, y el IVA repercutido correspondiente. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_accrued_base_quarter, vat_output_total. Usa period = 2026-Q3. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

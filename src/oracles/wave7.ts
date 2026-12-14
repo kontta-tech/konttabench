@@ -181,6 +181,9 @@ export interface ParticipationInput {
   prior_turnover: bigint;
   dividends: DividendIn[];
   holding_unknown: boolean;
+  /** Audit W7-02: incorporation date of the one new subsidiary and the acquisition date of each holding (null: not a date). */
+  new_subsidiary_incorporated_on?: string;
+  held_since?: Array<string | null>;
 }
 export const PARTICIPATION_ORACLE = { id: 'participationExemption', version: 2 } as const;
 
@@ -206,6 +209,9 @@ export function participationExemption(i: ParticipationInput, pack: RulePack): O
   if (pack.rules['cit.foral.participation.art33'] !== undefined) return participationBasque(i);
   needOne(pack, 'cit.participation_exemption.art21', 'cit.na.participation_exemption.art35');
   if (i.holding_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'the percentage held in a subsidiary is not stated' };
+  // 21.11 a): no 5 % stake in another entity before the subsidiary's incorporation (the policy states it; checked here).
+  const inc = i.new_subsidiary_incorporated_on;
+  if (inc !== undefined && (i.held_since ?? []).some((h) => h !== null && h <= inc)) throw new Error('a holding predates the new subsidiary');
   let exempt = 0n;
   for (const d of i.dividends) {
     const qualifies = d.holding_bp >= 500 && (d.months_held >= 12 || d.completes_year) && (!d.foreign || d.foreign_nominal_rate_bp >= 1000);
@@ -234,12 +240,15 @@ export interface RelatedPartyInput {
   market: bigint;
   market_unknown: boolean;
 }
-export const RELATED_PARTY_ORACLE = { id: 'relatedParty', version: 2 } as const;
+export const RELATED_PARTY_ORACLE = { id: 'relatedParty', version: 3 } as const;
 export function relatedParty(i: RelatedPartyInput, pack: RulePack): OracleResult {
   needOne(pack, 'cit.related_party.art18', 'cit.na.related_party.art28', 'cit.foral.related_party.art42');
+  // Audit W7-01: a purchase above market value corrects the asset's tax value and its later amortisation, not the
+  // year's income, so the simulator builds only sales below market value.
+  if (i.direction !== 'sale_to_partner') throw new Error('the simulator builds only sales to the partner');
   if (i.market_unknown) return { status: 'needs_input', claims: [], needs_input_reason: 'the market value of the operation is not stated' };
   const related = i.holding_bp >= 2500;
-  const diff = i.direction === 'sale_to_partner' ? i.market - i.agreed : i.agreed - i.market;
+  const diff = i.market - i.agreed;
   if (diff <= 0n) throw new Error('generator only builds differences in favour of the partner');
   const adj = related ? diff : 0n;
   const p = String(i.year);

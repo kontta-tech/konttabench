@@ -75,9 +75,15 @@ function buildPayroll(rng: Rng, territory: SimTerritory, difficulty: number): Fa
   const observation: Record<string, unknown> = {
     company: companyBlock(profile),
     policy: gip
-      ? [`Retención de IRPF para ${year} con la tabla general de retenciones del trabajo del territorio; la empresa paga todas las retribuciones del año y no hay retribuciones variables.`]
+      ? [
+          `Retención de IRPF para ${year} con la tabla general de retenciones del trabajo del territorio; la empresa paga todas las retribuciones del año y no hay retribuciones variables.`,
+          // Audit W7-04: the employer's pension contributions do not enter the pay that sets the percentage.
+          ...(imp.distractors ? ['Las contribuciones de la empresa a planes de pensiones o EPSV no se computan para determinar el porcentaje.'] : []),
+        ]
       : [
           `Retención de IRPF para ${year} por el procedimiento general; la empresa paga todas las retribuciones del año.`,
+          // Audit W7-06: the forecast cannot be rebuilt from the gross pay and a standard rate.
+          'La cotización del trabajador no se obtiene aplicando un tipo a la retribución bruta; su importe es el que figura en la previsión de cotizaciones y se deduce íntegro (art. 83.2 del Reglamento del IRPF).',
           'El tipo de retención se redondea a dos decimales (la tercera cifra decimal se redondea al más próximo, la mitad hacia arriba) antes de aplicarlo a cada paga.',
         ],
     documents: numberDocs(mr, docs),
@@ -160,6 +166,8 @@ function buildAccrual(rng: Rng, territory: SimTerritory, difficulty: number): Fa
     policy: [
       'Todas las operaciones son entregas o servicios sujetos y no exentos al tipo general del 21 %, con clientes empresarios establecidos en el territorio de aplicación del impuesto.',
       `Trimestre a liquidar: ${quarter}T ${year} (del ${from} al ${to}).`,
+      // Audit W7-07: one rounding per accrued fee of a continuous supply, not on the quarter's total.
+      'El IVA de cada cuota devengada se calcula y redondea por cuota.',
     ],
     documents: numberDocs(mr, docs),
   };
@@ -172,8 +180,8 @@ function buildAccrual(rng: Rng, territory: SimTerritory, difficulty: number): Fa
 
 // ---------------------------------------------------------------------------------------------------------
 const LEASE_TEXT: Readonly<Record<LeaseKind, readonly string[]>> = {
-  dwelling: ['Vivienda sin amueblar arrendada a una persona física para su residencia habitual', 'Piso vacío alquilado como vivienda habitual de una familia'],
-  dwelling_with_garage: ['Vivienda y plaza de garaje arrendadas en el mismo contrato a una persona física para su residencia habitual', 'Piso con trastero y garaje anexos, alquilados conjuntamente como vivienda habitual'],
+  dwelling: ['Vivienda sin amueblar arrendada a una persona física para su residencia habitual', 'Piso vacío alquilado a una persona física como vivienda habitual de su familia'],
+  dwelling_with_garage: ['Vivienda y plaza de garaje arrendadas en el mismo contrato a una persona física para su residencia habitual', 'Piso con trastero y garaje anexos, alquilados conjuntamente a una persona física como su vivienda habitual'],
   parking_land: ['Solar arrendado como aparcamiento de vehículos', 'Terreno alquilado para estacionar furgonetas de una empresa'],
   sublet: ['Vivienda arrendada a una sociedad mercantil para que la subarriende a terceros (no es gestora de programas públicos de vivienda ni está acogida al régimen especial de arrendamiento de viviendas)'],
   premises: ['Local comercial arrendado a una tienda', 'Oficina arrendada a una asesoría técnica', 'Nave arrendada para almacén de una empresa'],
@@ -212,13 +220,16 @@ function buildLeases(rng: Rng, territory: SimTerritory, difficulty: number): Fam
     mutations.push('contradictory_lease_use');
   }
   if (imp.distractors) {
-    docs.push({ type: 'contrato_de_arrendamiento', property: 'Inmueble vendido', use: mr.pick(LEASE_TEXT.premises), rent_minor: BigInt(mr.int(400, 2_000)) * 100n, ended_on: addDays(from, -mr.int(20, 60)) });
+    // Audit W7-03: in the pure cases the sold property stopped being leased before 2025, so no taxed operation reaches
+    // 2025 or 2026 (no prorrata, provisional or definitive).
+    const endedOn = pure ? ymd(year - 2, mr.int(3, 11), mr.int(1, 28)) : addDays(from, -mr.int(20, 60));
+    docs.push({ type: 'contrato_de_arrendamiento', property: 'Inmueble vendido', use: mr.pick(LEASE_TEXT.premises), rent_minor: BigInt(mr.int(400, 2_000)) * 100n, ended_on: endedOn });
     mutations.push('ended_lease_shown');
   }
   const metrics = ['vat_exempt_operations_base', 'vat_output_total', ...(pure ? ['vat_input_deductible'] : [])];
   const observation: Record<string, unknown> = {
     company: { ...companyBlock(profile), activity: 'arrendamiento de inmuebles' },
-    policy: [`Liquidación del ${quarter}T ${year} (del ${from} al ${to}). Las rentas indicadas son las devengadas en el trimestre, sin IVA.`, ...(pure ? ['Las facturas recibidas del trimestre corresponden a los inmuebles arrendados como vivienda; en 2026 la empresa no realiza otras operaciones.'] : [])],
+    policy: [`Liquidación del ${quarter}T ${year} (del ${from} al ${to}). Las rentas indicadas son las devengadas en el trimestre, sin IVA.`, ...(pure ? [`Las facturas recibidas del trimestre corresponden a los inmuebles arrendados como vivienda. En ${year - 1} y ${year} la empresa solo ha arrendado viviendas y no realiza otras operaciones${imp.distractors ? `; el inmueble vendido dejó de arrendarse y se vendió en ${year - 2}` : ''}.`] : [])],
     documents: numberDocs(mr, docs),
   };
   const prompt = [
@@ -240,8 +251,11 @@ function buildParticipation(rng: Rng, territory: SimTerritory, difficulty: numbe
   const dividends: DividendIn[] = [];
   const docs: Array<Record<string, unknown>> = [];
   const n = mr.int(3, 5);
+  let newSub: { at: number; incorporated_on: string } | undefined;
   for (let k = 0; k < n; k++) {
-    const shape = k === 0 ? 'plain' : mr.pick(['plain', 'small', 'recent_kept', 'recent_sold', 'foreign', 'new_sub'] as const);
+    const drawn = k === 0 ? 'plain' : mr.pick(['plain', 'small', 'recent_kept', 'recent_sold', 'foreign', 'new_sub'] as const);
+    // Audit W7-02: at most one new subsidiary (an earlier one would be a 5 % holding before the later one's incorporation).
+    const shape = drawn === 'new_sub' && newSub !== undefined ? 'plain' : drawn;
     const amount = eur(mr, 2_000, 120_000);
     const payable = ymd(year, mr.int(3, 11), mr.int(1, 28));
     const months = shape === 'recent_kept' || shape === 'recent_sold' ? mr.int(2, 10) : mr.int(14, 120);
@@ -251,6 +265,8 @@ function buildParticipation(rng: Rng, territory: SimTerritory, difficulty: numbe
     if (shape === 'new_sub') d.months_held = 24; // incorporated by 2024, dividend payable from March 2026: held over a year
     dividends.push(d);
     const acquired = addDays(payable, -Math.round(d.months_held * 30.44));
+    const incorporatedOn = shape === 'new_sub' ? ymd(incorporated, mr.int(1, 12), 1) : undefined;
+    if (incorporatedOn !== undefined) newSub = { at: k, incorporated_on: incorporatedOn };
     docs.push({
       type: 'cobro_de_dividendo',
       subsidiary: `Participada ${k + 1}`,
@@ -258,9 +274,23 @@ function buildParticipation(rng: Rng, territory: SimTerritory, difficulty: numbe
       payable_on: payable,
       gross_amount_minor: amount,
       holding: imp.missing && k === 0 ? unreadableMark(mr) : `${pct(holding)} % del capital`,
-      held_since: shape === 'new_sub' ? `constitución por la propia sociedad el ${ymd(incorporated, mr.int(1, 12), 1)}, con el 100 % desde entonces` : acquired,
+      held_since: incorporatedOn !== undefined ? `constitución por la propia sociedad el ${incorporatedOn}, con el 100 % desde entonces` : acquired,
       ...(shape === 'recent_sold' ? { situation: `participación vendida íntegramente el ${addDays(payable, mr.int(20, 60))}` } : shape === 'recent_kept' ? { situation: 'la participación se mantiene a la fecha de formular las cuentas, más de un año después de su adquisición' } : {}),
       ...(imp.missing && k === 0 ? { note: imperfectionNote(mr, 'unreadable', { ref: 'el porcentaje de participación en la participada 1' }) } : {}),
+    });
+  }
+  // Audit W7-02: the policy says the company held no 5 % stake before incorporating its subsidiary, so every other
+  // holding is acquired after that date (still over a year before its dividend: the payable date is in March or later
+  // of 2026 and the incorporation in 2024 at the latest).
+  if (newSub !== undefined) {
+    const inc = newSub.incorporated_on;
+    dividends.forEach((d, k) => {
+      if (k === newSub!.at) return;
+      const payable = String(docs[k]!.payable_on);
+      if (addDays(payable, -Math.round(d.months_held * 30.44)) > inc) return;
+      const gapDays = Math.round((Date.parse(`${payable}T00:00:00Z`) - Date.parse(`${inc}T00:00:00Z`)) / 86_400_000);
+      d.months_held = Math.floor(gapDays / 30.44) - 1;
+      docs[k]!.held_since = addDays(payable, -Math.round(d.months_held * 30.44));
     });
   }
   if (imp.missing) mutations.push('holding_unreadable');
@@ -288,7 +318,7 @@ function buildParticipation(rng: Rng, territory: SimTerritory, difficulty: numbe
     `Calcula el ajuste negativo por exención de dividendos del Impuesto sobre Sociedades de ${profile.name} en ${year} y el importe de los dividendos que queda en la base imponible.`,
     answerContract(['cit_dividend_exemption', 'cit_dividends_in_taxable_base'], ` Usa period = ${year}.`),
   ].join(' ');
-  return { observation, hidden: { year, prior_turnover: prior, dividends, holding_unknown: imp.missing }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...contradictionOf(contradiction) };
+  return { observation, hidden: { year, prior_turnover: prior, dividends, holding_unknown: imp.missing, ...(newSub !== undefined ? { new_subsidiary_incorporated_on: newSub.incorporated_on, held_since: docs.map((x) => (typeof x.held_since === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.held_since) ? x.held_since : null)) } : {}) }, prompt, as_of: `${year + 1}-06-15T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations, ...contradictionOf(contradiction) };
 }
 
 /**
@@ -363,21 +393,24 @@ function buildRelated(rng: Rng, territory: SimTerritory, difficulty: number): Fa
   const mutations: string[] = [];
   const holding = imp.edge && mr.chance(1, 2) ? 2500 : mr.chance(2, 3) ? mr.int(2600, 9000) : mr.int(500, 2490);
   if (holding === 2500) mutations.push('holding_exactly_25');
-  const direction = mr.pick(['sale_to_partner', 'purchase_from_partner'] as const);
+  // Audit W7-01: only sales to the partner below market value. A purchase above market value would correct the asset's
+  // tax value and its later amortisation, not the year's income. The draw is kept so the rest of the stream is unchanged.
+  mr.pick([0, 1]);
+  const direction = 'sale_to_partner' as const;
   const market = eur(mr, 20_000, 600_000);
   const gap = (market * BigInt(mr.int(8, 40))) / 100n;
-  const agreed = direction === 'sale_to_partner' ? market - gap : market + gap;
+  const agreed = market - gap;
   const partner = `${mr.pick(NAMES)} ${mr.pick(SURNAMES)} ${mr.pick(SURNAMES)}`;
   const asset = mr.pick(['una furgoneta usada', 'un local de la sociedad', 'maquinaria de segunda mano', 'una licencia de software', 'un terreno']);
   const docs: Array<Record<string, unknown>> = [
     { type: 'libro_registro_de_socios', partner, holding: `${pct(holding)} % del capital`, other_relation: 'ninguna (no es consejero ni administrador ni pariente de ellos)' },
-    { type: direction === 'sale_to_partner' ? 'factura_de_venta' : 'factura_de_compra', counterparty: partner, concept: `${direction === 'sale_to_partner' ? 'Venta al socio de' : 'Compra al socio de'} ${asset}`, date: ymd(year, mr.int(2, 11), mr.int(1, 28)), agreed_price_minor: agreed },
+    { type: 'factura_de_venta', counterparty: partner, concept: `Venta al socio de ${asset}`, date: ymd(year, mr.int(2, 11), mr.int(1, 28)), agreed_price_minor: agreed },
     { type: 'tasación_independiente', concept: asset, market_value_minor: imp.missing ? unreadableMark(mr) : market, method: 'precio libre comparable', ...(imp.missing ? { note: imperfectionNote(mr, 'unreadable', { ref: 'la tasación' }) } : {}) },
   ];
   if (imp.missing) mutations.push('market_value_unreadable');
   let contradiction: Contradiction<RelatedPartyInput> | undefined;
   if (imp.contradictory && holding >= 2500) {
-    const altMarket = direction === 'sale_to_partner' ? agreed + (market - agreed) / 2n : agreed - (agreed - market) / 2n;
+    const altMarket = agreed + (market - agreed) / 2n;
     docs.push({ type: 'tasación_independiente', concept: asset, market_value_minor: altMarket, note: imperfectionNote(mr, 'contradictory_copy', { ref: 'la tasación' }) });
     contradiction = { ref: 'the market value appraisal', alternative: (h) => ({ ...h, market: altMarket }) };
     mutations.push('contradictory_appraisals');
@@ -552,7 +585,8 @@ function buildIgicSpecial(rng: Rng, territory: SimTerritory, difficulty: number)
     const prior = band === 0 ? eur(mr, 8_000, 29_999) : band === 1 ? 3_000_000n : band === 2 ? eur(mr, 30_001, 49_999) : eur(mr, 50_000, 140_000);
     if (band === 1) mutations.push('volume_exactly_30000');
     if (band === 2) mutations.push('volume_between_30000_and_50000');
-    const services = Array.from({ length: mr.int(2, 5) }, () => eur(mr, 300, 6_000));
+    // Audit W7-05: at most 5 × 5.900,99 € in the quarter, below the 30.000 € the policy states for the year so far.
+    const services = Array.from({ length: mr.int(2, 5) }, () => eur(mr, 300, 5_900));
     docs.push({ type: 'certificado_de_volumen_de_operaciones', year: year - 1, total_volume_without_igic_minor: imp.missing ? unreadableMark(mr) : prior, ...(imp.missing ? { note: imperfectionNote(mr, 'unreadable', { ref: `el volumen de operaciones de ${year - 1}` }) } : {}) });
     docs.push({ type: 'honorarios_del_trimestre', period: `${from} – ${to}`, lines: services.map((b) => ({ concept: mr.pick(['Proyecto de instalación eléctrica', 'Informe técnico de ingeniería', 'Consultoría de organización', 'Dirección de obra de una reforma', 'Estudio de eficiencia energética']), client: 'empresa establecida en Canarias', base_minor: b })) });
     if (imp.missing) mutations.push('prior_volume_unreadable');
@@ -571,7 +605,10 @@ function buildIgicSpecial(rng: Rng, territory: SimTerritory, difficulty: number)
   }
   const observation: Record<string, unknown> = {
     [individual ? 'taxpayer' : 'company']: seller,
-    policy: [`Trimestre ${quarter}T ${year} (del ${from} al ${to}). Todas las operaciones se realizan en Canarias; no hay otras actividades.`],
+    policy: [
+      `Trimestre ${quarter}T ${year} (del ${from} al ${to}). Todas las operaciones se realizan en Canarias; no hay otras actividades.`,
+      ...(individual ? [`Su volumen de operaciones de ${year}, incluido este trimestre, no ha superado 30.000 €.`] : []),
+    ],
     documents: numberDocs(mr, docs),
   };
   const prompt = [

@@ -14,6 +14,7 @@ company:
 policy:
   - La empresa tiene derecho a deducir el 100 % del IVA soportado (sin prorrata ni regímenes especiales).
   - Las cuotas repercutidas se imputan al trimestre de la fecha de la factura; las facturas recibidas se deducen en el trimestre de su fecha de factura.
+  - Las facturas recibidas con fecha de un trimestre anterior ya se dedujeron en la autoliquidación de ese trimestre.
   - "Volumen de operaciones del año anterior inferior a 6 M €: liquidación trimestral."
 documents:
   - doc_id: D0001

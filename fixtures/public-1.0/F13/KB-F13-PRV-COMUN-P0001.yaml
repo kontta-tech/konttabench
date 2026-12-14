@@ -12,7 +12,8 @@ company:
   activity: restaurante y catering
   employees: 6
 policy:
-  - "Tipo de descuento antes de impuestos aplicable: 3.37 % anual, capitalización anual por años completos; cada valor actual se redondea al céntimo."
+  - "Tipo de descuento antes de impuestos aplicable: 3.37 % anual, capitalización anual por años completos; cada valor actual se redondea al céntimo. El tipo de descuento no ha variado desde el cierre de 2025."
+  - El gasto financiero de cada provisión ya reconocida al 31 de diciembre de 2025 es la diferencia entre su valor actual redondeado al 31 de diciembre de 2026 y su valor actual redondeado al 31 de diciembre de 2025; las reconocidas en 2026 no generan gasto financiero en el ejercicio.
 documents:
   - type: informe_de_abogados
     matter: Reclamación laboral

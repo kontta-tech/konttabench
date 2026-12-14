@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/bank_reconciliation
-    version: 15
+    version: 16
   seed: "16057201663688865268"
   seed_origin: public:v1.0:bank_reconciliation:ES-BI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F14/KB-F14-REC-BI-P0001.yaml
-fixture_sha256: 2891eae1ff49e42af352462c3a47dd28b79e5081e89929fa574f7cdbe0bf5909
+fixture_sha256: 1e878a01ee0d017e66b7dfee68df48989e3baa18651366965f3b8c0eab9b062d
 user_prompt: "Concilia el extracto bancario de marzo de 2026 de Brezo Ediciones Sintética SL con las partidas abiertas de clientes y proveedores. Da el saldo bancario al cierre del mes, el importe pendiente de cobro y de pago tras aplicar los movimientos, el total de comisiones bancarias y el total de entradas y de salidas que no corresponden a ninguna partida abierta. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: bank_closing_balance, receivables_open_after_reconciliation, payables_open_after_reconciliation, bank_fees_total, unmatched_inflows_total, unmatched_outflows_total. Usa period = 2026-03. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

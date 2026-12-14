@@ -15,6 +15,7 @@ company:
 policy:
   - Tributa al tipo general del art. 29.1 LIS; la plantilla media no ha variado; no hay reducciones pendientes de años anteriores.
   - La empresa dotará la reserva de capitalización y mantendrá el incremento de fondos propios tres años.
+  - Los importes se redondean al céntimo por defecto, sin superar el porcentaje ni el límite legal; esta regla prevalece sobre la regla general de redondeo.
 own_funds:
   at_2025_12_31:
     capital_minor: 7728700

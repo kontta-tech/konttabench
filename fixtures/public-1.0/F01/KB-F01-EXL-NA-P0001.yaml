@@ -16,9 +16,9 @@ policy:
 documents:
   - type: contrato_de_arrendamiento
     property: Inmueble vendido
-    use: Local comercial arrendado a una tienda
-    rent_minor: 168500
-    ended_on: 2025-11-02
+    use: Nave arrendada para almacén de una empresa
+    rent_minor: 183700
+    ended_on: 2025-11-15
     doc_id: doc_1
   - type: contrato_de_arrendamiento
     property: Inmueble 3
@@ -38,7 +38,7 @@ documents:
     property: Inmueble 1
     use: Oficina arrendada a una asesoría técnica
     rent_of_quarter_minor: 399300
-    note: "Aviso: versión alternativa de el contrato del inmueble 1; no se sabe cuál es la buena (registro automático)."
+    note: "Aviso: versión alternativa del contrato del inmueble 1; no se sabe cuál es la buena (registro automático)."
     doc_id: doc_5
   - type: contrato_de_arrendamiento
     property: Inmueble 2
@@ -47,11 +47,11 @@ documents:
     doc_id: doc_6
   - type: contrato_de_arrendamiento
     property: Inmueble 1
-    use: Piso vacío alquilado como vivienda habitual de una familia
+    use: Piso vacío alquilado a una persona física como vivienda habitual de su familia
     rent_of_quarter_minor: 399300
     doc_id: doc_7
   - type: contrato_de_arrendamiento
     property: Inmueble 5
-    use: Piso vacío alquilado como vivienda habitual de una familia
+    use: Piso vacío alquilado a una persona física como vivienda habitual de su familia
     rent_of_quarter_minor: 483300
     doc_id: doc_8

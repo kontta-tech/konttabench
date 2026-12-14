@@ -5,32 +5,45 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2027-04-10T10:00:00Z
 taxpayer:
-  name: Iker Herrera Dorronsoro (persona física sintética)
-  tax_id: 31864235N
+  name: Aitana Ceberio Bidasoa (persona física sintética)
+  tax_id: 81094146X
   kind: persona física
-  activity: fontanería
+  activity: reparación de bicicletas
   territory: ES-COMUN
   method: estimación directa simplificada
 policy:
-  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados con factura.
+  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).
+  - Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.
 documents:
+  - type: gasto
+    number: G-2026-001
+    date: 2026-09-06
+    concept: Reparaciones
+    amount_minor: 3807468
+    doc_id: doc_1
+  - type: amortizaciones
+    method: tabla de amortizaciones simplificada
+    amount_minor: 554608
+    doc_id: doc_2
+  - type: gasto
+    number: G-2026-003
+    date: 2026-08-28
+    concept: Compras de material
+    amount_minor: 543924
+    doc_id: doc_3
+  - type: gasto
+    number: G-2026-002
+    date: 2026-02-20
+    concept: Alquiler del local
+    amount_minor: 4351392
+    doc_id: doc_4
   - type: ingresos
     concept: Ingresos íntegros de la actividad
     amount_minor: 27196202
-    doc_id: doc_1
-  - type: gasto
-    concept: Suministros
-    amount_minor: 2900928
-    doc_id: doc_2
-  - type: amortizaciones
-    method: tabla de amortizaciones simplificada
-    amount_minor: 739019
-    doc_id: doc_3
-  - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 2900928
-    doc_id: doc_4
-  - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 2900928
     doc_id: doc_5
+  - type: gasto
+    number: G-2026-004
+    date: 2026-10-18
+    concept: Sanción por presentación fuera de plazo
+    amount_minor: 58277
+    doc_id: doc_6

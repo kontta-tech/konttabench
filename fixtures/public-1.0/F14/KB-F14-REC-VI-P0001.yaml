@@ -15,22 +15,22 @@ policy:
   - Cada movimiento del extracto tiene un identificador único (movement_id); un mismo identificador repetido en la exportación es el mismo movimiento.
   - Las comisiones bancarias se contabilizan en 626. Los movimientos que no corresponden a ninguna partida abierta quedan pendientes de aclarar (no se imputan a clientes ni proveedores).
 open_receivables:
-  - invoice: F2026-0006
-    date: 2026-08-08
-    counterparty: Arenal Ediciones Sintética SL
-    pending_minor: 977780
-  - invoice: F2026-0005
-    date: 2026-08-10
-    counterparty: Ondarra Digital Sintética SL
-    pending_minor: 620290
   - invoice: F2026-0007
-    date: 2026-08-11
+    date: 2026-08-02
     counterparty: Arenal Ediciones Sintética SL
-    pending_minor: 220671
+    pending_minor: 857834
+  - invoice: F2026-0006
+    date: 2026-08-14
+    counterparty: Brezo Gestión Sintética SL
+    pending_minor: 646678
   - invoice: F2026-0008
-    date: 2026-08-12
-    counterparty: Mendiko Gestión Sintética SL
-    pending_minor: 738203
+    date: 2026-08-19
+    counterparty: Atlántida Distribuciones Sintética SL
+    pending_minor: 1030823
+  - invoice: F2026-0005
+    date: 2026-08-23
+    counterparty: Tamarán Proyectos Sintética SA
+    pending_minor: 299846
 open_payables: []
 bank_statement:
   account: Cuenta corriente principal
@@ -38,34 +38,34 @@ bank_statement:
   to: 2026-08-31
   opening_balance_minor: 16958600
   movements:
+    - movement_id: MOV-08001
+      date: 2026-08-06
+      concept: TRANSF. DE ARENAL EDICIONES SINTÉTICA SL REF F2026-0070
+      amount_minor: 857834
     - movement_id: MOV-08007
       date: 2026-08-09
       concept: CARGO TARJETA COMPRA SIN FACTURA REGISTRADA
       amount_minor: -16486
     - movement_id: MOV-08002
-      date: 2026-08-13
-      concept: TRANSF. DE ONDARRA DIGITAL SINTÉTICA SL REF F2026-0050
-      amount_minor: 620290
-    - movement_id: MOV-08001
-      date: 2026-08-14
-      concept: TRANSF. DE ARENAL EDICIONES SINTÉTICA SL REF F2026-0006
-      amount_minor: 977780
+      date: 2026-08-17
+      concept: TRANSF. DE BREZO GESTIÓN SINTÉTICA SL REF F2026-0006
+      amount_minor: 646678
     - movement_id: MOV-08003
-      date: 2026-08-14
-      concept: TRANSF. DE ARENAL EDICIONES SINTÉTICA SL REF F2026-0007
-      amount_minor: 220671
-    - movement_id: MOV-08004
-      date: 2026-08-15
-      concept: TRANSF. DE MENDIKO GESTIÓN SINTÉTICA SL REF F2026-0008
-      amount_minor: 738203
-    - movement_id: MOV-08004
-      date: 2026-08-15
-      concept: TRANSF. DE MENDIKO GESTIÓN SINTÉTICA SL REF F2026-0008
-      amount_minor: 738203
+      date: 2026-08-25
+      concept: TRANSF. DE ATLÁNTIDA DISTRIBUCIONES SINTÉTICA SL REF F2026-0008
+      amount_minor: 1030823
     - movement_id: MOV-08006
       date: 2026-08-27
       concept: TRANSFERENCIA RECIBIDA DEVOLUCION FIANZA ALQUILER ANTIGUO
       amount_minor: 34503
+    - movement_id: MOV-08006
+      date: 2026-08-27
+      concept: TRANSFERENCIA RECIBIDA DEVOLUCION FIANZA ALQUILER ANTIGUO
+      amount_minor: 34503
+    - movement_id: MOV-08004
+      date: 2026-08-29
+      concept: TRANSF. DE TAMARÁN PROYECTOS SINTÉTICA SA REF F2026-0005
+      amount_minor: 299846
     - movement_id: MOV-08005
       date: 2026-08-31
       concept: COMISION MANTENIMIENTO CUENTA

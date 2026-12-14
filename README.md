@@ -36,34 +36,34 @@ the common territory, Álava, Bizkaia, Gipuzkoa, Navarra and the Canary Islands.
 - **Errors in euros.** Results report pass^5, euros at risk, silent errors, critical errors by type, abstention,
   efficiency and robustness, including prompt injection inside documents.
 - **Documents as they arrive.** Each case is served as text, PDF, an image or a spreadsheet, with the same expected
-  answer. In the public set: 100 text, 80 PDF, 78 image and 42 spreadsheet cases.
+  answer. In the public set: 107 text, 87 PDF, 76 image and 30 spreadsheet cases.
 - **Hidden majority.** 300 public cases live in this repository. Three quarters of each edition are hidden, drawn at
   evaluation time from a public randomness beacon and a committed salt.
 
 ## Quick start
 
 You need Node.js 22.18 or later, or Docker, or Python 3 with either of the two. The commands below were checked
-against the published 1.1.0 packages.
+against the published 1.2.0 packages.
 
 <details open>
 <summary><b>npm</b>: regenerate, check and run the public set</summary>
 
 ```bash
 # regenerate the 300 public cases from their published seeds
-npx konttabench@1.1.0 generate --split public --out public-set/
+npx konttabench@1.2.0 generate --split public --out public-set/
 
 # check every case, expected answer and weight against the sealed manifest (SHA-256)
-npx konttabench@1.1.0 validate --manifest public-set/manifests/v1.0/public.json
+npx konttabench@1.2.0 validate --manifest public-set/manifests/v1.0/public.json
 
 # run a model through OpenRouter: five attempts per case, a hard spending cap, your own key and inference
-npx konttabench@1.1.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
+npx konttabench@1.2.0 run --manifest public-set/manifests/v1.0/public.json --base-dir public-set \
   --model openrouter/<provider/model> --key-file .env --repeat 5 --budget-eur 20 --allow-unregistered --out results/
 
 # summarise the run, by territory (or task_family, level, format, track, slice)
-npx konttabench@1.1.0 report --run results/<run_id>.jsonl --format md --by territory
+npx konttabench@1.2.0 report --run results/<run_id>.jsonl --format md --by territory
 ```
 
-`npx konttabench@1.1.0 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
+`npx konttabench@1.2.0 --help` lists every command, including `score` (grade your own outputs from stdin), `rank`,
 `compare`, `gate`, `tools` (the tool schemas of the agent environment, plain or as MCP), `modalities`, `export`
 (the rendered PDF, image and spreadsheet files of each case) and `modality-gap` (the same cases as text against their
 rendered form).
@@ -73,7 +73,7 @@ rendered form).
 <summary><b>pip</b>: the same CLI from Python</summary>
 
 ```bash
-pip install konttabench==1.1.0
+pip install konttabench==1.2.0
 konttabench --backend npx generate --split public --out public-set/
 konttabench --backend npx validate --manifest public-set/manifests/v1.0/public.json
 ```
@@ -87,8 +87,8 @@ image built as below. See [`python/README.md`](python/README.md).
 <summary><b>Docker</b>: build the image from this repository</summary>
 
 ```bash
-docker build -f docker/Dockerfile -t konttabench:1.1.0 .
-docker run --rm -v "$PWD:/work" -w /work konttabench:1.1.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
+docker build -f docker/Dockerfile -t konttabench:1.2.0 .
+docker run --rm -v "$PWD:/work" -w /work konttabench:1.2.0 validate --manifest /opt/konttabench/manifests/v1.0/public.json
 ```
 
 Images are not published to a registry. The image holds only public material; the hidden splits are never in it.
@@ -223,7 +223,7 @@ a rank.
 
 A cell is scored only where its rules were read and verified in the official text (or, where marked, in official
 guidance from the tax administration). Where the text could not be verified, the cell is excluded and the reason is
-recorded. At generator `konttabench-sim@15`, 284 generator-territory cells are built, 27 are not applicable and 1 is
+recorded. At generator `konttabench-sim@16`, 284 generator-territory cells are built, 27 are not applicable and 1 is
 excluded (the 347 return in the Canary Islands). The legal articles behind every cell and the reason for every exclusion are on
 [konttabench.org/methodology](https://konttabench.org/methodology#coverage) and in [`coverage.json`](coverage.json).
 

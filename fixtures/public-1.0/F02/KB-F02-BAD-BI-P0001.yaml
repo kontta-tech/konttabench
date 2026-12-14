@@ -14,6 +14,7 @@ company:
 policy:
   - "Volumen de operaciones del año anterior: 1750080.00 € (no supera 6.010.121,04 €)."
   - La empresa aplica el plazo de un año desde el devengo.
+  - La empresa no aplica el otro plazo a ningún crédito.
   - Ningún deudor está en concurso. Ninguna factura se ha rectificado todavía.
 unpaid_invoices:
   - invoice_date: 2025-04-15
@@ -95,5 +96,5 @@ unpaid_invoices:
     collected_minor: 0
     recorded_in_books: true
     claim: Requerimiento notarial de pago
-    guarantee: Cubierto por seguro de crédito
+    guarantee: Cubierto en su totalidad (100 % del crédito) por seguro de crédito
     doc_id: doc_9

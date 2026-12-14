@@ -13,6 +13,7 @@ company:
   employees: 10
 policy:
   - Retención de IRPF para 2026 por el procedimiento general; la empresa paga todas las retribuciones del año.
+  - La cotización del trabajador no se obtiene aplicando un tipo a la retribución bruta; su importe es el que figura en la previsión de cotizaciones y se deduce íntegro (art. 83.2 del Reglamento del IRPF).
   - El tipo de retención se redondea a dos decimales (la tercera cifra decimal se redondea al más próximo, la mitad hacia arriba) antes de aplicarlo a cada paga.
 documents:
   - type: ficha_del_trabajador

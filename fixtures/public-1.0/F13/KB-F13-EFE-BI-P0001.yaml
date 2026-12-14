@@ -25,7 +25,7 @@ documents:
     interest_paid_minor: 356408
     interest_received_minor: 6364
     corporate_tax_paid_minor: ¿?
-    note: "Atención: OCR sin resultado en los importes de el pago del Impuesto sobre Sociedades (sin más información)."
+    note: "Atención: OCR sin resultado en los importes del pago del Impuesto sobre Sociedades (sin más información)."
     doc_id: ARCH-02
   - type: otros_movimientos_de_tesorería
     purchase_of_machinery_minor: 2069458

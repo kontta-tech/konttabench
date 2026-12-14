@@ -31,7 +31,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/env_vat_inspection
-    version: 15
+    version: 16
   seed: "4576239447625116418"
   seed_origin: public:v1.0:env_vat_inspection:ES-BI:1
 licence: CC-BY-4.0

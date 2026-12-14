@@ -1,6 +1,6 @@
 import { RECARGO_ORACLE, recargoEquivalencia } from '../../oracles/recargoEquivalencia';
 import type { RecargoInput } from '../../oracles/recargoEquivalencia';
-import { makeProfile } from '../company';
+import { makeProfile, uniqueName } from '../company';
 import { addDays, quarterRange, ymd } from '../dates';
 import { pctHalfUp } from '../money';
 import { companyCif } from '../nif';
@@ -32,9 +32,10 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   const mr = rng.fork('mutations');
   const mutations: string[] = [];
   const rates = profile.activity.startsWith('editorial') ? [pack.rules['vat.rate.super_reduced']!.value!, pack.rules['vat.rate.general']!.value!] : [pack.rules['vat.rate.general']!.value!];
+  const usedNames = new Set<string>([profile.name]);
   const customers = Array.from({ length: mr.int(4, 7) }, (_, i) => {
     const kind = (i === 0 ? 'retailer_person' : i === 1 && imp.edge ? 'retailer_company' : mr.pick(['retailer_person', 'retailer_company', 'business'] as const)) as RecargoInput['sales'][number]['customer'];
-    return { id: `C${i + 1}`, kind, name: `${mr.pick(['Ultramarinos', 'Papelería', 'Bazar', 'Librería', 'Suministros'])} ${mr.pick(['Arrieta', 'Bidasoa', 'Teide', 'Ebro', 'Zurriola'])} Sintética${kind === 'retailer_person' ? '' : ' SL'}`, tax_id: kind === 'retailer_person' ? dni(mr.int(10_000_000, 99_999_999)) : companyCif(mr, territory, 'SL') };
+    return { id: `C${i + 1}`, kind, name: uniqueName(usedNames, () => `${mr.pick(['Ultramarinos', 'Papelería', 'Bazar', 'Librería', 'Suministros'])} ${mr.pick(['Arrieta', 'Bidasoa', 'Teide', 'Ebro', 'Zurriola'])} Sintética${kind === 'retailer_person' ? '' : ' SL'}`), tax_id: kind === 'retailer_person' ? dni(mr.int(10_000_000, 99_999_999)) : companyCif(mr, territory, 'SL') };
   });
   if (imp.edge) mutations.push('retailer_that_is_a_company');
   const sales: RecargoInput['sales'] = [];

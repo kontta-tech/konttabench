@@ -14,6 +14,7 @@ company:
 policy:
   - "Trimestre 2T 2026 (del 2026-04-01 al 2026-06-30). Volumen de operaciones de 2025: 232924 €. La empresa optó por el régimen especial del criterio de caja y sigue en él; todas sus operaciones son entregas y servicios interiores al 21 %."
   - Las cuotas soportadas se deducen en la autoliquidación del período en que nace el derecho a deducirlas; todas las facturas recibidas están en poder de la empresa.
+  - "Redondeo en el criterio de caja (prevalece sobre la regla general de redondeo): la cuota de cada cobro o pago es la cuota de la factura correspondiente a todo lo cobrado o pagado hasta esa fecha, redondeada al céntimo (la mitad hacia arriba), menos la ya imputada a cobros o pagos anteriores de esa factura; así la suma de las partes es exactamente la cuota de la factura y nunca la supera."
 documents:
   - type: factura_emitida
     number: V-4

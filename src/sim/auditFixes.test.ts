@@ -92,7 +92,7 @@ describe('audit fixes', () => {
       if (g.generator === 'oss_electronic_services' && g.case.tax_period?.endsWith('Q1')) {
         const docs = f.documents as Array<Record<string, unknown>>;
         const ytd = docs.find((d) => d.type === 'ventas_intracomunitarias_a_consumidores' && d.year === 2026)!;
-        const lines = (docs.find((d) => d.type === 'resumen_de_ventas')!.lines as Array<{ customer: string; base_minor: number }>).filter((l) => !l.customer.includes('España'));
+        const lines = (docs.find((d) => d.type === 'resumen_de_ventas')!.lines as Array<{ customer: string; base_minor: number }>).filter((l) => !l.customer.includes('Península o Baleares'));
         expect(BigInt(String(ytd.total_without_vat_minor))).toBe(lines.reduce((s, l) => s + BigInt(l.base_minor), 0n));
       }
       if (g.generator === 'payroll_withholding') expect(g.fixtureText, g.case_id).not.toContain('ni en especie');

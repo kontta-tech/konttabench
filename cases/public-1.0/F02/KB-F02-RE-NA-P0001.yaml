@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/recargo_equivalencia
-    version: 15
+    version: 16
   seed: "16342980349691103285"
   seed_origin: public:v1.0:recargo_equivalencia:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-RE-NA-P0001.yaml
-fixture_sha256: 6b1bbefe23725b8719886d8c02ddaeb0f2e1b56746ad18d57f76038ea9c4ae06
+fixture_sha256: 446a57f6d30914cd0fb51c36e9137c715504570102c2a0d6496299b7ff9f5273
 user_prompt: "Calcula el IVA repercutido y el recargo de equivalencia que Lizar Servicios Sintética SL debe facturar por las entregas del trimestre 4 de 2026. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_output_total, recargo_equivalencia_total. Usa period = 2026-Q4. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

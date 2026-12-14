@@ -340,9 +340,9 @@ documents:
     due_date: 2026-01-05
 payroll_summaries:
   - month: diciembre 2025
-    gross_minor: 1072740
-    irpf_withheld_minor: 109419
-    net_minor: 893593
+    gross_minor: 2596382
+    irpf_withheld_minor: 264831
+    net_minor: 2247169
   - month: enero
     gross_minor: 1072740
     irpf_withheld_minor: 109419
@@ -397,7 +397,7 @@ bank_statement:
   movements:
     - date: 2026-01-03
       concept: NOMINAS DICIEMBRE 2025
-      amount_minor: -893593
+      amount_minor: -2247169
     - date: 2026-01-03
       concept: TRANSF. YERAY UGARTE ETXEBERRIA (PERSONA FÍSICA SINTÉTICA) FRA 017-2026/009
       amount_minor: -265200

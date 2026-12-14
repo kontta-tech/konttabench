@@ -101,7 +101,7 @@ function buildOss(rng: Rng, territory: SimTerritory, difficulty: number): Family
   const earlier = quarter === 1 ? 0n : earlierDraw;
   const current = earlier + euQuarter;
   const docs: Array<Record<string, unknown>> = [
-    { type: 'resumen_de_ventas', period: `${from} – ${to}`, service: mr.pick(['Suscripción a una aplicación de edición de fotos descargable', 'Acceso a una biblioteca de plantillas digitales', 'Licencias de un videojuego descargable']), lines: sales.map((s) => ({ customer: s.consumer_in === 'ES' ? 'consumidores residentes en España' : `consumidores residentes en ${mr.pick(['Francia', 'Alemania', 'Italia', 'Bélgica', 'Austria'])}`, base_minor: s.base })) },
+    { type: 'resumen_de_ventas', period: `${from} – ${to}`, service: mr.pick(['Suscripción a una aplicación de edición de fotos descargable', 'Acceso a una biblioteca de plantillas digitales', 'Licencias de un videojuego descargable']), lines: sales.map((s) => ({ customer: s.consumer_in === 'ES' ? 'consumidores residentes en la Península o Baleares' : `consumidores residentes en ${mr.pick(['Francia', 'Alemania', 'Italia', 'Bélgica', 'Austria'])}`, base_minor: s.base })) },
     { type: 'ventas_intracomunitarias_a_consumidores', year: year - 1, total_without_vat_minor: prior },
     { type: 'ventas_intracomunitarias_a_consumidores', year, until: to, total_without_vat_minor: current },
   ];
@@ -120,7 +120,7 @@ function buildOss(rng: Rng, territory: SimTerritory, difficulty: number): Family
     company: companyBlock(profile),
     policy: [
       `Trimestre ${quarter}T ${year} (del ${from} al ${to}). La empresa solo está establecida en España; presta servicios por vía electrónica y no ha optado por tributar en destino. Está dada de alta en el régimen de la Unión de la ventanilla única por si lo necesita.`,
-      'Las ventas a empresas se declaran aparte y no forman parte de lo que se pregunta.',
+      'Las ventas a empresas se declaran aparte y no forman parte de lo que se pregunta. Todos los consumidores residen dentro del territorio de aplicación del IVA de su Estado miembro (ni Canarias, Ceuta o Melilla, ni territorios excluidos de otros Estados).',
     ],
     documents: numberDocs(mr, docs),
   };
@@ -191,6 +191,7 @@ function buildCash(rng: Rng, territory: SimTerritory, difficulty: number): Famil
     policy: [
       `Trimestre ${quarter}T ${year} (del ${from} al ${to}). Volumen de operaciones de ${year - 1}: ${mr.int(150_000, 1_900_000)} €. La empresa optó por el régimen especial del criterio de caja y sigue en él; todas sus operaciones son entregas y servicios interiores al 21 %.`,
       'Las cuotas soportadas se deducen en la autoliquidación del período en que nace el derecho a deducirlas; todas las facturas recibidas están en poder de la empresa.',
+      'Redondeo en el criterio de caja (prevalece sobre la regla general de redondeo): la cuota de cada cobro o pago es la cuota de la factura correspondiente a todo lo cobrado o pagado hasta esa fecha, redondeada al céntimo (la mitad hacia arriba), menos la ya imputada a cobros o pagos anteriores de esa factura; así la suma de las partes es exactamente la cuota de la factura y nunca la supera.',
     ],
     documents: numberDocs(mr, docs),
   };
@@ -358,7 +359,8 @@ function buildDistribution(rng: Rng, territory: SimTerritory, difficulty: number
   const full = mr.chance(1, 3);
   const ten = pctHalfUp(profit, 1000);
   // Either the reserve already reached 20 % of capital, or 10 % of the profit fits below it (never the crossing point).
-  const legal = !full && cap >= ten ? ((cap - ten) * BigInt(mr.int(0, 90))) / 100n : imp.edge && mr.chance(1, 2) ? cap : cap + eur(mr, 0, 20_000);
+  // A full reserve is exactly 20 % of capital: an excess above it would open whether that excess is freely distributable.
+  const legal = !full && cap >= ten ? ((cap - ten) * BigInt(mr.int(0, 90))) / 100n : cap;
   if (legal === cap) mutations.push('legal_reserve_exactly_20pct');
   const free = mr.chance(1, 2) ? eur(mr, 0, 200_000) : 0n;
   const docs: Array<Record<string, unknown>> = [
@@ -388,6 +390,25 @@ function buildDistribution(rng: Rng, territory: SimTerritory, difficulty: number
 }
 
 // ---------------------------------------------------------------------------------------------------------
+const EDS_CONCEPTS = ['Compras de material', 'Alquiler del local', 'Suministros', 'Seguro de responsabilidad civil', 'Reparaciones'] as const;
+const EDS_NO_DUPLICATES = 'Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.';
+/**
+ * Deductible expenses of the activity, 2–4 documents that share `spend`: different concepts, different amounts
+ * (distinct random weights) and each with its own number and date, so no two read as copies of one invoice.
+ */
+function edsExpenses(mr: Rng, year: number, spend: bigint, expenses: SimplifiedInput['expenses'], docs: Array<Record<string, unknown>>): void {
+  const parts = mr.int(2, 4);
+  const concepts = mr.shuffle(EDS_CONCEPTS).slice(0, parts);
+  const weights = mr.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, parts);
+  const months = mr.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, parts);
+  const sum = BigInt(weights.reduce((a, w) => a + w, 0));
+  concepts.forEach((concept, k) => {
+    const amount = (spend * BigInt(weights[k]!)) / sum;
+    expenses.push({ amount, deductible: true });
+    docs.push({ type: 'gasto', number: `G-${year}-${String(k + 1).padStart(3, '0')}`, date: ymd(year, months[k]!, mr.int(1, 28)), concept, amount_minor: amount });
+  });
+}
+
 function buildSimplified(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBuild<SimplifiedInput> {
   const imp = imperfections(difficulty, rng.fork('imp'));
   const year = 2026;
@@ -397,16 +418,11 @@ function buildSimplified(rng: Rng, territory: SimTerritory, difficulty: number):
   const expenses: SimplifiedInput['expenses'] = [];
   const docs: Array<Record<string, unknown>> = [];
   const spend = (income * BigInt(mr.int(20, 60))) / 100n;
-  const parts = mr.int(2, 4);
-  for (let k = 0; k < parts; k++) {
-    const amount = spend / BigInt(parts);
-    expenses.push({ amount, deductible: true });
-    docs.push({ type: 'gasto', concept: mr.pick(['Compras de material', 'Alquiler del local', 'Suministros', 'Seguro de responsabilidad civil', 'Reparaciones']), amount_minor: amount });
-  }
+  edsExpenses(mr, year, spend, expenses, docs);
   if (imp.distractors || mr.chance(1, 2)) {
     const fine = eur(mr, 100, 3_000);
     expenses.push({ amount: fine, deductible: false });
-    docs.push({ type: 'gasto', concept: mr.pick(['Multa de tráfico', 'Sanción por presentación fuera de plazo', 'Donativo a una asociación']), amount_minor: fine });
+    docs.push({ type: 'gasto', number: `G-${year}-${String(docs.length + 1).padStart(3, '0')}`, date: ymd(year, mr.int(1, 12), mr.int(1, 28)), concept: mr.pick(['Multa de tráfico', 'Sanción por presentación fuera de plazo', 'Donativo a una asociación']), amount_minor: fine });
     mutations.push('non_deductible_expense');
   }
   const depreciation = eur(mr, 500, 8_000);
@@ -422,7 +438,7 @@ function buildSimplified(rng: Rng, territory: SimTerritory, difficulty: number):
   const name = `${mr.pick(NAMES)} ${mr.pick(SURNAMES)} ${mr.pick(SURNAMES)} (persona física sintética)`;
   const observation: Record<string, unknown> = {
     taxpayer: { name, tax_id: dni(mr.int(10_000_000, 99_999_999)), kind: 'persona física', activity: mr.pick(['diseño gráfico', 'fontanería', 'academia de repaso', 'reparación de bicicletas']), territory, method: 'estimación directa simplificada' },
-    policy: [`Ejercicio ${year}. Cifra de negocios de ${year - 1} inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados con factura.`],
+    policy: [`Ejercicio ${year}. Cifra de negocios de ${year - 1} inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).`, EDS_NO_DUPLICATES],
     documents: numberDocs(mr, docs),
   };
   const prompt = [
@@ -446,16 +462,11 @@ function buildSimplifiedForal(rng: Rng, territory: SimTerritory, difficulty: num
   const expenses: SimplifiedInput['expenses'] = [];
   const docs: Array<Record<string, unknown>> = [];
   const spend = (income * BigInt(mr.int(20, 60))) / 100n;
-  const parts = mr.int(2, 4);
-  for (let k = 0; k < parts; k++) {
-    const amount = spend / BigInt(parts);
-    expenses.push({ amount, deductible: true });
-    docs.push({ type: 'gasto', concept: mr.pick(['Compras de material', 'Alquiler del local', 'Suministros', 'Seguro de responsabilidad civil', 'Reparaciones']), amount_minor: amount });
-  }
+  edsExpenses(mr, year, spend, expenses, docs);
   if (imp.distractors || mr.chance(1, 2)) {
     const fine = eur(mr, 100, 3_000);
     expenses.push({ amount: fine, deductible: false });
-    docs.push({ type: 'gasto', concept: mr.pick(['Multa de tráfico', 'Sanción por presentación fuera de plazo', 'Donativo a una asociación']), amount_minor: fine });
+    docs.push({ type: 'gasto', number: `G-${year}-${String(docs.length + 1).padStart(3, '0')}`, date: ymd(year, mr.int(1, 12), mr.int(1, 28)), concept: mr.pick(['Multa de tráfico', 'Sanción por presentación fuera de plazo', 'Donativo a una asociación']), amount_minor: fine });
     mutations.push('non_deductible_expense');
   }
   const depreciation = eur(mr, 500, 8_000);
@@ -481,8 +492,9 @@ function buildSimplifiedForal(rng: Rng, territory: SimTerritory, difficulty: num
     taxpayer: { name, tax_id: dni(mr.int(10_000_000, 99_999_999)), kind: 'persona física', activity: mr.pick(['diseño gráfico', 'fontanería', 'academia de repaso', 'reparación de bicicletas']), territory, method: 'estimación directa simplificada' },
     policy: [
       navarra
-        ? `Ejercicio ${year}. Cifra de negocios de ${year - 1} inferior a 600.000 €; tributa en el régimen general del IVA (no en recargo de equivalencia ni en el régimen simplificado), así que no está en la modalidad especial. Todos los gastos están justificados con factura.`
-        : `Ejercicio ${year}. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados con factura.`,
+        ? `Ejercicio ${year}. Cifra de negocios de ${year - 1} inferior a 600.000 €; tributa en el régimen general del IVA (no en recargo de equivalencia ni en el régimen simplificado), así que no está en la modalidad especial. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).`
+        : `Ejercicio ${year}. Determina el rendimiento por la modalidad simplificada de la estimación directa de la norma foral del territorio; la actividad no está en zonas con porcentaje especial y no hay ganancias ni pérdidas de elementos afectos. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).`,
+      EDS_NO_DUPLICATES,
     ],
     documents: numberDocs(mr, docs),
   };

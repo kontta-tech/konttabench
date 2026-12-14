@@ -25,7 +25,8 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     mutations.push('salaries_paid_next_month');
   }
   const nextMonth = payroll[0]!.paid_date.slice(5, 7) !== '01';
-  const dec25: PayrollMonth = { ...payroll[0]!, month: 0, paid_date: nextMonth ? payroll[0]!.paid_date.replace(/^2026-02/, '2026-01') : '2025-12-31' };
+  // Audit CC-6: the December 2025 summary takes every figure from one December payroll (not January's).
+  const dec25: PayrollMonth = { ...payroll[11]!, month: 0, paid_date: nextMonth ? payroll[0]!.paid_date.replace(/^2026-02/, '2026-01') : '2025-12-31', ss_paid_date: '2026-01-31' };
   const all = [dec25, ...payroll];
   const invoices = world.invoices.filter((i) => i.withholding !== undefined);
   const asOf = ymd(year + 1, 1, 12);
@@ -67,7 +68,8 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     invoices: invoices.map((i) => ({ id: i.id, kind: i.withholding!.kind, base: i.lines.reduce((s, l) => s + l.base, 0n), rate_bp: i.withholding!.rate_bp, paid_date: i.paid_date, payment_unobservable: i.id === hidden_id })),
   };
   const prompt = [
-    `Prepara el resumen anual de retenciones de ${year} de ${world.profile.name}: para rendimientos del trabajo, actividades profesionales y alquileres, la base (rentas íntegras) y las retenciones que corresponden al año.`,
+    // Audit CC-7: payment year, not accrual year.
+    `Prepara el resumen anual de retenciones de ${year} de ${world.profile.name}: para rendimientos del trabajo, actividades profesionales y alquileres, la base (rentas íntegras satisfechas) y las retenciones practicadas sobre las rentas pagadas en ${year} (la obligación de retener nace con el pago${territory === 'ES-COMUN' || territory === 'ES-CN' ? ', art. 78.1 RIRPF' : ''}; el resumen anual cuadra con las cuatro autoliquidaciones trimestrales).`,
     answerContract(['wht_employment_base', 'wht_employment_amount', 'wht_professional_base', 'wht_professional_amount', 'wht_rent_base', 'wht_rent_amount'], ` Usa period = ${year}.`),
   ].join(' ');
   return { observation, hidden, prompt, as_of: `${asOf}T10:00:00Z`, effective_law_date: `${year}-12-31`, tax_period: String(year), mutations };

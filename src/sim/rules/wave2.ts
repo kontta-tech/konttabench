@@ -96,6 +96,7 @@ export const CIT_WAVE2: Rule[] = [
     verified: `${LIS} Art. 13.1: «Serán deducibles las pérdidas por deterioro de los créditos derivadas de las posibles insolvencias de los deudores, cuando en el momento del devengo del Impuesto concurra alguna de las siguientes circunstancias: a) Que haya transcurrido el plazo de 6 meses desde el vencimiento de la obligación. b) Que el deudor esté declarado en situación de concurso. c) … alzamiento de bienes. d) … reclamadas judicialmente …». «No serán deducibles»: 1.º credits of «entidades de derecho público» (save dispute), 2.º «personas o entidades vinculadas, salvo que estén en situación de concurso y se haya producido la apertura de la fase de liquidación», 3.º «estimaciones globales del riesgo de insolvencias».`,
     basis: 'official_text',
     reasoning: 'Art. 13.1 lists the circumstances that make the impairment deductible at the accrual of the tax and the credits that are never deductible.',
+    note: 'The special regime for small companies (art. 104) provides a global insolvency allowance as an option; its text was not read here. Every case of this family states that the company has not opted for it, so the global estimate stays non-deductible under art. 13.1 3.º.',
   }),
   r({
     id: 'cit.free_depreciation.small_value',

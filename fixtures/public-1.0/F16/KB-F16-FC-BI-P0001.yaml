@@ -66,7 +66,7 @@ payables_aging:
     due_date: 2026-12-25
     amount_minor: 1499786
   - ref: P012-311
-    supplier: Garoé Distribuciones Sintética SL
+    supplier: Brezo Industrial Sintética SL
     due_date: 2026-09-24
     amount_minor: 610366
   - ref: P008-312

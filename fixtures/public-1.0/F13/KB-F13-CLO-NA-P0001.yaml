@@ -195,7 +195,7 @@ documents:
     concept: Prima de seguro multirriesgo (12 meses)
     paid_on: 2026-07-03
     amount_minor: 376558
-    note: "Nota interna: importación repetida de el pago de Prima de seguro multirriesgo (12 meses)."
+    note: "Nota interna: importación repetida del pago de Prima de seguro multirriesgo (12 meses)."
     doc_id: DOC-002
   - type: factura_pagada_por_anticipado
     concept: Campaña de publicidad (3 meses)

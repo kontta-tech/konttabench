@@ -76,7 +76,7 @@ function fill(template: string, vars: Readonly<Record<string, string>>): string 
 
 /** One note for an imperfection, composed from opener × core × closer with the case's own details. */
 export function imperfectionNote(rng: Rng, kind: ImperfectionKind, vars: Readonly<Record<string, string>>): string {
-  const core = fill(rng.pick(CORES[kind]), vars);
+  const core = fill(rng.pick(CORES[kind]), vars).replace(/\b([Dd])e el\b/g, '$1el').replace(/\b([Aa]) el\b/g, '$1l');
   const opener = rng.pick(OPENERS);
   const text = opener === '' ? core.charAt(0).toUpperCase() + core.slice(1) : `${opener}${core}`;
   return `${text}${rng.pick(CLOSERS)}`;

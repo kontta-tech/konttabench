@@ -28,18 +28,18 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/related_party_valuation
-    version: 15
+    version: 16
   seed: "292608701128302464"
   seed_origin: public:v1.0:related_party_valuation:ES-COMUN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F05/KB-F05-RPV-COMUN-P0001.yaml
-fixture_sha256: cc05d44e8f56c39edf4bbe0089dd45071d56b5e7cc9f97167d4041a0b11171e4
+fixture_sha256: ed4e1e9c6be09ee7e2e38cc12d47e78080a756b9aaf0ad939f7e39f898a244a1
 user_prompt: "Determina si la operación de Itsaso Ediciones Sintética SA con Pablo Garmendia Cabrera es una operación vinculada y calcula el ajuste en la base imponible del Impuesto sobre Sociedades de 2026 y la parte de la diferencia que se trata como retribución de fondos propios (0 si no hay vinculación). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: cit_related_party_adjustment, cit_related_party_deemed_dividend. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: relatedParty
-  version: 2
+  version: 3
 scorers:
   - id: money_exact
     version: 1

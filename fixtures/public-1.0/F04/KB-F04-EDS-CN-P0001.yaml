@@ -5,32 +5,39 @@ canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 currency: EUR
 as_of: 2027-04-10T10:00:00Z
 taxpayer:
-  name: Mateo Dorronsoro Bidasoa (persona física sintética)
-  tax_id: 85238809G
+  name: Mateo Garmendia Fajardo (persona física sintética)
+  tax_id: 91822943C
   kind: persona física
-  activity: fontanería
+  activity: diseño gráfico
   territory: ES-CN
   method: estimación directa simplificada
 policy:
-  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados con factura.
+  - Ejercicio 2026. Cifra de negocios de 2025 inferior a 600.000 €, sin renuncia a la modalidad simplificada; no aplica la reducción del artículo 26.1 del Reglamento. Todos los gastos están justificados documentalmente (con factura o, en las sanciones, con el documento de la sanción).
+  - Cada documento de gasto corresponde a un gasto distinto; no hay duplicados.
 documents:
+  - type: amortizaciones
+    method: tabla de amortizaciones simplificada
+    amount_minor: 129762
+    doc_id: ARCH-01
+  - type: gasto
+    number: G-2026-001
+    date: 2026-12-13
+    concept: Seguro de responsabilidad civil
+    amount_minor: 1495363
+    doc_id: ARCH-02
+  - type: gasto
+    number: G-2026-003
+    date: 2026-09-13
+    concept: Suministros
+    amount_minor: 2990726
+    doc_id: ARCH-03
+  - type: gasto
+    number: G-2026-002
+    date: 2026-05-24
+    concept: Alquiler del local
+    amount_minor: 3588872
+    doc_id: ARCH-04
   - type: ingresos
     concept: Ingresos íntegros de la actividad
     amount_minor: 14419575
-    doc_id: DOC-001
-  - type: gasto
-    concept: Reparaciones
-    amount_minor: 2691654
-    doc_id: DOC-002
-  - type: gasto
-    concept: Alquiler del local
-    amount_minor: 2691654
-    doc_id: DOC-003
-  - type: amortizaciones
-    method: tabla de amortizaciones simplificada
-    amount_minor: 581205
-    doc_id: DOC-004
-  - type: gasto
-    concept: Seguro de responsabilidad civil
-    amount_minor: 2691654
-    doc_id: DOC-005
+    doc_id: ARCH-05

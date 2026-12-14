@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_accrual
-    version: 15
+    version: 16
   seed: "6296215650677559401"
   seed_origin: public:v1.0:vat_accrual:ES-VI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F01/KB-F01-ACR-VI-P0001.yaml
-fixture_sha256: 8d97166ad9e77639fc4af32782cf420d0bc1ff63d8b90f8cf9a61d3f94ba49dc
+fixture_sha256: 609a9083bb72b345f0f76297360f9e5d34e5411a70394ff1d3d2571088317c31
 user_prompt: "Determina qué operaciones de Atlántida Digital Sintética SL devengan IVA en el 3T 2026 según las reglas de devengo de la ley (no según la fecha de factura) y calcula su base y su IVA repercutido. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_accrued_base_quarter, vat_output_total. Usa period = 2026-Q3. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

@@ -24,11 +24,11 @@ documents:
     concept: Venta con descuento comercial
     agreed_price_minor: 2295891
     doc_id: D0002
-  - type: factura_de_compra
+  - type: factura_de_venta
     counterparty: Lucía Afonso Etxeberria
-    concept: Compra al socio de un local de la sociedad
+    concept: Venta al socio de un local de la sociedad
     date: 2026-10-07
-    agreed_price_minor: 46740111
+    agreed_price_minor: 23545771
     doc_id: D0003
   - type: libro_registro_de_socios
     partner: Lucía Afonso Etxeberria

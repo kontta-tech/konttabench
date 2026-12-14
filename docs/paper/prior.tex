@@ -1,0 +1,26 @@
+% Comparison with prior benchmarks. Written by hand: every cell states what the cited paper (or, where marked, its
+% repository README) reports, read on 2026-12-13; "n.r." means the source we read does not report it. Keep the
+% journal edition in mind: it reads this macro with its LaTeX-subset reader.
+\newcommand{\kbPriorTable}{%
+\begin{table}[tbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Benchmark & Domain and jurisdiction & Answers written by & Inputs & Agent tools & Held-out answers & Grading & Money error; ambiguity or abstention \\
+\midrule
+FinQA \citep{chen2021finqa} & Numerical questions on S\&P 500 earnings reports & Finance professionals & Text, tables & No & Yes, private test set (README) & Program execution accuracy & No; n.r. \\
+TAT-QA \citep{zhu2021tatqa} & Questions on financial reports; country n.r. & Finance students & Text, tables & No & No; test answers released (README) & Exact match, numeracy F1 & No; n.r. \\
+ConvFinQA \citep{chen2022convfinqa} & Conversations built from FinQA & Finance experts & Text, tables & No & Yes, test answers withheld (README) & Program execution accuracy & No; n.r. \\
+FinanceBench \citep{islam2023financebench} & Questions on filings of 40 US listed companies & Finance analysts & Public filings & No & 150 of 10{,}231 cases released & Human labels & No; failures to answer counted \\
+Finance Agent \citep{vals2025financeagent} & Research tasks on US SEC filings & Finance experts, peer reviewed & Web and EDGAR via tools & Yes, 4 & Yes, 337 private & LLM judge with rubrics & No; n.r. \\
+LegalBench \citep{guha2023legalbench} & Legal reasoning, mostly US law & Legal professionals and existing datasets & Text & No & n.r. & Exact match; some by hand & No; only questions with an objective answer \\
+TaxCalcBench \citep{columntax2025taxcalcbench} & US federal personal income tax, tax year 2024 & Experts, verified by a tax engine & Structured data & No & No & Exact per line (lenient variant: within 5 dollars) & Dollar tolerance only; n.r. \\
+TaxPraBen \citep{taxpraben2026} & Chinese tax practice & Manual, model-assisted & Text & No & n.r. & Exact match, BERTScore, BARTScore & No; n.r. \\
+SteuerEx \citep{steuerex2026} & German university tax examinations & n.r. (expert-validated questions) & n.r. & n.r. & No, released openly & Statement-level partial credit & No; n.r. \\
+APEX-Accounting \citep{benchek2026apexaccounting} & US GAAP bookkeeping in ten simulated companies & Accounting experts, with rubrics & Accounting system, spreadsheets, PDFs & Yes, 91 & Yes, 160 private & LLM judge against rubrics & No; clarification tasks removed \\
+\midrule
+KonttaBench (this work) & Accounting and tax, six Spanish territories & Oracle from a simulator and cited law; checked by reference solvers & Text, PDF, image, spreadsheet & Yes, 8 (L5--L7) & Yes, drawn from a beacon round & Deterministic, to the cent & Money at risk in euros; separate ambiguity metric, abstention scored \\
+\bottomrule
+\end{tabularx}
+\caption{KonttaBench and prior benchmarks for finance, accounting, law and tax. Each cell states what the cited paper reports (or its repository README, where marked), read on 13 December 2026; n.r.: not reported in what we read. ``Agent tools'' counts the tools a candidate may call; ``Money error'' asks whether errors are reported in currency units.}
+\label{tab:prior}
+\end{table}}

@@ -28,14 +28,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/self_employed_simplified
-    version: 15
+    version: 16
   seed: "3508181861102355125"
   seed_origin: public:v1.0:self_employed_simplified:ES-CN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F04/KB-F04-EDS-CN-P0001.yaml
-fixture_sha256: 947cbfc6b272350b00c51888e0317e3854280ee5ed1bc11da2ed6236cc4a3eff
-user_prompt: "Calcula el importe de provisiones y gastos de difícil justificación y el rendimiento neto de la actividad de Mateo Dorronsoro Bidasoa (persona física sintética) en 2026. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: irpf_hard_to_justify_expenses, irpf_activity_net_income. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
+fixture_sha256: 50501f4bea75c68809109be8092ed8e0fced74bc2ca15d8677fb5981ecf46bf7
+user_prompt: "Calcula el importe de provisiones y gastos de difícil justificación y el rendimiento neto de la actividad de Mateo Garmendia Fajardo (persona física sintética) en 2026. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: irpf_hard_to_justify_expenses, irpf_activity_net_income. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: selfEmployedSimplified

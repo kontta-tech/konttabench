@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/payroll_withholding
-    version: 15
+    version: 16
   seed: "2191049589586402351"
   seed_origin: public:v1.0:payroll_withholding:ES-SS:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F06/KB-F06-PWT-SS-P0001.yaml
-fixture_sha256: dbe17efde8e6391e60823243f6178a3d7deba62bd37c31ec9c41a4ae147e3062
+fixture_sha256: f7386853e2877726f3d0cc748f302725e6b1a0a10a7e28044e0a48c636fbb4f5
 user_prompt: "Calcula la retención de IRPF de cada paga ordinaria de 2026 de Jonay Arrieta Garmendia, trabajador de Itsaso Gestión Sintética SL. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: payroll_withholding_per_payment. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

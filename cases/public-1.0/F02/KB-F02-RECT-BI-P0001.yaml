@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_rectification
-    version: 15
+    version: 16
   seed: "5982692213449586359"
   seed_origin: public:v1.0:vat_rectification:ES-BI:1
 licence: CC-BY-4.0

@@ -28,14 +28,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/withholding_annual
-    version: 15
+    version: 16
   seed: "2513165782454186322"
   seed_origin: public:v1.0:withholding_annual:ES-VI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F06/KB-F06-WHA-VI-P0001.yaml
-fixture_sha256: 8ba9e01a3a8eefe1c4fa10b19ac427c75a8d6f813c8b03fc4402d6f34d60d7a5
-user_prompt: "Prepara el resumen anual de retenciones de 2026 de Atlántida Ediciones Sintética SL: para rendimientos del trabajo, actividades profesionales y alquileres, la base (rentas íntegras) y las retenciones que corresponden al año. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: wht_employment_base, wht_employment_amount, wht_professional_base, wht_professional_amount, wht_rent_base, wht_rent_amount. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
+fixture_sha256: ff3897030c0f70c56d1e0f5be8ae2d24ea54f0d8e53277eeb8a484d6869f3e04
+user_prompt: "Prepara el resumen anual de retenciones de 2026 de Atlántida Ediciones Sintética SL: para rendimientos del trabajo, actividades profesionales y alquileres, la base (rentas íntegras satisfechas) y las retenciones practicadas sobre las rentas pagadas en 2026 (la obligación de retener nace con el pago; el resumen anual cuadra con las cuatro autoliquidaciones trimestrales). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: wht_employment_base, wht_employment_amount, wht_professional_base, wht_professional_amount, wht_rent_base, wht_rent_amount. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: withholdingAnnual

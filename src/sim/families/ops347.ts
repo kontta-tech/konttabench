@@ -1,6 +1,6 @@
 import { OPS347_ORACLE, ops347 } from '../../oracles/ops347';
 import type { Ops347Input } from '../../oracles/ops347';
-import { domesticRate, generateCompanyYear } from '../company';
+import { domesticRate, generateCompanyYear, uniqueName } from '../company';
 import { ymd } from '../dates';
 import { pctHalfUp } from '../money';
 import { companyCif, typoCif } from '../nif';
@@ -32,8 +32,11 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
   const parties: Party[] = [...world.parties];
   const invoices: Invoice[] = world.invoices.filter((i) => i.withholding === undefined && i.lines.every((l) => l.tax_key === 'domestic'));
   let seq = 9000;
+  // Every counterparty name is unique in the world (the company, its parties and the probes added here).
+  const usedNames = new Set<string>([world.profile.name, ...parties.map((p) => p.name)]);
   const newParty = (role: Party['role']): Party => {
-    const p: Party = { id: `X${parties.length + 1}`, name: `${mr.pick(['Lizar', 'Sabina', 'Haritz', 'Vega'])} ${mr.pick(['Suministros', 'Consultores', 'Reparaciones'])} Sintética SL`, tax_id: companyCif(mr, territory, 'SL'), country: 'ES', residence: 'ES', role };
+    const name = uniqueName(usedNames, () => `${mr.pick(['Lizar', 'Sabina', 'Haritz', 'Vega', 'Garoé', 'Brezo'])} ${mr.pick(['Suministros', 'Consultores', 'Reparaciones', 'Montajes'])} Sintética SL`);
+    const p: Party = { id: `X${parties.length + 1}`, name, tax_id: companyCif(mr, territory, 'SL'), country: 'ES', residence: 'ES', role };
     parties.push(p);
     return p;
   };

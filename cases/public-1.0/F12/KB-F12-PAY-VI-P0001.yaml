@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/payroll_accrual
-    version: 15
+    version: 16
   seed: "4565508939245211743"
   seed_origin: public:v1.0:payroll_accrual:ES-VI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F12/KB-F12-PAY-VI-P0001.yaml
-fixture_sha256: 5f286db4b36d25641d30927b97d532a2d05c05db285ee2b6ef0c062478296ffb
+fixture_sha256: 73d0bca1177868b3faaa0baa9d5ed78f7651e096b4e6b6681f5613551f64ad41
 user_prompt: "Contabiliza la nómina de abril de 2026 de Itsaso Proyectos Sintética SL y da el gasto del mes en 640 y 642 y los saldos acreedores a 2026-04-30 de 465 (remuneraciones pendientes de pago), 476 (Organismos de la Seguridad Social, acreedores) y 4751 (solo la parte de retenciones de nómina). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: payroll_expense_640, payroll_expense_642, balance_465, balance_476, balance_4751_payroll. Usa period = 2026-04. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

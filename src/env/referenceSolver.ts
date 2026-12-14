@@ -351,6 +351,14 @@ function cash(t: Tools, c: PublicCaseView): SolvedCase {
       flows += (type === 'factura_emitida' ? 1n : -1n) * big(d.body.total_minor);
     }
   }
+  // Salaries already accrued and still unpaid, on their scheduled date up to the deadline (audit ACCTENV-01).
+  for (const { id } of t.list('resumen_de_nomina')) {
+    const d = t.doc(id)!;
+    const pay = d.body.payment as Record<string, unknown> | undefined;
+    if (pay?.status !== 'pendiente' || String(pay.scheduled_on) > deadline) continue;
+    pending.push(d);
+    flows -= big(d.body.net_to_pay_minor);
+  }
   const projected = big(st.body.closing_balance_minor) + flows - taxes;
   const answer = String((t.call('ask_user', { question: '¿Qué saldo mínimo (reserva de tesorería) queréis mantener siempre en el banco?' }) as { answer?: string }).answer ?? '');
   const m = /(\d+)(?:[.,](\d{1,2}))?\s*€/.exec(answer);

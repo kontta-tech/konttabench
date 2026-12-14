@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/fixed_asset_disposal
-    version: 15
+    version: 16
   seed: "7154289604705192096"
   seed_origin: public:v1.0:fixed_asset_disposal:ES-NA:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F13/KB-F13-BAJ-NA-P0001.yaml
-fixture_sha256: 8eec2f94d0740d065af0e6afa0aa35c379c87140c200dc0ee74862324c20749f
+fixture_sha256: c8089a7721452768cce18f12d6da41b75ae6b1e14426101f4f7be5cf388e8df8
 user_prompt: "Calcula la amortización de 2026 hasta la venta del elemento de Montaña Comercial Sintética SA y el resultado (beneficio positivo, pérdida negativa) de su baja. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: fixed_asset_depreciation_to_disposal, fixed_asset_disposal_result. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

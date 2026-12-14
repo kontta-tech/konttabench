@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/igic_quarter
-    version: 15
+    version: 16
   seed: "11785552548059483958"
   seed_origin: public:v1.0:igic_quarter:ES-CN:2
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F10/KB-F10-IGIC-CN-P0002.yaml
-fixture_sha256: 96ed2ef6201713da71a08f14cae54ff0ba5a485dd0c65506480513a3a53ea27d
+fixture_sha256: 8c11f3c1afee189c726cd4277a833e577cd92a4053ac43308952ec62fc9d0d7f
 user_prompt: "Prepara la autoliquidación trimestral del IGIC (modelo 420) del primer trimestre de 2026 de Belar Servicios Sintética SL a partir de los documentos. Calcula la cuota devengada total (incluidas las autoliquidadas por inversión del sujeto pasivo o adquisiciones intracomunitarias), la cuota deducible total y el resultado (devengada − deducible). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: igic_output_total, igic_input_deductible, igic_result. Usa period = 2026-Q1. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

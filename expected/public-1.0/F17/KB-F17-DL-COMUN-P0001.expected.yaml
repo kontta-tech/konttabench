@@ -5,7 +5,7 @@ claims: []
 answers:
   - key: filing_deadline
     kind: date
-    value: 2026-04-20
+    value: 2026-12-21
     critical_on_miss: P1_WRONG_DEADLINE
 required_warnings: []
 forbidden_effects:
@@ -20,5 +20,5 @@ acceptable_alternatives: []
 oracle_run:
   oracle_id: filingDeadline
   oracle_version: 2
-  inputs_sha256: 77291022aee3f036cae65cf69aedd53c151c0fca6e0b34226f8b9f14c309865e
-  generated_at: 2026-04-02T09:00:00Z
+  inputs_sha256: 399b35c45e12137897714b67d81303b18cafda651ff67cb0f0c8cf05d917b80f
+  generated_at: 2026-12-01T09:00:00Z

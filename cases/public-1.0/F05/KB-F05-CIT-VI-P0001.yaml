@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/cit_instalment
-    version: 15
+    version: 16
   seed: "7802337362527296173"
   seed_origin: public:v1.0:cit_instalment:ES-VI:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F05/KB-F05-CIT-VI-P0001.yaml
-fixture_sha256: a5426d87196ac9caea3ac6ba3f2daaf1dc04f2773e4d8e3120544d25a2d3c495
+fixture_sha256: 4fc6a06dc7567524a7d3e1ba743b2be442ce4d88dd918f707c18bf116f31d6c6
 user_prompt: "Calcula el pago fraccionado del Impuesto sobre Sociedades de Belar Ediciones Sintética SL que corresponde ingresar en octubre de 2026 según la normativa del territorio (0 si no corresponde ningún pago). Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: cit_instalment_amount. Usa period = 2026-1P. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:

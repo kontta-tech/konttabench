@@ -286,9 +286,9 @@ documents:
     due_date: 2026-05-05
 payroll_summaries:
   - month: diciembre 2025
-    gross_minor: 1800860
-    irpf_withheld_minor: 204037
-    net_minor: 1479767
+    gross_minor: 2199692
+    irpf_withheld_minor: 249225
+    net_minor: 1807487
   - month: enero
     gross_minor: 1800860
     irpf_withheld_minor: 204037
@@ -346,7 +346,7 @@ bank_statement:
       amount_minor: -173400
     - date: 2026-01-02
       concept: NOMINAS DICIEMBRE 2025
-      amount_minor: -1479767
+      amount_minor: -1807487
     - date: 2026-02-02
       concept: NOMINAS ENERO
       amount_minor: -1479767

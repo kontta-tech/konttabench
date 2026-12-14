@@ -150,7 +150,7 @@ sales_register:
     total_minor: 439260
   - number: F2026-9001
     date: 2026-06-26
-    counterparty: Vega Consultores Sintética SL
+    counterparty: Sabina Montajes Sintética SL
     tax_id: B08812794
     base_minor: 248352
     vat_minor: 52154
@@ -333,7 +333,7 @@ purchases_register:
     total_minor: 178688
   - number: X10-9002
     date: 2026-04-08
-    counterparty: Sabina Reparaciones Sintética SL
+    counterparty: Sabina Consultores Sintética SL
     tax_id: B08130213
     base_minor: 186085
     vat_minor: 39078
@@ -375,7 +375,7 @@ purchases_register:
     total_minor: 68614
   - number: X10-9003
     date: 2026-08-01
-    counterparty: Sabina Reparaciones Sintética SL
+    counterparty: Sabina Consultores Sintética SL
     tax_id: B08130213
     base_minor: 62268
     vat_minor: 13076

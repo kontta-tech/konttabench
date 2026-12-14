@@ -37,10 +37,11 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
       payments: 'mensuales, al final de cada mes, desde el mes de la firma',
       purchase_option_minor: option,
       purchase_option_note: mr.pick(['Opción de compra por el valor residual; la empresa la ejercerá', 'La dirección ha decidido ejercer la opción de compra al final', 'Opción de compra por un importe muy inferior al valor esperado del bien']),
-      implicit_monthly_rate: `${(bp / 100).toFixed(2)} % mensual (tipo de interés implícito del contrato)`,
+      // Audit ACCTENV-04: with the fair value unreadable no rate is stated either (the implicit rate would give it back).
+      implicit_monthly_rate: imp.missing ? 'no consta en el contrato' : `${(bp / 100).toFixed(2)} % mensual (tipo de interés implícito del contrato)`,
       ...(imp.missing ? { note: imperfectionNote(mr, 'unreadable', { ref: 'el valor razonable del bien en el contrato' }) } : {}),
     },
-    { type: 'contrato_alquiler', asset: 'Nave auxiliar (alquiler sin opción de compra, renovable mes a mes)', from: ymd(year, op.first_month, 1), to: ymd(year, Math.min(12, op.last_month), 28), monthly_rent_minor: op.monthly_rent },
+    { type: 'contrato_alquiler', asset: 'Nave auxiliar (alquiler sin opción de compra; finalizado, no renovado)', from: ymd(year, op.first_month, 1), to: ymd(year, Math.min(12, op.last_month), 28), monthly_rent_minor: op.monthly_rent },
   ];
   if (imp.missing) mutations.push('fair_value_unreadable');
   if (imp.distractors) {
@@ -52,7 +53,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
     policy: [
       'Plan General de Contabilidad. Los intereses de cada cuota se calculan sobre el pasivo pendiente al tipo mensual implícito y se redondean al céntimo; la cuota mensual cubre intereses y principal, y la última incluye la opción de compra.',
       `Cierre a 31 de diciembre de ${year}.`,
-      'En el alquiler renovable mes a mes se devenga la renta mensual completa de cada mes de contrato iniciado (sin prorrateo por días).',
+      'En el alquiler de la nave auxiliar se devenga la renta mensual completa de cada mes de contrato iniciado (sin prorrateo por días).',
     ],
     documents: numberDocs(mr, docs),
   };

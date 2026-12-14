@@ -6,7 +6,7 @@ import type { RulePack } from './rules/types';
 import type { Asset, CompanyProfile, CompanyYear, Invoice, InvoiceLine, Loan, LoanInstalment, Party, PartyRole, PayrollMonth, Prepayment, SimTerritory, TaxKey } from './types';
 
 /** Generator version: bump whenever any draw or rule changes (every instance changes with it). */
-export const SIM_GENERATOR = { id: 'konttabench-sim', version: 15 } as const;
+export const SIM_GENERATOR = { id: 'konttabench-sim', version: 16 } as const;
 
 export interface YearOptions {
   /** Intra-EU customers and suppliers (never in Canarias). */
@@ -53,6 +53,18 @@ function syntheticName(rng: Rng, form: string): string {
   return `${rng.pick(NAME_A)} ${rng.pick(NAME_B)} Sintética ${form}`;
 }
 
+/**
+ * A name not yet in `used` (then added to it): redraws up to 200 times, then numbers the last draw. Every party of a
+ * world has its own name, so two documents with the same counterparty name always refer to the same party.
+ */
+export function uniqueName(used: Set<string>, draw: () => string): string {
+  let name = draw();
+  for (let k = 0; used.has(name) && k < 200; k++) name = draw();
+  for (let n = 2; used.has(name); n++) name = `${name.replace(/ \(\d+\)$/, '')} (${n})`;
+  used.add(name);
+  return name;
+}
+
 const RATE_RULE: Record<'general' | 'reduced' | 'super_reduced', string> = {
   general: 'vat.rate.general',
   reduced: 'vat.rate.reduced',
@@ -96,29 +108,30 @@ function activityRates(profile: CompanyProfile): Array<'general' | 'reduced' | '
   return ACTIVITIES.find((a) => a.name === profile.activity)!.rates;
 }
 
-function party(rng: Rng, id: string, role: PartyRole, territory: SimTerritory, residence: Party['residence'] = 'ES'): Party {
+function party(rng: Rng, id: string, role: PartyRole, territory: SimTerritory, used: Set<string>, residence: Party['residence'] = 'ES'): Party {
   const form = rng.chance(4, 5) ? 'SL' : 'SA';
   if (residence === 'EU') {
     const c = rng.pick(EU);
-    return { id, name: `${rng.pick(NAME_A)} ${rng.pick(NAME_B)} Synthetic ${c}`, tax_id: euVatId(rng, c), country: c, residence, role };
+    return { id, name: uniqueName(used, () => `${rng.pick(NAME_A)} ${rng.pick(NAME_B)} Synthetic ${c}`), tax_id: euVatId(rng, c), country: c, residence, role };
   }
   if (residence === 'NON_EU') {
     const c = rng.pick(NON_EU);
-    return { id, name: `${rng.pick(NAME_A)} Trading Synthetic ${c}`, tax_id: `${c}-${rng.int(1000000, 9999999)}`, country: c, residence, role };
+    return { id, name: uniqueName(used, () => `${rng.pick(NAME_A)} Trading Synthetic ${c}`), tax_id: `${c}-${rng.int(1000000, 9999999)}`, country: c, residence, role };
   }
   // IRPF withholding on professional fees and on rent (LIRPF 101.5 and 101.8, RIRPF 75) is generated only for
   // income of IRPF taxpayers: professionals and landlords who invoice with withholding are natural persons.
   if (role === 'professional' || role === 'landlord') {
-    return { id, name: `${rng.pick(FIRST)} ${rng.pick(SURNAME)} ${rng.pick(SURNAME)} (persona física sintética)`, tax_id: personalNif(rng), country: 'ES', residence, role };
+    return { id, name: uniqueName(used, () => `${rng.pick(FIRST)} ${rng.pick(SURNAME)} ${rng.pick(SURNAME)} (persona física sintética)`), tax_id: personalNif(rng), country: 'ES', residence, role };
   }
-  return { id, name: syntheticName(rng, form), tax_id: companyCif(rng, territory, form), country: 'ES', residence, role };
+  return { id, name: uniqueName(used, () => syntheticName(rng, form)), tax_id: companyCif(rng, territory, form), country: 'ES', residence, role };
 }
 
 export function makeParties(rng: Rng, profile: CompanyProfile, o: YearOptions, pack: RulePack): Party[] {
   const t = profile.territory;
   const out: Party[] = [];
+  const used = new Set<string>([profile.name]);
   let n = 0;
-  const add = (role: PartyRole, res: Party['residence'] = 'ES') => out.push(party(rng, `P${String(++n).padStart(3, '0')}`, role, t, res));
+  const add = (role: PartyRole, res: Party['residence'] = 'ES') => out.push(party(rng, `P${String(++n).padStart(3, '0')}`, role, t, used, res));
   const customers = rng.int(5, 10);
   for (let i = 0; i < customers; i++) add('customer');
   const eu = o.euOps === true && t !== 'ES-CN';

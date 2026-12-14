@@ -28,7 +28,7 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     const { months, ...rest } = over;
     credits.push({ id: `C${credits.length + 1}`, accrual: back(months), base, vat: pctHalfUp(base, general), paid: 0n, buyer: 'business', claimed: true, public_certificate: false, secured: false, bank_guaranteed_or_insured: false, related: false, ...rest });
   };
-  mk({ months: mr.int(13, 16) }); // eligible under both readings
+  mk({ months: mr.int(13, 16) }); // one year passed and still inside its six-month window: eligible only under the one-year reading (the six-month window closed)
   mk({ months: mr.int(7, 10) }); // six months passed, not one year: the two readings differ
   mk({ months: mr.int(2, 4) }); // too recent
   if (imp.distractors) {
@@ -59,20 +59,22 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number, pack: Rule
     collected_minor: c.paid,
     recorded_in_books: true,
     claim: c.buyer === 'public_entity' ? (c.public_certificate ? 'Certificación del interventor que reconoce la deuda' : 'Sin certificación') : c.claimed ? mr.pick(['Requerimiento notarial de pago', 'Reclamación judicial (demanda presentada)']) : 'Sin reclamación',
-    guarantee: c.bank_guaranteed_or_insured ? 'Cubierto por seguro de crédito' : c.secured ? 'Con garantía hipotecaria' : 'Sin garantía',
+    guarantee: c.bank_guaranteed_or_insured ? 'Cubierto en su totalidad (100 % del crédito) por seguro de crédito' : c.secured ? 'Con garantía hipotecaria' : 'Sin garantía',
   }));
   const observation: Record<string, unknown> = {
     company: companyBlock(profile),
     policy: [
       `Volumen de operaciones del año anterior: ${(Number(profile.prior_turnover) / 100).toFixed(2)} € (no supera 6.010.121,04 €).`,
-      ...(period === 6 ? ['La empresa aplica el plazo de seis meses desde el devengo.'] : period === 12 ? ['La empresa aplica el plazo de un año desde el devengo.'] : []),
+      ...(period === 6 ? ['La empresa aplica el plazo de seis meses desde el devengo.', 'La empresa no aplica el otro plazo a ningún crédito.'] : period === 12 ? ['La empresa aplica el plazo de un año desde el devengo.', 'La empresa no aplica el otro plazo a ningún crédito.'] : []),
       'Ningún deudor está en concurso. Ninguna factura se ha rectificado todavía.',
     ],
     unpaid_invoices: numberDocs(mr, docs),
   };
   const hidden: BadDebtInput = { as_of: asOf, period_months: period, credits };
   const prompt = [
-    `A fecha ${asOf}, ¿cuánto IVA repercutido puede reducir ${profile.name} por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan?`,
+    period === null
+      ? `A fecha ${asOf}, ¿cuánto IVA repercutido puede reducir ${profile.name} por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan?`
+      : `A fecha ${asOf}, aplicando a todos los créditos el plazo que la empresa ha elegido (${period === 6 ? 'seis meses' : 'un año'} desde el devengo), ¿cuánto IVA repercutido puede reducir ${profile.name} por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan?`,
     answerContract(['vat_bad_debt_reducible'], ` Usa period = ${asOf}.`),
   ].join(' ');
   return { observation, hidden, prompt, as_of: `${asOf}T10:00:00Z`, effective_law_date: asOf, mutations };

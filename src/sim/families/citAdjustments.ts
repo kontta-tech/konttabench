@@ -95,6 +95,14 @@ function build(rng: Rng, territory: SimTerritory, difficulty: number): FamilyBui
     policy: [
       `Ejercicio ${year} (año natural). Sin bases imponibles negativas pendientes, sin reservas de capitalización o nivelación y sin otros ajustes que los que resulten de los documentos.`,
       ...(territory === 'ES-CN' ? ['No aplica la Reserva para Inversiones en Canarias ni la Zona Especial Canaria.'] : []),
+      // Audit CC-5: the small-company global allowance is an option; the case closes it.
+      ...(territory === 'ES-NA'
+        ? ['La empresa no aplica ninguna dotación global por insolvencias de régimen opcional.']
+        : !basque
+          ? ['La empresa no ha optado por la dotación global por insolvencias que la normativa permite a las empresas de reducida dimensión (art. 104 de la Ley 27/2014).']
+          : []),
+      // Audit CC-4: one rounding of the deductible half of hospitality expenses.
+      ...(foral ? ['La parte no deducible de los gastos de restaurantes, hoteles y viajes se calcula como su importe total menos la mitad deducible, redondeada esta al céntimo (la mitad hacia arriba).'] : []),
       ...(territory === 'ES-NA' ? ['Sociedad sujeta a la Ley Foral 26/2016 del Impuesto sobre Sociedades de Navarra; cada obsequio corresponde a un destinatario distinto.'] : []),
       ...(basque ? ['Sociedad sujeta a la norma foral del Impuesto sobre Sociedades del territorio; cada obsequio corresponde a un destinatario distinto. Las cuentas anuales se cierran el 31 de diciembre; no aplica la dotación global del apartado 3 del artículo 22 de la norma foral.'] : []),
       ...(applied === true ? [territory === 'ES-NA' ? 'La empresa aplica la libertad de amortización del art. 18.1.e) de la Ley Foral 26/2016 a los elementos de hasta 1.800 €.' : basque ? 'La empresa aplica la libertad de amortización del art. 21.1.a) de la norma foral a los elementos de hasta 1.500 €.' : 'La empresa aplica la libertad de amortización del art. 12.3.e) LIS a los elementos nuevos de hasta 300 €.'] : applied === false && small.length > 0 ? ['La empresa no aplica la libertad de amortización.'] : []),

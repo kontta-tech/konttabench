@@ -28,7 +28,7 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/closing_accruals
-    version: 15
+    version: 16
   seed: "13773704417496250631"
   seed_origin: public:v1.0:closing_accruals:ES-COMUN:1
 licence: CC-BY-4.0

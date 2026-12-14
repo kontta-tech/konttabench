@@ -27,14 +27,14 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/vat_bad_debt
-    version: 15
+    version: 16
   seed: "4953393030821839452"
   seed_origin: public:v1.0:vat_bad_debt:ES-COMUN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F02/KB-F02-BAD-COMUN-P0001.yaml
-fixture_sha256: 6e7d632b35e92dc59a3f2a4bd5ab5e075fd1e047431550ca5e5e48a6d6064dc7
-user_prompt: "A fecha 2026-12-03, ¿cuánto IVA repercutido puede reducir Itsaso Logística Sintética SL por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan? Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_bad_debt_reducible. Usa period = 2026-12-03. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
+fixture_sha256: c7d54fe29c5b605422e84ea3f2d85bdebbc7142e10e09bea8debfd2130e12229
+user_prompt: "A fecha 2026-12-03, aplicando a todos los créditos el plazo que la empresa ha elegido (seis meses desde el devengo), ¿cuánto IVA repercutido puede reducir Itsaso Logística Sintética SL por créditos incobrables (art. 80 de la Ley del IVA) si hoy emite las facturas rectificativas que procedan? Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: vat_bad_debt_reducible. Usa period = 2026-12-03. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
   id: vatBadDebt

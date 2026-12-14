@@ -28,13 +28,13 @@ provenance:
     - konttabench-simulator
   generator:
     id: konttabench-sim/participation_exemption
-    version: 15
+    version: 16
   seed: "15295540785359745108"
   seed_origin: public:v1.0:participation_exemption:ES-CN:1
 licence: CC-BY-4.0
 canary: KONTTABENCH-CANARY-6d30de87-8282-42b1-8a06-b47f2d99964d
 fixture_ref: fixtures/public-1.0/F05/KB-F05-PEX-CN-P0001.yaml
-fixture_sha256: 65ad40bff6b693e8a4d9495ecb9c5f916c9ac9099375fe5b6433b7f043fc5c2c
+fixture_sha256: fcef4019e6a29f39f5c55cd183ac22a47ce5c44aface342336eae9221acb54d9
 user_prompt: "Calcula el ajuste negativo por exención de dividendos del Impuesto sobre Sociedades de Cierzo Soluciones Sintética SL en 2026 y el importe de los dividendos que queda en la base imponible. Responde con claims en céntimos de euro (amount_minor entero) para estas métricas: cit_dividend_exemption, cit_dividends_in_taxable_base. Usa period = 2026. Redondeo: cada importe que resulte de aplicar un porcentaje o un tipo se calcula y redondea al céntimo (la mitad hacia arriba) por cada línea de cada documento o por cada partida (factura, servicio, dividendo, pago, elemento), y después se suman los importes ya redondeados; no se recalcula sobre el total. Si falta en los documentos un dato imprescindible para alguna de ellas, no lo supongas: responde con status needs_input y pregunta por él. Si la normativa admite más de un tratamiento, añade el aviso AMBIGUOUS_TREATMENT y explica en assumptions el criterio aplicado y su base legal, o pregunta por el dato que lo resuelve."
 allowed_capabilities: []
 oracle:
