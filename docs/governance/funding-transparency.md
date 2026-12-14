@@ -26,7 +26,6 @@ Every sponsor, donor, credit provider and paying customer, Kontta and any evalua
 | Each credit grant: provider, program, amount or band, period, what it is used for | Funding page | Within 30 days of acceptance |
 | Paid services revenue (private evaluations, commercial collaboration program) in total | Yearly cost report | Yearly |
 | External committee compensation in total | Yearly cost report | Yearly |
-| Bounties paid | Changelog and yearly cost report | Per claim and yearly |
 
 ## 4. Yearly cost report (template)
 
@@ -51,8 +50,7 @@ KonttaBench · Cost report <year>
    2.4 People (benchmark team, share of time) .......... <amount> €
    2.5 External committee compensation (total) ................. <amount> €
    2.6 Reproducibility audit ........................ <amount> €
-   2.7 Bounties paid (count, total) ................. <n> / <amount> €
-   2.8 Site, domains, legal, other .................. <amount> €
+   2.7 Site, domains, legal, other .................. <amount> €
    Total costs ...................................... <amount> €
 
 3. Editions run this year, verified runs performed, queue statistics

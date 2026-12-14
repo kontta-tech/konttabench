@@ -63,11 +63,10 @@ export default {
 </ul></div>`,
       },
       {
-        id: 'bounties', title: L('Bounties and other ways to earn', 'Recompensas y otras formas de ganar'),
+        id: 'corrections', title: L('Corrections programme and other ways to earn', 'Programa de correcciones y otras formas de ganar'),
         html: `<dl class="rows">
-<div><dt>${L('Wrong expected answers', 'Respuestas esperadas erróneas')}</dt><dd>${L('100 € per confirmed error in a public task, up to 1,000 € per edition.', '100 € por error confirmado en una tarea pública, hasta 1.000 € por edición.')}</dd></div>
-<div><dt>${L('Accepted tasks', 'Tareas aceptadas')}</dt><dd>${L('Tasks contributed through the open call of an edition and accepted after review are paid at the rate published in that call.', 'Las tareas aportadas en la convocatoria abierta de una edición y aceptadas tras revisión se pagan según la tarifa publicada en esa convocatoria.')}</dd></div>
-<div><dt>${L('Bug reports', 'Informes de errores')}</dt><dd>${L('Confirmed bugs in the harness, the oracles or the grader that could change a result are paid at the published rate.', 'Los errores confirmados en el harness, los oráculos o el corrector que podrían cambiar un resultado se pagan según la tarifa publicada.')}</dd></div>
+<div><dt>${L('Corrections', 'Correcciones')}</dt><dd>${L(`Anyone can challenge an expected answer, a rule or the harness. Each confirmed claim is fixed in a new version of the task, logged publicly with an id and credited by the name the claimant chooses, or anonymously. Edition 1.0 offers no monetary rewards: the edition is still being hardened and may contain errors. If rewards are introduced later, their table will be published before it applies and will not apply to earlier claims. <a href="${href('governance')}#correctness">How to challenge</a>.`, `Cualquiera puede impugnar una respuesta esperada, una regla o el harness. Cada reclamación confirmada se corrige en una versión nueva de la tarea, se registra públicamente con un identificador y se reconoce con el nombre que elija quien la presenta, o de forma anónima. La edición 1.0 no ofrece recompensas económicas: la edición se sigue reforzando y puede contener errores. Si más adelante se introducen recompensas, su tabla se publicará antes de aplicarse y no se aplicará a reclamaciones anteriores. <a href="${href('governance')}#correctness">Cómo impugnar</a>.`)}</dd></div>
+<div><dt>${L('Accepted tasks and bug reports', 'Tareas aceptadas e informes de errores')}</dt><dd>${L('Tasks accepted after review, and confirmed bugs in the harness, the oracles or the grader, are credited in the same way.', 'Las tareas aceptadas tras revisión y los errores confirmados en el harness, los oráculos o el corrector se reconocen de la misma forma.')}</dd></div>
 <div><dt>${L('Jurisdiction partners', 'Socios de jurisdicción')}</dt><dd>${L('May offer private evaluations in their country, with a revenue share.', 'Pueden ofrecer evaluaciones privadas en su país, con reparto de ingresos.')}</dd></div>
 <div><dt>${L('Public set', 'Conjunto público')}</dt><dd>${L('CC BY 4.0: anyone may use it commercially, with attribution.', 'CC BY 4.0: cualquiera puede usarlo comercialmente, con atribución.')}</dd></div>
 </dl>`,
@@ -85,8 +84,8 @@ export default {
     return `${pageHead({
       eyebrow: L('Services', 'Servicios'),
       title: L('Services around the benchmark, never inside it', 'Servicios alrededor del benchmark, nunca dentro'),
-      lede: L('Paid services fund the work, royalties reward models that earn a place in a product, and bounties pay the people who make the benchmark better. One rule holds for all of it: paying never changes a result.',
-        'Los servicios de pago financian el trabajo, las regalías premian a los modelos que se ganan un sitio en un producto y las recompensas pagan a quien mejora el benchmark. Una regla vale para todo: pagar nunca cambia un resultado.'),
+      lede: L('Paid services fund the work, royalties reward models that earn a place in a product, and the corrections programme credits the people who make the benchmark better. One rule holds for all of it: paying never changes a result.',
+        'Los servicios de pago financian el trabajo, las regalías premian a los modelos que se ganan un sitio en un producto y el programa de correcciones reconoce a quien mejora el benchmark. Una regla vale para todo: pagar nunca cambia un resultado.'),
     })}
 ${docPage({ sections, indexLabel: L('On this page', 'En esta página') })}`;
   },

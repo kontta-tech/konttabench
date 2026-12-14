@@ -57,8 +57,8 @@ export default {
   <div class="prose">
     <p>${L('Review is voluntary and carries no payment. With your consent, you are credited by name and organisation in the edition’s paper and on this site (batches reviewed, never individual verdicts), and each correction you raise is credited in the changelog. You can choose to be credited by name only, or to stay anonymous, and withdraw consent at any time. A signed thank-you letter is available on request.',
       'La revisión es voluntaria y no se paga. Con tu consentimiento, apareces con nombre y organización en el artículo de la edición y en esta web (lotes revisados, nunca veredictos individuales), y cada corrección que plantees se reconoce en el registro de cambios. Puedes elegir aparecer solo con tu nombre o de forma anónima, y retirar el consentimiento cuando quieras. Si la pides, recibes una carta de agradecimiento firmada.')}</p>
-    <p>${L(`Corrections raised inside the programme are credited but do not earn the <a href="${href('governance')}#correctness">bounty</a>, so that nobody is paid, or tempted, by the number of findings.`,
-      `Las correcciones planteadas dentro del programa se reconocen, pero no cobran la <a href="${href('governance')}#correctness">recompensa</a>, para que a nadie se le pague, ni se le tiente, por el número de hallazgos.`)}</p>
+    <p>${L(`Corrections raised inside the programme are credited like any other <a href="${href('governance')}#correctness">claim</a>.`,
+      `Las correcciones planteadas dentro del programa se reconocen como cualquier otra <a href="${href('governance')}#correctness">reclamación</a>.`)}</p>
   </div>
 </div></section>
 

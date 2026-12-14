@@ -270,7 +270,7 @@ configuración y los intervalos de cada entrada. Este README no incluye puntuaci
 - **Separación.** Solo el equipo del benchmark custodia el conjunto oculto; los accesos quedan registrados. Producto y
   ventas solo ven resultados publicados y no tienen voz en las puntuaciones.
 - **Reglas.** Estatuto, política de conflictos de interés, reglas del comité, transparencia de la financiación,
-  auditorías de reproducibilidad, el sello de verificación y las recompensas por errores están en
+  auditorías de reproducibilidad, el sello de verificación y el programa de correcciones (las reclamaciones confirmadas se corrigen y se reconocen; la edición 1.0 no ofrece recompensas económicas) están en
   [`GOVERNANCE.md`](GOVERNANCE.md) y [`docs/governance/`](docs/governance) (el estatuto también en
   [castellano](docs/governance/charter.es.md)).
 

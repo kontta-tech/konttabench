@@ -96,8 +96,8 @@ ${members}`,
       {
         id: 'funding', title: L('Funding and sponsors', 'Financiación y patrocinadores'),
         html: `<div class="prose">
-<p>${L('Kontta is the founding sponsor and pays for the benchmark: runtime, the reference models we choose to measure and the bounties. Spending on reference runs has a hard cap per edition, written into the runner. A yearly cost report says what was spent, on what, and who paid, including every compute credit received.',
-  'Kontta es el patrocinador fundador y paga el benchmark: el entorno de ejecución, los modelos de referencia que decidimos medir y las recompensas. El gasto en ejecuciones de referencia tiene un tope duro por edición, escrito en el código del ejecutor. Un informe anual de costes dice cuánto se gastó, en qué y quién pagó, incluido cada crédito de cómputo recibido.')}</p>
+<p>${L('Kontta is the founding sponsor and pays for the benchmark: runtime and the reference models we choose to measure. Spending on reference runs has a hard cap per edition, written into the runner. A yearly cost report says what was spent, on what, and who paid, including every compute credit received.',
+  'Kontta es el patrocinador fundador y paga el benchmark: el entorno de ejecución y los modelos de referencia que decidimos medir. El gasto en ejecuciones de referencia tiene un tope duro por edición, escrito en el código del ejecutor. Un informe anual de costes dice cuánto se gastó, en qué y quién pagó, incluido cada crédito de cómputo recibido.')}</p>
 <p>${L('Other sponsors follow one fixed rule: no access to the hidden or Live sets or to expected answers, no say in method, tasks, rankings or publication, and every sponsorship and its amount published. Money never buys position.',
   'Otros patrocinadores siguen una regla fija: sin acceso a los conjuntos oculto o Live ni a las respuestas esperadas, sin voz en el método, las tareas, las clasificaciones o la publicación, y con cada patrocinio y su importe publicados. El dinero nunca compra posiciones.')}</p>
 </div>`,
@@ -107,12 +107,14 @@ ${members}`,
         html: `<div class="prose">
 <p>${L('Every expected answer is derived from cited law and an independent oracle: each rule names its legal source (law, article, official form instructions) and its reasoning. Anyone can challenge any of it.',
   'Cada respuesta esperada se deriva de la norma citada y de un oráculo independiente: cada regla nombra su fuente jurídica (ley, artículo, instrucciones oficiales del modelo) y su razonamiento. Cualquiera puede impugnarla.')}</p>
-<p>${L('If you find a public task whose expected answer is wrong, write to <a href="mailto:hello@konttabench.org">hello@konttabench.org</a> with the task id, what you think is right and the source that says so. Each confirmed error pays 100 €, up to 1,000 € per edition, and the correction is published with a new task version and, if you wish, your name.',
-  'Si encuentras una tarea pública cuya respuesta esperada es errónea, escribe a <a href="mailto:hello@konttabench.org">hello@konttabench.org</a> con el identificador de la tarea, lo que crees que es correcto y la fuente que lo dice. Cada error confirmado se paga con 100 €, hasta 1.000 € por edición, y la corrección se publica con una versión nueva de la tarea y, si quieres, con tu nombre.')}</p>
+<p>${L('If you find a public task whose expected answer is wrong, write to <a href="mailto:hello@konttabench.org">hello@konttabench.org</a> with the task id, what you think is right and the source that says so.',
+  'Si encuentras una tarea pública cuya respuesta esperada es errónea, escribe a <a href="mailto:hello@konttabench.org">hello@konttabench.org</a> con el identificador de la tarea, lo que crees que es correcto y la fuente que lo dice.')}</p>
+<p>${L('<strong>Corrections programme.</strong> Anyone can challenge an expected answer, a rule or the harness. Each confirmed claim is fixed in a new version of the task, logged publicly with an id and credited by the name the claimant chooses, or anonymously. Edition 1.0 offers no monetary rewards: the edition is still being hardened and may contain errors. If rewards are introduced later, their table will be published before it applies and will not apply to earlier claims.',
+  '<strong>Programa de correcciones.</strong> Cualquiera puede impugnar una respuesta esperada, una regla o el harness. Cada reclamación confirmada se corrige en una versión nueva de la tarea, se registra públicamente con un identificador y se reconoce con el nombre que elija quien la presenta, o de forma anónima. La edición 1.0 no ofrece recompensas económicas: la edición se sigue reforzando y puede contener errores. Si más adelante se introducen recompensas, su tabla se publicará antes de aplicarse y no se aplicará a reclamaciones anteriores.')}</p>
 </div>`,
       },
       {
-        id: 'claims', title: L('Claims, edition 1.0', 'Reclamaciones, edición 1.0'),
+        id: 'claims', title: L('Claims log, edition 1.0', 'Registro de reclamaciones, edición 1.0'),
         html: (() => {
           const com = data.commitment;
           const am = (com.amendments ?? [])[0];
@@ -122,7 +124,7 @@ ${members}`,
             ['KB-1.0-C003', ['KB-F01-VAT-BI-P0001', 'KB-F01-VAT-NA-P0001'], L('Supported reading not accepted', 'Lectura fundada no admitida')],
           ];
           const rows = claims.map(([id, cases, cat]) => `<tr><th scope="row"><code>${id}</code></th><td>${cases.map((x) => `<code>${x}</code>`).join('<br>')}</td><td>${cat}</td><td>${L('Confirmed', 'Confirmada')}</td></tr>`).join('');
-          return `<div class="table-wrap" role="region" aria-label="${L('Claims, edition 1.0', 'Reclamaciones, edición 1.0')}" tabindex="0"><table>
+          return `<div class="table-wrap" role="region" aria-label="${L('Claims log, edition 1.0', 'Registro de reclamaciones, edición 1.0')}" tabindex="0"><table>
 <thead><tr><th scope="col">${L('Claim', 'Reclamación')}</th><th scope="col">${L('Case', 'Caso')}</th><th scope="col">${L('Category', 'Categoría')}</th><th scope="col">${L('Decision', 'Decisión')}</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
 ${am ? `<div class="prose mt1"><p>${L(`The corrections, and those of the audit the claims prompted, moved the generator to <code>${esc(com.generator.id)}@${com.generator.version}</code>; the <a href="${href('methodology')}#commit-cap">commitment</a> was amended on ${esc(am.date_utc)}, before drand round ${com.beacon.round}, with the salt and the beacon rule unchanged and the superseded hashes recorded in <a href="/data/commitment.json">commitment.json</a>.`,

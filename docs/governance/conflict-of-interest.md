@@ -29,7 +29,7 @@ Kontta owns and funds KonttaBench, builds accounting and tax software with AI, a
 
 ## 4. Who this policy covers
 
-The benchmark team, external committee members, reproducibility auditors, task authors and reviewers, bounty adjudicators, and jurisdiction partners' reviewers ("covered persons").
+The benchmark team, external committee members, reproducibility auditors, task authors and reviewers, claim adjudicators, and jurisdiction partners' reviewers ("covered persons").
 
 ## 5. Tiers
 

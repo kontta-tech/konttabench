@@ -33,7 +33,7 @@ Agreed individually with each member; never tied to results, rankings, certifica
 2. **Editions.** Approves each edition's preregistration and publication calendar.
 3. **Audit.** Audits a sample of tasks and expected answers in each edition and the execution logs of Certified entries.
 4. **Conflicts.** Reviews conflict declarations and the access log of hidden material.
-5. **Appeals.** Decides appeals on scores, disqualifications, corrections and bounty claims, with a reasoned written resolution and, where relevant, a documented re-evaluation. Kontta has no veto over these decisions.
+5. **Appeals.** Decides appeals on scores, disqualifications, corrections and claims under the corrections programme, with a reasoned written resolution and, where relevant, a documented re-evaluation. Kontta has no veto over these decisions.
 6. **Certification.** Grants and revokes Certification against the public threshold (`verified-mark.md`), independently of the fee, which is paid per evaluation.
 7. **Veto on publication.** Any member can stop the publication of a result, an edition or a methodology change on grounds of integrity. The veto is published with its reasons and lasts until the member withdraws it or the committee, without that member, decides unanimously that the reasons have been addressed. Kontta has no veto of any kind.
 
@@ -53,5 +53,5 @@ Published within 30 days: attendees, items, decisions, votes, vetoes and their r
 ## 7. Before the committee exists
 
 - KonttaBench launches without the committee, with the public benchmark and the **Open phase** only. The **Verified and Certified phases open once the committee exists** (at least three accepted members).
-- Until then, the benchmark team decides under the published rules (appeals, corrections, bounty claims, disqualifications), and every decision is logged publicly with the rule, law or argument it rests on.
+- Until then, the benchmark team decides under the published rules (appeals, corrections, claims, disqualifications), and every decision is logged publicly with the rule, law or argument it rests on.
 - Seats stay open, the call for nominations stays published and invitations go out. When the committee is constituted it takes over these powers, reviews the decisions already logged and the editions already published, and publishes its findings, including any correction or withdrawal.

@@ -53,7 +53,7 @@ export default {
   <p>${L('Whoever hosts a model pays its inference; the benchmark pays for what it chooses to measure.', 'Quien aloja un modelo paga su inferencia; el benchmark paga lo que decide medir.')}</p></div>
   <dl class="rows">
     <div><dt>${L('Participant', 'Participante')}</dt><dd>${L('Its inference, in every phase; a flat fee per certification evaluation.', 'Su inferencia, en todas las fases; un importe fijo por evaluación de certificación.')}</dd></div>
-    <div><dt>KonttaBench</dt><dd>${L('Validation, runtime, reference models (hard cap per edition), committee and bounties.', 'Validación, entorno de ejecución, modelos de referencia (tope duro por edición), comité y recompensas.')}</dd></div>
+    <div><dt>KonttaBench</dt><dd>${L('Validation, runtime, reference models (hard cap per edition) and committee.', 'Validación, entorno de ejecución, modelos de referencia (tope duro por edición) y comité.')}</dd></div>
     <div><dt>${L('Credits', 'Créditos')}</dt><dd>${L('Compute credits are disclosed in the yearly cost report and never affect results.', 'Los créditos de cómputo se publican en el informe anual de costes y nunca afectan a los resultados.')}</dd></div>
   </dl></div>
 </div></section>

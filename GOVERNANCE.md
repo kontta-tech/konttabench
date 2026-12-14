@@ -12,7 +12,7 @@ also competes in the benchmark. This is a conflict of interest, and it is stated
 | [`funding-transparency.md`](docs/governance/funding-transparency.md) | Who pays for what |
 | [`reproducibility-audit.md`](docs/governance/reproducibility-audit.md) | How a result is re-run and audited |
 | [`verified-mark.md`](docs/governance/verified-mark.md) | When a result can be called verified |
-| [`bounty-rules.md`](docs/governance/bounty-rules.md) | Reporting errors in cases |
+| [`bounty-rules.md`](docs/governance/bounty-rules.md) | Corrections programme: reporting errors in cases, rules or the harness; credit, no monetary rewards in edition 1.0 |
 | [`jurisdiction-pack-spec.md`](docs/governance/jurisdiction-pack-spec.md) | Adding a jurisdiction |
 
 Participation and privacy terms for submissions: [`docs/legal/`](docs/legal/).

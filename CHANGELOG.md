@@ -5,7 +5,7 @@ edition (`v1.0`) is versioned separately in the sealed manifests.
 
 ## 1.2.0 (2026-12-14)
 
-- **Generator `konttabench-sim@16`.** Corrections after the first three bounty claims and the adversarial audit of
+- **Generator `konttabench-sim@16`.** Corrections after the first three external claims and the adversarial audit of
   every generator that they prompted. The public set of edition v1.0 (300 cases), its sealed manifests and
   `coverage.json` are regenerated. Every case file records the new generator version. The expected-answer files of 60
   public cases change: in 11 only the hash of the case inputs (the case text changed); 24 have new expected values

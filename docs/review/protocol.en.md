@@ -79,7 +79,7 @@ The 54 cases in the subset go to two different people, in different batches (`B`
 ## 5. Resolving disagreements
 
 1. **Between two reviewers.** A third reviewer (from another batch, no conflict) sees only the disputed fields and the sources each one gave, and decides by majority of three.
-2. **Between a reviewer and the oracle.** The benchmark team checks the source the reviewer cites and re-runs the oracle, as in the bounty rules (§3). If the source supports the reviewer, it is corrected. If not, the reply cites the opposing source and the reviewer may ask the external committee to decide.
+2. **Between a reviewer and the oracle.** The benchmark team checks the source the reviewer cites and re-runs the oracle, as in the corrections programme rules (§3). If the source supports the reviewer, it is corrected. If not, the reply cites the opposing source and the reviewer may ask the external committee to decide.
 3. **Ambiguous law with no official authority settling it.** The case moves to the ambiguity metric (class B) or leaves main scoring. No reading, Kontta's included, is privileged.
 4. **Who does not decide.** People who build Kontta's entries do not review, grade or adjudicate (conflict-of-interest policy §2.3). When the external committee exists it settles appeals; until then the benchmark team decides and publicly logs each decision with the rule or source it rests on.
 
@@ -118,7 +118,7 @@ KonttaBench is promoted and funded by Sustraiak Ventures, S.L.U. (brand Kontta),
 - **Changelog:** each correction is credited to whoever raised it, under the name they choose.
 - A signed thank-you letter can be requested.
 - Only with consent, which can be withdrawn at any time; the effect on what is already published is explained in Annex A.
-- Corrections raised inside the programme are credited but do not earn a monetary bounty (bounty rules), so that nobody is paid, or tempted, by the number of findings. The programme pays no one.
+- Corrections raised inside the programme are credited like any other claim (corrections programme rules). The programme pays no one.
 
 ## 10. The review kit
 

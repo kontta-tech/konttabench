@@ -79,7 +79,7 @@ Los 54 casos del subconjunto se envían a dos personas distintas, en lotes disti
 ## 5. Resolución de desacuerdos
 
 1. **Entre dos revisores.** Una tercera persona revisora (de otro lote, sin conflicto) ve solo los campos en disputa y las fuentes que cada una aportó, y decide por mayoría de tres.
-2. **Entre un revisor y el oráculo.** El equipo del benchmark comprueba la fuente citada por la persona revisora y vuelve a ejecutar el oráculo, igual que en las reglas de recompensas (§3). Si la fuente respalda al revisor, se corrige. Si no, se responde con la fuente contraria y la persona puede pedir que lo decida el comité externo.
+2. **Entre un revisor y el oráculo.** El equipo del benchmark comprueba la fuente citada por la persona revisora y vuelve a ejecutar el oráculo, igual que en las reglas del programa de correcciones (§3). Si la fuente respalda al revisor, se corrige. Si no, se responde con la fuente contraria y la persona puede pedir que lo decida el comité externo.
 3. **Ley ambigua sin autoridad oficial que la cierre.** El caso pasa a la métrica de ambigüedad (clase B) o sale de la puntuación principal. Ninguna lectura, la de Kontta incluida, tiene privilegio.
 4. **Quién no decide.** Las personas que construyen las entradas de Kontta no revisan, puntúan ni resuelven (política de conflictos §2.3). Cuando exista el comité externo, resuelve los recursos; hasta entonces decide el equipo del benchmark y registra públicamente cada decisión con la regla o la fuente en que se basa.
 
@@ -118,7 +118,7 @@ KonttaBench está promovido y financiado por Sustraiak Ventures, S.L.U. (marca K
 - **Registro de cambios:** cada corrección se acredita a quien la planteó, con el nombre que elija.
 - Se puede pedir una carta de agradecimiento firmada.
 - Solo con consentimiento, retirable en cualquier momento; el efecto sobre lo ya publicado se explica en el Anexo A.
-- Las correcciones planteadas dentro del programa se acreditan, pero no generan recompensa económica (reglas de recompensas), para que nadie cobre ni se vea tentado por el número de hallazgos. El programa no retribuye a nadie.
+- Las correcciones planteadas dentro del programa se reconocen como cualquier otra reclamación (reglas del programa de correcciones). El programa no retribuye a nadie.
 
 ## 10. Kit de revisión
 

@@ -2,7 +2,7 @@
 
 Version 1.0 · Effective 12 December 2026
 
-This notice explains how we handle personal data when you take part in KonttaBench: when you submit a system, claim a bounty, contribute a task, or contact us. It follows the EU General Data Protection Regulation (GDPR) and the Spanish Organic Law 3/2018 on data protection (LOPDGDD).
+This notice explains how we handle personal data when you take part in KonttaBench: when you submit a system, file a claim under the corrections programme, contribute a task, or contact us. It follows the EU General Data Protection Regulation (GDPR) and the Spanish Organic Law 3/2018 on data protection (LOPDGDD).
 
 ## 1. Controller
 
@@ -19,7 +19,7 @@ No data protection officer has been appointed: it is not mandatory for this proc
 | Endpoint credentials | Run your system | Performance of the terms (6.1.b) | Deleted within 7 days after the run ends |
 | Technical logs (IP address, timestamps, request metadata) of the submission service | Security, quotas, detecting cheating | Legitimate interest (6.1.f) | 90 days, longer only if needed for an investigation |
 | Opt-in for commercial contact | Contact you about a possible commercial collaboration | Consent (6.1.a), given only by ticking the separate checkbox | Until you withdraw consent; deleted after 2 years without contact |
-| Bounty claims: name, payment and tax data | Confirm and pay bounties | Performance of the bounty rules (6.1.b); legal obligation for tax records (6.1.c) | As required by tax law |
+| Claims under the corrections programme: name, email and the claim | Confirm, fix and credit claims, and handle appeals | Performance of the corrections programme rules (6.1.b) | While the claim is in the public claims log, plus 5 years (art. 1964.2 Civil Code) |
 | Name you choose for public credit | Credit in leaderboards and changelogs | Performance of the terms (6.1.b) or consent where credit is optional | As long as the credit is published |
 | E-mails sent through the site's forms | Answer you and route your request | Legitimate interest (6.1.f) or steps before a contract (6.1.b) | 90 days, unless they become part of a submission |
 | Expert-review programme reviewers: name, email, institution, conflict-of-interest declaration and case assessments | Run the review, measure agreement between reviewers, correct cases and credit publicly those who agree | Legitimate interest in the quality of the benchmark (6.1.f); consent for public credit by name (6.1.a) | While the reviewed version is published, plus 5 years (art. 1964.2 of the Spanish Civil Code); public credit until you withdraw consent |

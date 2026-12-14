@@ -261,7 +261,7 @@ and intervals. This README carries no scores.
 - **Separation.** Only the benchmark team holds the hidden set; access is logged. Product and sales see only published
   results and have no say in scores.
 - **Rules.** Charter, conflict-of-interest policy, committee rules, funding transparency, reproducibility audits, the
-  verified mark and error bounties are in [`GOVERNANCE.md`](GOVERNANCE.md) and [`docs/governance/`](docs/governance).
+  verified mark and the corrections programme (confirmed claims are fixed and credited; no monetary rewards in edition 1.0) are in [`GOVERNANCE.md`](GOVERNANCE.md) and [`docs/governance/`](docs/governance).
 
 ## Repository layout
 

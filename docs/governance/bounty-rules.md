@@ -1,23 +1,25 @@
-# KonttaBench Bounty Rules
+# KonttaBench Corrections Programme Rules
 
-Version 1.0 (2026-12-12).
+Version 2.0 (2026-12-14). Replaces version 1.0 (2026-12-12).
 
-## 1. What earns a bounty
+Anyone can challenge an expected answer, a rule or the harness. Each confirmed claim is fixed in a new version of the task, logged publicly with an id and credited by the name the claimant chooses, or anonymously. Edition 1.0 offers no monetary rewards: the edition is still being hardened and may contain errors. If rewards are introduced later, their table will be published before it applies and will not apply to earlier claims.
 
-| Category | What it is | Reward |
-|---|---|---|
-| Unlisted reading | For an ambiguous case scored in the ambiguity-handling metric: a reading supported by an official source that the case does not accept, confirmed under §3 | 100 € per confirmed case |
-| Wrong expected answer | An expected answer (a figure, a box, an entry, a status) that does not follow from the cited law and the facts of the task, confirmed under §3 | **100 €** per confirmed task |
-| Wrong rule | A rule that misreads or misapplies its cited legal source, confirmed under §3. Every task it affects is corrected | 100 € per confirmed rule, plus the per-task reward for each public task it affects, within the edition cap |
-| Accepted task | A new task proposed under the contribution guide and accepted into a future edition | Published in the edition's bounty table |
-| Harness or grader bug | A reproducible bug in the evaluation code that changes a status or a number | Published in the edition's bounty table |
-| Gaming route | A reproducible way to score without doing the work (for example, reaching the grader or the expected answers) | Published in the edition's bounty table |
+## 1. What can be claimed
 
-**Cap.** The total paid per edition is capped at **1,000 €**. The table of amounts for the other categories is published with each edition before it opens. Claims above the cap are still confirmed, corrected and credited; the payment is made only within the cap, in the order claims were filed.
+| Category | What it is |
+|---|---|
+| Unlisted reading | For an ambiguous case scored in the ambiguity-handling metric: a reading supported by an official source that the case does not accept, confirmed under §3 |
+| Wrong expected answer | An expected answer (a figure, a box, an entry, a status) that does not follow from the cited law and the facts of the task, confirmed under §3 |
+| Wrong rule | A rule that misreads or misapplies its cited legal source, confirmed under §3. Every task it affects is corrected |
+| Accepted task | A new task proposed under the contribution guide and accepted into a future edition |
+| Harness or grader bug | A reproducible bug in the evaluation code that changes a status or a number |
+| Gaming route | A reproducible way to score without doing the work (for example, reaching the grader or the expected answers) |
+
+Every confirmed claim, in any category, is credited. None carries a monetary reward in edition 1.0.
 
 ## 2. How to claim
 
-Send to submissions@konttabench.org (subject "Bounty"), or open the public issue template:
+Send to submissions@konttabench.org (subject "Correction"), or open the public issue template:
 
 - the task id and edition (or the file and commit for code);
 - what is wrong and what the correct answer is;
@@ -30,14 +32,13 @@ Claims on hidden tasks can only come from data the claimant legitimately saw (fo
 1. The benchmark team acknowledges within 7 days and gives the claim a public id.
 2. The benchmark team checks the claim against the cited source and re-runs the oracle. If the claim is right, it fixes the rule or the task.
 3. A claim the benchmark team rejects can be appealed to the external committee, which decides.
-4. The first valid claim on a given error wins. Duplicates are credited but not paid.
+4. The first valid claim on a given error is credited with it. Later duplicates are acknowledged and point to the first.
 
-## 4. Payment and credit
+## 4. Credit
 
-- Paid within 30 days of confirmation, by bank transfer. The claimant provides the data needed for payment and tax compliance; KonttaBench may withhold tax as the law requires.
-- Claimants are credited in the changelog by the name they choose, or anonymously.
-- People covered by Tier 3 of the conflict-of-interest policy with respect to the benchmark, and members of the benchmark team, are not eligible.
-- Corrections raised inside the expert-review programme (`../review/protocol.en.md`) are credited but do not earn a bounty, so that no one is paid by the number of findings. The same correction raised outside the programme by someone who is not a reviewer in that batch remains eligible.
+- Each confirmed claim is listed in the public claims log of its edition and in the changelog, credited by the name the claimant chooses, or anonymously.
+- Members of the benchmark team, and people covered by Tier 3 of the conflict-of-interest policy with respect to the benchmark, are not credited as external claimants. What they find is logged as the benchmark team's own audit.
+- Corrections raised inside the expert-review programme (`../review/protocol.en.md`) are credited like any other claim.
 
 ## 5. What happens to the task
 
